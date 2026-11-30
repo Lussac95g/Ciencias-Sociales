@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PODER: el juego · Filosofía 1.º BGU</title>
+<style>
+:root{--bg1:#1a1140;--bg2:#2b1a6b;--card:#241a55;--card2:#31236f;--ink:#fff;--mut:#c9c1f0;--lime:#b6ff3b;--pink:#ff5c8a;--cy:#3ee6ff;--yl:#ffd84a;--ok:#2ee59d;--no:#ff5c6c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:"Trebuchet MS",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;color:var(--ink);min-height:100vh;font-size:18px;line-height:1.4;overflow-x:hidden}
+.wrap{max-width:620px;margin:0 auto;padding:12px 14px 44px}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:15px;margin-bottom:8px}
+.pill{background:rgba(255,255,255,.12);border-radius:20px;padding:5px 12px;white-space:nowrap}
+.pill b{color:var(--lime)}
+.bar{height:10px;background:rgba(255,255,255,.15);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--lime));transition:width .3s}
+.card{background:var(--card);border:2px solid rgba(255,255,255,.12);border-radius:22px;padding:20px 17px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pop .25s ease}
+@keyframes pop{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.tag{display:inline-block;font-weight:900;font-size:13px;letter-spacing:.5px;text-transform:uppercase;border-radius:20px;padding:4px 12px;margin-bottom:10px;background:var(--cy);color:#06222a}
+.tag.pk{background:var(--pink);color:#2a0612}.tag.lm{background:var(--lime);color:#1a2a00}.tag.yl{background:var(--yl);color:#2b2000}
+h1{font-size:34px;line-height:1.05;margin:2px 0 10px}
+h1 span{color:var(--lime)}
+h2{font-size:25px;line-height:1.15;margin:2px 0 12px}
+p{margin:0 0 10px}
+.mut{color:var(--mut)}
+.pts{list-style:none;padding:0;margin:0 0 8px}
+.pts li{background:var(--card2);border-radius:14px;padding:11px 13px;margin-bottom:9px;border-left:6px solid var(--lime)}
+.pts li:nth-child(2n){border-left-color:var(--cy)}.pts li:nth-child(3n){border-left-color:var(--pink)}
+.pts li b{color:var(--yl)}
+.dato{background:rgba(255,216,74,.14);border:2px dashed var(--yl);border-radius:14px;padding:10px 12px;font-size:16px;margin-top:6px}
+.dato.ec{background:rgba(62,230,255,.12);border-color:var(--cy)}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:700;color:var(--ink);background:var(--card2);border:3px solid transparent;border-radius:16px;padding:14px 15px;margin:10px 0;cursor:pointer;transition:transform .08s}
+.opt:active{transform:scale(.98)}
+.opt.sel{border-color:var(--cy);background:#3a2b86}
+.opt.ok{border-color:var(--ok);background:#0f4a3a}
+.opt.no{border-color:var(--no);background:#5a1a2a;animation:shake .35s}
+.opt[disabled]{cursor:default}
+@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-5px)}}
+.btn{flex:1;font:inherit;font-weight:900;font-size:18px;border:0;border-radius:16px;padding:15px 12px;background:var(--lime);color:#1a2a00;cursor:pointer;box-shadow:0 5px 0 #6f9c14}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #6f9c14}
+.btn.alt{background:transparent;color:var(--ink);border:3px solid rgba(255,255,255,.4);box-shadow:none}
+.btn[disabled]{opacity:.4;box-shadow:none}
+.row{display:flex;gap:10px;margin-top:16px}
+.two{display:flex;gap:10px;margin-top:12px}
+.two .opt{text-align:center;margin:0;padding:18px 8px;font-size:19px}
+.fb{border-radius:14px;padding:11px 13px;margin-top:12px;font-size:16px;font-weight:700}
+.fb.ok{background:rgba(46,229,157,.18);color:#b9ffe3}.fb.no{background:rgba(255,92,108,.18);color:#ffd0d5}
+input[type=text],select{width:100%;font:inherit;font-weight:700;padding:13px;border:3px solid rgba(255,255,255,.25);border-radius:14px;background:#160e38;color:#fff}
+label{display:block;font-weight:900;margin:12px 0 5px;color:var(--cy)}
+.err{color:#ffb3bc;font-size:15px;min-height:18px;margin-top:6px}
+.it{background:var(--card2);border-radius:14px;padding:10px;margin:9px 0}
+.it .tx{margin-bottom:8px;font-weight:700}
+.cats{display:flex;gap:8px}
+.cats button{flex:1;font:inherit;font-weight:800;border:3px solid transparent;background:#160e38;color:var(--ink);border-radius:12px;padding:10px 6px;cursor:pointer}
+.cats button.sel{border-color:var(--cy);background:#3a2b86}
+.cats button.ok{border-color:var(--ok);background:#0f4a3a}
+.cats button.no{border-color:var(--no);background:#5a1a2a}
+.vid{display:block;text-align:center;text-decoration:none;font-weight:900;background:var(--pink);color:#2a0612;border-radius:14px;padding:13px;margin-top:12px}
+.meter{background:#160e38;border-radius:14px;padding:10px 12px;margin:0 0 12px}
+.meter .l{display:flex;justify-content:space-between;font-weight:900;font-size:14px;margin-bottom:6px}
+.meter .t{height:16px;background:rgba(255,255,255,.12);border-radius:10px;overflow:hidden}
+.meter .t i{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--no),var(--yl),var(--ok));background-size:200% 100%;transition:width .5s}
+.scene{font-size:20px;font-weight:700;margin-bottom:6px}
+.big{font-size:54px;white-space:nowrap;font-weight:900;text-align:center;color:var(--lime);line-height:1;margin:6px 0}
+.rank{text-align:center;font-weight:900;font-size:22px;color:var(--yl);margin-bottom:6px}
+.cert{border:3px dashed var(--lime);border-radius:18px;padding:16px;background:#160e38}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0;font-size:16px}
+dt{color:var(--mut)}dd{margin:0;font-weight:800}
+.shot{background:rgba(255,216,74,.16);border:2px solid var(--yl);border-radius:14px;padding:12px;margin-top:12px;font-size:16px}
+.confetti{position:fixed;top:-30px;font-size:26px;pointer-events:none;z-index:9;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:.2}}
+.streak{font-weight:900;color:var(--yl)}
+@media(min-width:700px){body{font-size:20px}h1{font-size:42px}}
+</style>
+<script src="../js/registro.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud"><span class="pill" id="hl">PODER: el juego</span><span class="pill">XP <b id="xp">0</b></span></div>
+  <div class="bar"><i id="pg"></i></div>
+  <div class="card" id="stage"></div>
+</div>
+<script>
+"use strict";
+const YT=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+
+/* ===== CONTENIDO ===== */
+const L_OK="Poder legítimo",L_NO="Abuso de poder";
+const STEPS=[
+{k:"intro"},
+{k:"story",tag:"Misión 1 de 3",scene:"Te eligen presidente o presidenta del curso. Hay $40 de la rifa y toca decidir en qué se gastan.",
+ opts:[
+  {t:"Decido yo solo. Para eso me eligieron.",d:-25,r:"Empieza el murmullo: nadie sabe en qué se fue la plata. Decidir sin consultar le resta legitimidad a tu poder."},
+  {t:"Propongo votar entre todos y publico el gasto.",d:25,r:"Punto para ti: hay participación y transparencia. Así el poder se acepta y se puede controlar."},
+  {t:"Pregunto solo a mis amigos.",d:-10,r:"Algunos se sienten excluidos. Un poder que escucha a pocos pierde apoyo."}]},
+{k:"story",tag:"Misión 2 de 3",scene:"Un compañero te pregunta frente a todos: «¿Y por qué decidiste eso?».",
+ opts:[
+  {t:"Lo callo y le digo que se calle o se atiene a las consecuencias.",d:-30,r:"Eso ya es abuso de poder: imponer con miedo. Los demás aprenden a no preguntar."},
+  {t:"Escucho, explico mis razones y corrijo si tiene razón.",d:25,r:"Modo Sócrates activado: dejar que te cuestionen mejora las decisiones y fortalece tu autoridad."},
+  {t:"Lo ignoro y sigo hablando.",d:-10,r:"No hubo abuso, pero tampoco rendición de cuentas. El problema sigue ahí."}]},
+{k:"story",tag:"Misión 3 de 3",scene:"Se acaba tu período como presidente o presidenta. ¿Qué haces?",
+ opts:[
+  {t:"Cambio las reglas para quedarme otro año.",d:-30,r:"Cambiar las reglas a tu favor es la receta clásica del abuso de poder."},
+  {t:"Rindo cuentas y dejo que el curso elija a quien siga.",d:25,r:"Final de leyenda: el poder se entrega con reglas claras y sin pelear."},
+  {t:"Me voy sin decir nada.",d:-5,r:"Sin cuentas claras queda la duda. Rendir cuentas es parte de gobernar bien."}]},
+{k:"storyEnd"},
+{k:"info",tag:"Nivel 1",t:"¿Qué es el poder?",pts:[
+ "<b>Poder</b> = capacidad de influir en lo que otras personas piensan, deciden o hacen.",
+ "No es solo fuerza: puede venir de un cargo, del conocimiento, del dinero o de la costumbre.",
+ "Existe en tu casa, tu curso, tu barrio, una junta de agua y el Estado."],
+ dato:"Piensa: ¿quién decide en tu grupo de amigos? Eso también es poder."},
+{k:"info",tag:"Nivel 2",t:"Legítimo vs. abuso",pts:[
+ "<b>Legítimo:</b> tiene reglas, busca el bien común y se puede controlar o reclamar.",
+ "<b>Abuso:</b> se impone con miedo o engaño, ignora derechos y nadie pide cuentas.",
+ "<b>Autoridad</b> = se basa en reglas y aceptación. <b>Dominación</b> = se basa en imposición."],
+ dato:"Una asamblea que vota es poder legítimo. Un jefe que obliga a trabajar sin pagar es abuso.",ec:true},
+{k:"seq",id:"rapid",tag:"Reto relámpago",t:"¿Legítimo o abuso?",intro:"Toca la opción correcta. ¡Arma tu racha!",
+ opts:[L_OK,L_NO],
+ items:[
+  {q:"La junta de agua del barrio decide los turnos en asamblea y publica sus cuentas.",a:0,e:"Hay participación y transparencia."},
+  {q:"Un jefe retiene el sueldo para que nadie renuncie.",a:1,e:"Impone con presión y viola derechos."},
+  {q:"El Consejo Estudiantil le cuenta al curso cuánto gastó en el evento.",a:0,e:"Rendir cuentas hace legítimo el poder."},
+  {q:"Un grupo humilla a una compañera para que no hable en clase.",a:1,e:"Usa miedo para callar a alguien."},
+  {q:"Tu curso vota las reglas del aula y todos las pueden reclamar.",a:0,e:"Reglas acordadas y revisables."},
+  {q:"Un líder anula todas las reglas y castiga a quien pregunta.",a:1,e:"Sin reglas ni control: dominación."}]},
+{k:"info",tag:"Nivel 3",t:"Platón: ¿quién manda?",pts:[
+ "Platón (Atenas, siglo IV a. C.) escribió <b>La República</b>.",
+ "Dice que deben gobernar los más sabios, formados en filosofía: el <b>rey filósofo</b>.",
+ "Su idea: quien no conoce el bien no debería mandar."],
+ dato:"Pregunta incómoda: ¿quién decide quién es el más sabio? Por eso hoy se elige y se limita al poder con leyes.",
+ yt:{l:"Ver videos sobre Platón",q:"Platón La República rey filósofo explicado"}},
+{k:"info",tag:"Nivel 4",t:"Aristóteles: el bien común",pts:[
+ "Aristóteles estudió muchos gobiernos y escribió <b>Política</b>.",
+ "Un gobierno es <b>bueno</b> si busca el bien de todos y <b>corrupto</b> si busca solo el beneficio de quien manda.",
+ "Ejemplo: monarquía buena vs. tiranía; pocos buenos (aristocracia) vs. oligarquía."],
+ yt:{l:"Ver videos sobre Aristóteles",q:"Aristóteles Política formas de gobierno explicado"}},
+{k:"info",tag:"Nivel 5",t:"Sócrates: preguntar al poder",pts:[
+ "Sócrates (Atenas, siglo V a. C.) hacía preguntas a políticos y expertos hasta que se notaba que no sabían lo que decían.",
+ "Ese método se llama <b>mayéutica</b>.",
+ "Lo juzgaron y condenaron a muerte en el 399 a. C. Su ejemplo: el poder también se puede cuestionar."],
+ yt:{l:"Ver videos sobre Sócrates",q:"Sócrates juicio mayéutica explicado"}},
+{k:"seq",id:"who",tag:"Reto 2",t:"¿Quién lo diría?",intro:"Une cada frase con el pensador.",
+ opts:["Platón","Aristóteles","Sócrates"],
+ items:[
+  {q:"«Debe mandar quien más sabe, no quien más grita.»",a:0,e:"Platón y su rey filósofo."},
+  {q:"«Un gobierno vale si piensa en todos, no solo en el que manda.»",a:1,e:"Aristóteles: bien común."},
+  {q:"«¿Y por qué crees eso? Explícamelo mejor.»",a:2,e:"Sócrates: preguntar hasta aclarar."}]},
+{k:"info",tag:"Nivel 6 · Ecuador",t:"Valladolid y Eugenio Espejo",pts:[
+ "<b>Valladolid (España, 1550):</b> Las Casas y Sepúlveda debatieron si la conquista era justa y cómo tratar a los pueblos indígenas.",
+ "<b>Eugenio Espejo (Quito, 1747-1795):</b> médico y periodista. Criticó con ideas ilustradas los abusos coloniales y fundó <i>Primicias de la Cultura de Quito</i> (1792).",
+ "Los dos casos muestran que el poder se discute y se limita con ideas y argumentos."],
+ dato:"Preguntar y exigir cuentas, como Sócrates y como Espejo, también es ser ciudadano.",ec:true},
+{k:"info",tag:"Resumen",t:"Lo que te llevas",pts:[
+ "<b>Poder</b> = influir en decisiones ajenas.",
+ "<b>Legítimo</b> = reglas + bien común + control. <b>Abuso</b> = imposición sin límites.",
+ "Platón: rey filósofo. Aristóteles: bien común. Sócrates: preguntar. Valladolid y Espejo: ideas para limitar el poder."]},
+{k:"qintro"}
+];
+
+/* ===== QUIZ CON NOTA: 10 preguntas x 1 punto ===== */
+const QZ=[
+{k:"mc",q:"¿Cuál de estas situaciones es un ejemplo de poder?",o:["La directiva del barrio decide el horario del agua y todos lo respetan","Llueve en Quito","Cambiar de canal en la tele","Comer en el recreo"],a:0,e:"Poder es influir en las decisiones o conductas de otros."},
+{k:"mc",q:"El presidente del curso decide todo solo y se enoja si le preguntan. ¿Qué le falta a su poder para ser legítimo?",o:["Reglas, participación y rendición de cuentas","Más fuerza","Más seguidores en redes","Un cargo más grande"],a:0,e:"La legitimidad se apoya en reglas, participación y control."},
+{k:"mc",q:"Platón diría que debe gobernar…",o:["Quien más sabe y está formado para el bien (rey filósofo)","El que tenga más seguidores en redes","El más rico","El que grite más fuerte"],a:0,e:"En La República propone al rey filósofo."},
+{k:"mc",q:"Según Aristóteles, un gobierno es bueno cuando…",o:["Busca el bien de todos y no solo el de quien manda","Gobierna una sola persona","Nadie puede opinar","Cobra más impuestos"],a:0,e:"Distingue formas buenas y corruptas según su fin."},
+{k:"mc",q:"Sócrates molestaba a los poderosos porque…",o:["Les hacía preguntas hasta mostrar que no sabían lo que decían","Les pedía dinero","Les copiaba las tareas","Los obedecía siempre"],a:0,e:"Su método, la mayéutica, ponía a prueba las ideas."},
+{k:"mc",q:"En la Junta de Valladolid (1550) se debatió…",o:["Si la conquista era justa y cómo tratar a los pueblos indígenas","El precio del oro","La moda europea","Cómo cruzar el Pacífico"],a:0,e:"Las Casas y Sepúlveda discutieron derechos y justicia."},
+{k:"mc",q:"Eugenio Espejo, desde Quito, usó el periodismo para…",o:["Criticar los abusos del poder colonial y proponer reformas","Dirigir un ejército","Coronarse rey","Vender periódicos de deportes"],a:0,e:"Médico y periodista, difundió ideas de crítica y reforma."},
+{k:"cls",q:"Clasifica cada situación.",cats:[L_OK,L_NO],items:[["Tu curso vota las reglas del aula.",0],["Un jefe retiene el sueldo para que nadie renuncie.",1],["El Consejo Estudiantil publica cuánto gastó.",0],["Un grupo humilla a alguien para que no hable en clase.",1]],e:"Lo central: reglas, participación y control."},
+{k:"multi",q:"¿Qué ayuda a que el poder no se vuelva abuso? Marca todas las correctas.",o:["Reglas claras","Poder reclamar y pedir cuentas","Que muchas personas participen","Que nadie pueda preguntar","Decidir a escondidas"],a:[0,1,2],e:"Transparencia y participación equilibran el poder."},
+{k:"mc",q:"«Cuestionar a la autoridad con respeto es parte de la ciudadanía». Esa frase es…",o:["Verdad: preguntar y exigir cuentas fortalece lo legítimo","Mito: hay que obedecer siempre","Mito: solo los adultos preguntan","Verdad solo en el colegio"],a:0,e:"Preguntar con argumentos mejora las decisiones."}
+];
+
+/* ===== MOTOR ===== */
+const $=s=>document.querySelector(s);
+const stage=$("#stage");
+const U={name:"",curso:""};
+let pos=0,qi=0,score=0,answers=[],intento=1,xp=0,meter=50,combo=0;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const fmt=n=>(Math.round(n*10)/10).toFixed(1).replace(".",",");
+function hud(label,pct){$("#hl").textContent=label;$("#pg").style.width=pct+"%"}
+function addXP(n){xp+=n;$("#xp").textContent=xp}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function boom(good){const em=good?["🎉","⭐","✨","🔥","💥"]:["💭"];const n=good?14:3;
+  for(let i=0;i<n;i++){const s=el("span","confetti",em[i%em.length]);s.style.left=Math.random()*95+"vw";s.style.animationDelay=Math.random()*.3+"s";document.body.append(s);setTimeout(()=>s.remove(),1900)}}
+const go=()=>{pos++;show()};
+const back=()=>{pos--;show()};
+function footer(next,nextLabel,canBack){const r=el("div","row");
+  if(canBack){const b=el("button","btn alt","Atrás");b.type="button";b.onclick=back;r.append(b)}
+  const n=el("button","btn",nextLabel||"Siguiente");n.type="button";n.onclick=next;r.append(n);stage.append(r);return n}
+
+/* ejercicios */
+function mkMC(q,multiple){
+  const opts=shuf(q.o.map((t,i)=>({t,i})));const sel=new Set();const box=el("div");
+  const btns=opts.map(o=>{const b=el("button","opt",o.t);b.type="button";b.onclick=()=>{
+    if(b.disabled)return;
+    if(multiple){sel.has(o.i)?sel.delete(o.i):sel.add(o.i)}else{sel.clear();sel.add(o.i)}
+    btns.forEach((x,k)=>x.classList.toggle("sel",sel.has(opts[k].i)));box.onchange&&box.onchange()};box.append(b);return b});
+  const right=multiple?new Set(q.a):new Set([q.a]);
+  return{node:box,onchange:f=>{box.onchange=f},ready:()=>sel.size>0,
+   check:()=>{btns.forEach((b,k)=>{const i=opts[k].i;b.disabled=true;b.classList.remove("sel");
+      if(right.has(i))b.classList.add("ok");else if(sel.has(i))b.classList.add("no")});
+     const good=[...right].filter(i=>sel.has(i)).length,bad=[...sel].filter(i=>!right.has(i)).length;
+     return Math.max(0,(good-bad)/right.size)}}
+}
+function mkCLS(q){
+  const box=el("div");const val=q.items.map(()=>null);const rows=[];
+  q.items.forEach((it,i)=>{const r=el("div","it");r.append(el("div","tx",it[0]));const c=el("div","cats");
+    const bs=q.cats.map((n,k)=>{const b=el("button",null,n);b.type="button";b.onclick=()=>{if(b.disabled)return;val[i]=k;bs.forEach((x,m)=>x.classList.toggle("sel",m===k));box.onchange&&box.onchange()};c.append(b);return b});
+    r.append(c);box.append(r);rows.push(bs)});
+  return{node:box,onchange:f=>{box.onchange=f},ready:()=>val.every(v=>v!==null),
+   check:()=>{let ok=0;q.items.forEach((it,i)=>{rows[i].forEach((b,k)=>{b.disabled=true;b.classList.remove("sel");
+      if(k===it[1])b.classList.add("ok");else if(val[i]===k)b.classList.add("no")});if(val[i]===it[1])ok++});return ok/q.items.length}}
+}
+const mk=q=>q.k==="cls"?mkCLS(q):mkMC(q,q.k==="multi");
+
+/* pantallas */
+function show(){
+  const s=STEPS[pos];const pct=100*pos/(STEPS.length+QZ.length);
+  if(s.k==="intro")return intro();
+  if(s.k==="story")return story(s,pct);
+  if(s.k==="storyEnd")return storyEnd(pct);
+  if(s.k==="info")return info(s,pct);
+  if(s.k==="seq")return seq(s,pct);
+  if(s.k==="qintro")return qintro();
+}
+function intro(){
+  hud("PODER: el juego",0);stage.innerHTML="";
+  stage.append(el("span","tag lm","Filosofía · Primero BGU"));
+  stage.append(el("h1",null,"PODER: <span>el juego</span>"));
+  stage.append(el("p","mut","Decide, juega y aprende cómo funciona el poder. Al final, un duelo con tu nota sobre 10."));
+  stage.append(el("label",null,"Tu nombre y apellido"));
+  const n=el("input");n.type="text";n.placeholder="Nombres y apellidos";n.autocomplete="off";stage.append(n);
+  stage.append(el("label",null,"Tu paralelo"));
+  const s=el("select");[["","Elige tu paralelo"],["1.º BGU A","Primero BGU A"],["1.º BGU B","Primero BGU B"]].forEach(o=>{const p=el("option",null,o[1]);p.value=o[0];s.append(p)});stage.append(s);
+  const er=el("div","err");stage.append(er);
+  const sv=load("filo-poder-user");if(sv){n.value=sv.name||"";s.value=sv.curso||""}
+  footer(()=>{const nm=n.value.trim().replace(/\s+/g," ");
+    if(nm.split(" ").length<2||nm.length<5){er.textContent="Escribe tu nombre y apellido completos.";return}
+    if(!s.value){er.textContent="Elige tu paralelo.";return}
+    U.name=nm;U.curso=s.value;save("filo-poder-user",U);xp=0;$("#xp").textContent=0;meter=50;go()},"¡Empezar!");
+}
+function story(s,pct){
+  hud(s.tag,pct);stage.innerHTML="";
+  stage.append(el("span","tag pk",s.tag));
+  const m=el("div","meter","<div class='l'><span>Legitimidad de tu poder</span><span id='mv'>"+meter+"%</span></div><div class='t'><i id='mi' style='width:"+meter+"%'></i></div>");stage.append(m);
+  stage.append(el("div","scene",s.scene));
+  const fb=el("div");const box=el("div");let done=false;
+  const btns=s.opts.map(o=>{const b=el("button","opt",o.t);b.type="button";b.onclick=()=>{if(done)return;done=true;
+    meter=Math.max(0,Math.min(100,meter+o.d));$("#mi").style.width=meter+"%";$("#mv").textContent=meter+"%";
+    btns.forEach(x=>x.disabled=true);b.classList.add(o.d>0?"ok":"no");
+    fb.className="fb "+(o.d>0?"ok":"no");fb.innerHTML=(o.d>0?"+":"")+o.d+" · "+o.r;
+    if(o.d>0){addXP(15);boom(true)}else{addXP(5);boom(false)}
+    nx.disabled=false;nx.scrollIntoView({behavior:"smooth",block:"center"})};box.append(b);return b});
+  stage.append(box,fb);
+  const nx=footer(go,"Siguiente",false);nx.disabled=true;
+}
+function storyEnd(pct){
+  hud("Resultado de las misiones",pct);stage.innerHTML="";
+  const t=meter>=70?["Presidente o presidenta legendaria","Tu poder fue legítimo: reglas, participación y rendición de cuentas."]:meter>=40?["Poder en construcción","Tuviste buenos y malos momentos. Lo legítimo se construye con transparencia en cada decisión."]:["Abuso de poder detectado","Tus decisiones concentraron poder sin control. Mira qué hace legítimo a un poder."];
+  stage.append(el("span","tag yl","Misiones completas"));
+  stage.append(el("h2",null,t[0]));
+  stage.append(el("div","meter","<div class='l'><span>Legitimidad final</span><span>"+meter+"%</span></div><div class='t'><i style='width:"+meter+"%'></i></div>"));
+  stage.append(el("p",null,t[1]));
+  stage.append(el("div","dato","Ahora veamos qué dicen los filósofos sobre todo esto. Cada nivel es corto."));
+  footer(go,"Siguiente",false);
+}
+function info(s,pct){
+  hud(s.tag,pct);stage.innerHTML="";
+  stage.append(el("span","tag",s.tag));
+  stage.append(el("h2",null,s.t));
+  const ul=el("ul","pts");s.pts.forEach(p=>ul.append(el("li",null,p)));stage.append(ul);
+  if(s.dato)stage.append(el("div","dato"+(s.ec?" ec":""),(s.ec?"<b>Ecuador:</b> ":"<b>Dato:</b> ")+s.dato));
+  if(s.yt){const a=el("a","vid","▶ "+s.yt.l);a.href=YT(s.yt.q);a.target="_blank";a.rel="noopener";stage.append(a)}
+  footer(()=>{addXP(5);go()},"Siguiente",true);
+}
+
+function seq(s,pct){
+  hud(s.tag,pct);let i=0,good=0;combo=0;
+  const step=()=>{
+    stage.innerHTML="";stage.append(el("span","tag pk",s.tag));stage.append(el("h2",null,s.t));
+    stage.append(el("p","mut",s.intro+" · "+(i+1)+" de "+s.items.length+(combo>1?"  <span class='streak'>Racha x"+combo+" 🔥</span>":"")));
+    const it=s.items[i];stage.append(el("div","scene",it.q));
+    const box=el("div","two");const fb=el("div");let done=false;
+    const bs=s.opts.map((t,k)=>{const b=el("button","opt",t);b.type="button";b.onclick=()=>{if(done)return;done=true;
+      bs.forEach(x=>x.disabled=true);
+      if(k===it.a){b.classList.add("ok");combo++;good++;addXP(10);boom(true);fb.className="fb ok";fb.innerHTML="¡Eso! "+it.e}
+      else{b.classList.add("no");bs[it.a].classList.add("ok");combo=0;fb.className="fb no";fb.innerHTML="Casi. "+it.e}
+      nx.disabled=false};box.append(b);return b});
+    if(s.opts.length>2){box.style.flexDirection="column";bs.forEach(b=>b.style.padding="15px")}
+    stage.append(box,fb);
+    const nx=footer(()=>{i++;if(i<s.items.length)step();else{go()}},i===s.items.length-1?"Terminar":"Siguiente",false);nx.disabled=true;
+  };
+  step();
+}
+function qintro(){
+  hud("Duelo final",100*STEPS.length/(STEPS.length+QZ.length));stage.innerHTML="";
+  stage.append(el("span","tag yl","Duelo final · vale nota"));
+  stage.append(el("h2",null,"¿Listo o lista?"));
+  stage.append(el("ul","pts","<li>10 preguntas, cada una vale <b>1 punto</b>.</li><li>Ves al instante si acertaste.</li><li>Al final sale tu <b>nota sobre 10</b> y tu rango.</li><li>Toma <b>captura de pantalla</b> de tu nota y envíala por la plataforma.</li>"));
+  const r=el("div","row");
+  const b=el("button","btn alt","Repasar");b.type="button";b.onclick=()=>{pos=1;show()};
+  const g=el("button","btn","¡Al duelo!");g.type="button";g.onclick=()=>{qi=0;score=0;answers=[];combo=0;quiz()};
+  r.append(b,g);stage.append(r);
+}
+function quiz(){
+  const q=QZ[qi];hud("Duelo · "+(qi+1)+" de "+QZ.length,100*(STEPS.length+qi)/(STEPS.length+QZ.length));
+  stage.innerHTML="";stage.append(el("span","tag yl","Ronda "+(qi+1)));
+  stage.append(el("p","mut","Puntaje: <b style='color:var(--lime)'>"+fmt(score)+"</b>"+(combo>1?" · <span class='streak'>Combo x"+combo+" 🔥</span>":"")));
+  stage.append(el("div","scene",q.q));
+  const it=mk(q);stage.append(it.node);const fb=el("div");stage.append(fb);
+  const r=el("div","row");const b=el("button","btn","Responder");b.type="button";b.disabled=true;r.append(b);stage.append(r);
+  it.onchange(()=>{b.disabled=!it.ready()});let done=false;
+  b.onclick=()=>{
+    if(!done){const f=it.check();done=true;score+=f;answers.push(f);
+      if(f>=1){combo++;boom(true)}else combo=0;
+      fb.className="fb "+(f>=1?"ok":"no");fb.innerHTML=(f>=1?"¡Correcto! ":f>0?"Parcial. ":"Uy, no. ")+q.e;
+      b.textContent=qi===QZ.length-1?"Ver mi nota":"Siguiente";b.scrollIntoView({behavior:"smooth",block:"center"})}
+    else{qi++;qi<QZ.length?quiz():result()}};
+}
+function result(){
+  const nota=Math.round(score*10)/10;
+  const d=new Date();const pad=n=>String(n).padStart(2,"0");
+  const fecha=pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()+" "+pad(d.getHours())+":"+pad(d.getMinutes());
+  const prev=load("filo-poder-int-"+U.name)||0;intento=prev+1;save("filo-poder-int-"+U.name,intento);
+  save("filo-poder-nota",{name:U.name,curso:U.curso,nota,fecha,intento});
+  try{if(window.registrarNota)registrarNota({curso:"1.º BGU Filosofía",grupo:String(U.curso).replace(/^1\.º BGU\s*/,""),evaluacion:"PODER: el juego · Relaciones de poder",nombre:U.name,nota,intento})}catch(_e){}
+  const rango=nota>=9?"Filósofo o filósofa del poder":nota>=7?"Ciudadano o ciudadana crítica":nota>=5?"Aprendiz de Sócrates":"Sigue practicando, ¡tú puedes!";
+  hud("Duelo terminado",100);stage.innerHTML="";boom(nota>=7);
+  stage.append(el("span","tag lm","Resultado"));
+  stage.append(el("h2",null,"PODER: el juego"));
+  const c=el("div","cert");
+  c.append(el("div","rank",rango),el("div","mut","Tu nota"),el("div","big",fmt(nota)+" / 10"));
+  const dl=el("dl");[["Estudiante",U.name],["Curso","Filosofía · "+U.curso],["Aciertos completos",answers.filter(a=>a>=1).length+" de "+QZ.length],["Intento",String(intento)],["Fecha y hora",fecha]].forEach(([a,b])=>{dl.append(el("dt",null,a),el("dd",null,b))});
+  c.append(dl);stage.append(c);
+  stage.append(el("div","shot","📸 <b>Toma una captura de pantalla de esta nota</b> y envíala por la plataforma. Debe verse tu nombre, la nota, la fecha y la hora."));
+  stage.append(el("p","mut","Puedes repetir el duelo para mejorar tu nota; vale el último intento."));
+  const r=el("div","row");
+  const a=el("button","btn alt","Repetir el duelo");a.type="button";a.onclick=()=>{qi=0;score=0;answers=[];combo=0;quiz()};
+  const b=el("button","btn alt","Repasar");b.type="button";b.onclick=()=>{pos=1;show()};
+  r.append(b,a);stage.append(r);
+}
+show();
+</script>
+</body>
+</html>
