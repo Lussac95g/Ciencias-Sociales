@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>Quiz: capitalismo monopolista y globalización</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+:root{--bg:#FFF6E3;--surface:#fff;--ink:#1D1B3A;--muted:#55527A;--line:#E6D9BD;--accent:#E8590C;--accent2:#7048E8;--ok:#168A4A;--ok-soft:#D7F5E3;--bad:#C2255C;--bad-soft:#FFE0EB;
+--display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.5 var(--body);padding:0 max(16px,env(safe-area-inset-left,0px)) 3rem}
+.wrap{max-width:46rem;margin:0 auto}
+header{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:1rem max(16px,env(safe-area-inset-left,0px))}
+header .brand{font:800 .8rem var(--display);letter-spacing:.08em;text-transform:uppercase}
+h1{font:800 1.8rem/1.15 var(--display);margin:.2rem 0 0;text-wrap:balance}
+h2{font:800 1.3rem var(--display);margin:0 0 .4rem}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:1rem;padding:1rem 1.1rem;margin-block:.9rem}
+input[type=text]{width:100%;font:inherit;padding:.65rem .8rem;border:2px solid var(--line);border-radius:.7rem;margin-block:.3rem;background:#fff;color:var(--ink)}
+.q{border:2px solid var(--line);border-radius:1rem;background:#fff;padding:1rem 1.1rem;margin-block:.9rem}
+.q.ok{border-color:var(--ok)}.q.bad{border-color:var(--bad)}
+.q h3{font:800 1.05rem var(--display);margin:0 0 .5rem}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:700;border:3px solid var(--line);background:#fff;border-radius:.8rem;padding:.6rem .85rem;margin-block:.4rem;cursor:pointer;color:var(--ink)}
+.opt.sel{border-color:var(--accent2);background:#EFE9FF}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.why{font-size:.92rem;color:var(--muted);margin:.3rem 0 0}
+.btn{font:inherit;font-weight:800;background:var(--accent);color:#fff;border:0;border-radius:.8rem;padding:.7rem 1.3rem;box-shadow:0 .18em 0 #0003;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:default}
+.msg{color:var(--bad);font-weight:700;min-height:1.4em}
+.card{display:none;border:4px solid var(--ink);border-radius:1.2rem;background:#fff;padding:1.1rem 1.2rem;margin-block:1rem;box-shadow:.4rem .4rem 0 var(--ink)}
+.card.show{display:block}
+.big{font:800 3.4rem/1 var(--display);color:var(--accent)}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin:.6rem 0 0}.card dt{font-weight:800}.card dd{margin:0;overflow-wrap:anywhere}
+.shot{background:#FFEAB8;border:2px solid #F2C45A;border-radius:.9rem;padding:.7rem 1rem;font-weight:700}
+.note{font-size:.9rem;color:var(--muted)}
+</style></head><body><div class="wrap">
+<header><span class="brand">3 BGU · Historia · Segundo trimestre</span><h1>Quiz: capitalismo monopolista y globalización</h1></header>
+<section class="panel" id="datos"><h2>Tus datos</h2><p class="note">Aparecerán en la captura de tu nota.</p>
+<input type="text" id="nom" placeholder="Nombres y apellidos" autocomplete="name" aria-label="Nombres y apellidos"><input type="text" id="cur" placeholder="Curso (ej. 3BA)" aria-label="Curso">
+<p class="msg" id="msg"></p></section>
+<section class="panel"><h2>Cómo funciona</h2><ol><li>Escribe tu nombre y tu curso.</li><li>Responde las 10 preguntas. Cada una vale 1 punto.</li><li>Pulsa «Calificar». Verás tu nota sobre 10.</li><li>Toma una captura de pantalla de la tarjeta de tu nota y envíala.</li></ol></section>
+<div id="qs"></div>
+<div class="row"><button class="btn" id="go">Calificar</button></div>
+<section class="card" id="card" aria-live="polite"><div class="note">Tarjeta de calificación</div><div class="big" id="nota">0</div><div id="det"></div>
+<dl><dt>Estudiante</dt><dd id="cn"></dd><dt>Curso</dt><dd id="cc"></dd><dt>Intento</dt><dd id="ci"></dd><dt>Fecha y hora</dt><dd id="cf"></dd><dt>Tema</dt><dd>Capitalismo monopolista y globalización</dd></dl></section>
+<div class="shot" id="shot" style="display:none">Toma una captura de pantalla de la tarjeta de tu nota (con tu nombre, curso y fecha) y envíala. Luego baja para revisar tus respuestas.</div>
+<div class="panel" id="again" style="display:none"><p>Puedes intentar de nuevo. En la captura se ve el número de intento.</p><button class="btn ghost" id="re">Nuevo intento</button></div>
+</div>
+<script>
+const Q=[
+ ['Una sola empresa es la única vendedora de gasolina en todo un país. Esto se llama…',['Monopolio','Cártel','Trueque','Cooperativa'],0,'Un solo vendedor domina el mercado.'],
+ ['Cuatro empresas de cemento acuerdan vender al mismo precio para no competir. Esto es un…',['Cártel','Monopolio estatal','Holding','Mercado libre'],0,'Son empresas independientes que se ponen de acuerdo.'],
+ ['¿Qué ley de Estados Unidos (1890) intentó limitar los monopolios y los trusts?',['Ley Sherman','Ley de Indias','Plan Marshall','Tratado de Versalles'],0,'La ley Sherman fue la primera ley antimonopolio importante.'],
+ ['La unión del capital de los bancos con el capital de la industria se llama…',['Capital financiero','Capital comercial','Capital natural','Capital humano'],0,'Los bancos y la industria se unieron en grandes grupos.'],
+ ['¿Por qué las potencias industriales buscaban colonias hacia 1884 y 1914 (imperialismo)?',['Para conseguir materias primas, mercados y lugares donde invertir','Para repartir tierras entre los campesinos','Para eliminar el comercio','Para cerrar sus fronteras'],0,'Buscaban materias primas baratas, mercados y dónde invertir capital.'],
+ ['¿Qué relación hay entre el capitalismo monopolista y la globalización?',['Las grandes empresas se hicieron transnacionales y reparten su producción por el mundo','No tienen ninguna relación','La globalización eliminó a todas las empresas grandes','El monopolio apareció solo después de internet'],0,'Las grandes empresas crecieron hasta operar en muchos países.'],
+ ['¿Qué factores impulsaron la globalización desde los años 1980?',['Internet, el transporte en contenedores y la apertura del comercio','El regreso del trueque','El cierre de las fronteras','El fin de las empresas'],0,'La tecnología y la apertura comercial conectaron las economías.'],
+ ['¿Para qué se creó la Organización Mundial del Comercio (OMC) en 1995?',['Para regular el comercio entre países','Para dar préstamos a los hogares','Para elegir presidentes','Para fabricar productos'],0,'Regula las reglas del comercio internacional.'],
+ ['Un productor ecuatoriano de flores vende en otro continente. ¿Qué ventaja y qué riesgo tiene?',['Ventaja: más mercados. Riesgo: depende de los precios y de la demanda internacional','Ventaja: no necesita clientes. Riesgo: ninguno','Ventaja: no paga impuestos. Riesgo: ninguno','Ventaja: vende solo en su barrio. Riesgo: falta de clientes'],0,'Vender al mundo abre mercados, pero expone a los cambios de precios.'],
+ ['Un celular se diseña en un país, sus piezas se ensamblan en otro y se vende en Ecuador. Esto es una…',['Cadena global de valor','Economía de subsistencia','Hacienda colonial','Planificación central'],0,'La producción se reparte entre varios países.']
+];
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let order,ans,graded;
+function render(){order=shuffle(Q.map((_,i)=>i));ans={};graded=false;const h=$('#qs');h.innerHTML='';
+ order.forEach((qi,n)=>{const q=Q[qi];const d=document.createElement('div');d.className='q';d.id='q'+qi;d.innerHTML='<h3>'+(n+1)+'. '+q[0]+'</h3>';
+  shuffle(q[1].map((t,i)=>[t,i])).forEach(([t,i],k)=>{const b=document.createElement('button');b.className='opt';b.textContent='abcd'[k]+') '+t;b.dataset.i=i;
+   b.onclick=()=>{if(graded)return;ans[qi]=i;[...d.querySelectorAll('.opt')].forEach(x=>x.classList.toggle('sel',x===b))};d.appendChild(b)});h.appendChild(d)});
+ ['card','shot','again'].forEach(id=>{const e=$('#'+id);e.classList.remove('show');if(id!=='card')e.style.display='none'});$('#go').disabled=false}
+function intento(){let n=1;try{n=(+localStorage.getItem('quizcap_n')||0)+1;localStorage.setItem('quizcap_n',n)}catch(e){n=window.__n=(window.__n||0)+1}return n}
+$('#go').onclick=()=>{const nom=$('#nom').value.trim(),cur=$('#cur').value.trim();
+ if(!nom||!cur){$('#msg').textContent='Escribe tu nombre y tu curso antes de calificar.';$('#datos').scrollIntoView({behavior:'smooth'});return}
+ $('#msg').textContent='';
+ const faltan=Q.length-Object.keys(ans).length;
+ if(faltan>0&&!confirm('Te faltan '+faltan+' pregunta(s) sin responder y valen 0. ¿Calificar igual?'))return;
+ graded=true;let ok=0;
+ order.forEach(qi=>{const q=Q[qi],d=$('#q'+qi);const good=ans[qi]===q[2];if(good)ok++;d.classList.add(good?'ok':'bad');
+  [...d.querySelectorAll('.opt')].forEach(b=>{b.disabled=true;if(+b.dataset.i===q[2])b.classList.add('right');else if(+b.dataset.i===ans[qi])b.classList.add('wrong')});
+  const p=document.createElement('p');p.className='why';p.textContent=(good?'Correcto. ':(ans[qi]===undefined?'Sin responder. ':'Incorrecto. '))+q[1][q[2]]+'. '+q[3];d.appendChild(p)});
+ const nota=ok.toFixed(2).replace('.',',');
+ $('#nota').textContent=nota+' / 10';$('#det').textContent='Aciertos: '+ok+' de '+Q.length;
+ $('#cn').textContent=nom;$('#cc').textContent=cur;$('#ci').textContent=intento();
+ $('#cf').textContent=new Date().toLocaleString('es-EC',{timeZone:'America/Guayaquil',dateStyle:'medium',timeStyle:'short'});
+ $('#card').classList.add('show');$('#shot').style.display='block';$('#again').style.display='block';$('#go').disabled=true;
+ $('#card').scrollIntoView({behavior:'smooth',block:'start'})};
+$('#re').onclick=()=>{render();window.scrollTo({top:0,behavior:'smooth'})};
+render();
+</script></body></html>
