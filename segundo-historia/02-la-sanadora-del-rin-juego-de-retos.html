@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Sanadora del Rin</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Concepto: manuscrito iluminado. Pergamino, tinta y sello lacre. Un juego de retos por decisiones: cada elección cambia cuatro marcadores y revela un dato histórico real. */
+:root{--bg:#EFE3C8;--paper:#F8F0DC;--ink:#2B1D12;--muted:#6B5842;--line:#CDB98F;--accent:#7A1F2B;--accent-soft:#EBD3CF;--onacc:#FFF8EC;--ok:#2F6B3A;--ok-soft:#DDEBD6;--bad:#9C2A1E;--bad-soft:#F3D9D2;--gold:#A87414;--gold-soft:#F2E2B6;--blue:#2A4F73;--blue-soft:#D9E4EE;
+--title:"Cinzel","Palatino Linotype",Palatino,Georgia,serif;--body:"EB Garamond","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--ui:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17110B;--paper:#241A11;--ink:#F1E4C8;--muted:#BBA886;--line:#4A3924;--accent:#E0707C;--accent-soft:#3D1F22;--onacc:#1B0F0A;--ok:#7FCB8B;--ok-soft:#1F3322;--bad:#F08A78;--bad-soft:#3C1E19;--gold:#E3B04B;--gold-soft:#3A2D12;--blue:#8DB6DE;--blue-soft:#1B2B3B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17110B;--paper:#241A11;--ink:#F1E4C8;--muted:#BBA886;--line:#4A3924;--accent:#E0707C;--accent-soft:#3D1F22;--onacc:#1B0F0A;--ok:#7FCB8B;--ok-soft:#1F3322;--bad:#F08A78;--bad-soft:#3C1E19;--gold:#E3B04B;--gold-soft:#3A2D12;--blue:#8DB6DE;--blue-soft:#1B2B3B;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:clamp(20px,2.8vw,24px);line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 40px;min-height:100vh}
+#app{max-width:820px;margin:0 auto}
+h1,h2,h3{font-family:var(--title);margin:0;text-wrap:balance;line-height:1.2}
+button{font-family:var(--ui);cursor:pointer}
+.hud{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;border-bottom:2px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.m{min-width:0}
+.m .lb{font:700 clamp(12px,2.4vw,15px)/1.1 var(--ui);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:4px}
+.m .nm{font:700 clamp(11px,2.5vw,14px)/1.1 var(--ui);color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis}
+.m .lb{font-size:clamp(15px,3vw,19px)!important}
+.bar{height:12px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;border-radius:7px;transition:width .5s}
+.m.s i{background:#C0392B}.m.c i{background:#2F6B3A}.m.x i{background:#7A3E8F}.m.k i{background:#C08A1B}
+.m.x.alto i{background:#B3261E;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:clamp(18px,3.4vw,30px);margin-top:16px;box-shadow:0 3px 0 var(--line)}
+.cap{font:700 clamp(13px,2.4vw,16px)/1.2 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.ico{font-size:clamp(46px,9vw,68px);line-height:1}
+.scene h2{font-size:clamp(25px,4.6vw,36px);margin:8px 0 12px}
+.scene p{margin:.6em 0}
+.dial{border-left:5px solid var(--accent);padding:2px 0 2px 14px;font-style:italic;margin:.8em 0}
+.opts{display:grid;gap:12px;margin-top:18px}
+.opt{display:block;width:100%;text-align:left;padding:16px 18px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 clamp(18px,2.6vw,22px)/1.35 var(--body);min-height:56px;transition:transform .12s,border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}
+.opt:focus-visible,.go:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.opt:disabled{opacity:.55;cursor:not-allowed}
+.opt .need{display:block;font:700 15px/1.3 var(--ui);color:var(--bad);margin-top:6px}
+.opt.herb{display:flex;gap:12px;align-items:center}
+.opt.herb b{font-size:34px}
+.go{display:inline-block;margin-top:20px;padding:15px 26px;border-radius:14px;border:0;background:var(--accent);color:var(--onacc);font:800 clamp(18px,2.8vw,22px)/1 var(--ui);min-height:54px}
+.go.sec{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.fx{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font:800 clamp(15px,2.6vw,18px)/1 var(--ui);padding:8px 12px;border-radius:999px}
+.chip.p{background:var(--ok-soft);color:var(--ok)}.chip.n{background:var(--bad-soft);color:var(--bad)}
+.dato{background:var(--gold-soft);border:2px solid var(--gold);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:clamp(18px,2.6vw,21px)}
+.dato b{font:800 clamp(13px,2.3vw,15px)/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px}
+.res{background:var(--blue-soft);border-radius:14px;padding:14px 16px;margin-top:14px}
+.seal{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--accent);color:var(--onacc);font:800 38px/1 var(--title);box-shadow:inset 0 0 0 5px rgba(255,255,255,.18),0 4px 0 rgba(0,0,0,.2)}
+.title h1{font-size:clamp(34px,8vw,64px);letter-spacing:.03em;margin:14px 0 6px}
+.sub{font-style:italic;color:var(--muted);font-size:clamp(20px,3vw,26px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}.hud{gap:6px}}
+.arch{display:grid;gap:10px;margin-top:10px}
+.arch div{border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg);font-size:clamp(17px,2.4vw,20px)}
+.arch .lock{opacity:.5}
+.arch b{font-family:var(--title)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.bd{padding:9px 13px;border-radius:12px;border:2px solid var(--line);font:700 clamp(15px,2.4vw,18px)/1.2 var(--ui)}
+.bd.on{background:var(--gold-soft);border-color:var(--gold)}
+.bd.off{opacity:.45}
+.small{font:600 15px/1.4 var(--ui);color:var(--muted)}
+.tag-win{color:var(--ok)}.tag-lose{color:var(--bad)}
+ul.q{padding-left:1.2em}ul.q li{margin:.4em 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+/* ===== Datos ===== */
+var ARCHIVO={
+ hild:{n:"Hildegarda de Bingen",a:"1098–1179",d:"Abadesa del Rin. Escribió Physica y Causae et curae sobre plantas y enfermedades, y compuso música. Fue consultada por papas y emperadores."},
+ trota:{n:"Trota de Salerno",a:"siglo XII",d:"Textos sobre salud de las mujeres (partos, menstruación, fertilidad) se le atribuyen. En Salerno hubo mujeres médicas, algo casi imposible en las universidades."},
+ leonor:{n:"Leonor de Aquitania",a:"1122–1204",d:"Duquesa de Aquitania y reina de Francia y de Inglaterra. Gobernó territorios enormes, pero su poder dependía de su rango, no de su sexo."},
+ porete:{n:"Marguerite Porete",a:"† 1310",d:"Beguina y autora de El espejo de las almas simples. Fue quemada en París por herejía; su libro circuló escondido."},
+ juana:{n:"Juana de Arco",a:"1412–1431",d:"Campesina que lideró tropas francesas. Fue juzgada por un tribunal eclesiástico y quemada a los 19 años; su caso se revisó y se anuló en 1456."},
+ christine:{n:"Christine de Pizan",a:"1364–c. 1430",d:"Viuda que vivió de escribir. En La Ciudad de las Damas (1405) respondió a quienes decían que las mujeres eran inferiores."}
+};
+var BADGES={
+ bot:{i:"🌿",n:"Botánica",d:"Acertar las 3 plantas del huerto"},
+ voz:{i:"🗣️",n:"Voz firme",d:"Defender a otra mujer en público"},
+ ali:{i:"🤝",n:"Aliada",d:"Ganarte al cura como aliado"},
+ cua:{i:"📓",n:"Cuaderno abierto",d:"Presentar tu saber ante el inquisidor"},
+ sin:{i:"✋",n:"Sin falsa confesión",d:"Resistir la presión del interrogatorio"},
+ viv:{i:"🕊️",n:"Sobreviviente",d:"Llegar viva al final"},
+ sab:{i:"📚",n:"Sabia",d:"Terminar con Saber 70 o más"},
+ pue:{i:"🏘️",n:"Querida por el pueblo",d:"Terminar con Confianza 70 o más"}
+};
+function ch(t,fx,res,ex){var o={t:t,fx:fx||{},res:res||""};if(ex){for(var k in ex)o[k]=ex[k]}return o}
+var SC=[
+{id:"intro"},
+{cap:"Capítulo I · Hija de sierva",ic:"🌾",t:"El amanecer en la aldea",
+ p:["Año 1484, orillas del río Rin, Sacro Imperio. Eres <b>Elsa</b>, tienes 19 años y vives en una aldea que pertenece a un señor feudal. Tu madre, la sanadora del pueblo, murió el invierno pasado. Te dejó un huerto de hierbas y todo lo que sabía, guardado solo en la memoria.","Antes de que salga el sol debes elegir: el señor exige trabajo gratis en sus tierras, pero los enfermos de la aldea ya te buscan."],
+ o:[
+  ch("Ir primero al campo del señor, como manda la costumbre",{c:5,x:-2},"Cumples tu deber. El mayordomo Konrad te ve obediente. Pero al mediodía ya hay tres vecinos esperando en tu puerta, y tu huerto quedó sin regar.",{}),
+  ch("Ir primero al huerto de tu madre, con el rocío",{k:8,s:-5,x:4},"Recoges hierbas frescas y llegas tarde al campo. Te multan con una hogaza de pan, y Konrad anota tu nombre.",{}),
+  ch("Ofrecerle a Konrad un remedio para su tos a cambio de tiempo",{c:6,k:4,x:3},"El mayordomo acepta, tose menos y te mira distinto: ahora sabe que tu saber vale.",{})
+ ],
+ d:"En el feudalismo, los campesinos (siervos y vasallos pobres) debían trabajar días enteros en las tierras del señor (la <i>corvea</i>) y pagar tributos. Las mujeres hacían además el trabajo de la casa, el huerto, hilar y cuidar a los enfermos: una doble jornada."},
+{cap:"Capítulo I · Hija de sierva",ic:"🧺",t:"El huerto de mamá: ¿qué planta sana?",herb:true},
+{cap:"Capítulo I · Hija de sierva",ic:"🌙",t:"Te encuentran con las hierbas",
+ p:["Al atardecer vuelves con las manos llenas de plantas. En el camino te cierran el paso el <b>padre Anselmo</b>, el cura de la aldea, y Konrad, el mayordomo.","<div class='dial'>—¿Qué llevas ahí, muchacha? Las mujeres solas con yerbas al anochecer dan que hablar.</div>"],
+ o:[
+  ch("Explicar con calma: Dios puso las plantas para sanar, como en los herbarios de los monasterios",{c:8,x:3},"Anselmo gruñe, pero conoce los libros de hierbas del monasterio. Te deja seguir con una condición: que reces mientras preparas tus remedios.",{arch:"hild"}),
+  ch("Mentir: «Es para el estofado»",{x:12,c:-3},"Konrad huele el manojo y no te cree. Aprenden que mientes, y eso pesa más que las hierbas.",{arch:"hild"}),
+  ch("Ofrecer curar la tos de la madre del cura",{c:12,k:5,x:-3},"Con miel y tomillo, la anciana duerme esa noche sin toser. Anselmo queda en deuda contigo.",{flag:"ali",badge:"ali",arch:"hild"})
+ ],
+ d:"La Iglesia no prohibía la medicina natural. Los monasterios tenían huertos medicinales, y la abadesa <b>Hildegarda de Bingen</b> escribió sobre plantas hacia 1150. Lo que se condenaba era la magia y el pacto con el Diablo. Esa frontera, tan borrosa, será la trampa de las acusaciones."},
+{cap:"Capítulo I · Hija de sierva",ic:"⛪",t:"El sermón del domingo",
+ p:["En misa, el sermón habla de Eva: por ella entró el pecado en el mundo. Un fraile invitado repite que la mujer es «un hombre incompleto» y que debe obedecer al padre y luego al marido.","A la salida, ves que tu vecina <b>Greta</b> tiene un ojo morado. Todos miran para otro lado."],
+ o:[
+  ch("Callar y bajar la mirada",{x:-3},"Sobrevives sin llamar la atención. Pero Greta vuelve a casa sola, y tú lo sabes.",{}),
+  ch("Llevarle a Greta un ungüento en secreto y decirle que las beguinas de Colonia acogen a mujeres",{c:6,k:5,x:4},"Greta llora y te abraza. Sembraste una idea peligrosa: que una mujer puede tener otra vida.",{arch:"juana"}),
+  ch("Reclamar en voz alta al cura y al marido de Greta",{x:25,c:-4},"Hay silencio. Te llaman «lengua larga» y soberbia. Los castigos públicos para mujeres que hablaban de más eran comunes. Quedas marcada.",{flag:"voz",badge:"voz",arch:"juana"})
+ ],
+ d:"Aristóteles describió a la mujer como un varón «incompleto» y Tomás de Aquino repitió esa idea en el siglo XIII. A la vez, la Iglesia veneraba a <b>María</b> como modelo. En la práctica, las mujeres vivían bajo la tutela del padre y luego del marido, con menos peso legal que un hombre. <b>Juana de Arco</b> (1412–1431), una campesina, desafió todo eso y terminó en la hoguera."},
+{cap:"Capítulo II · Cuando la vida decide por ti",ic:"💍",t:"Una propuesta de matrimonio",
+ p:["Konrad, viudo y de cuarenta años, pide tu mano. Su familia tiene casa de piedra y comida segura. El señor feudal cobra una <b>tasa</b> por autorizar los casamientos de sus siervas.","Si aceptas, tu marido administrará lo tuyo. Si rechazas, quedas sola, sin protector y con un huerto que muchos miran con envidia."],
+ o:[
+  ch("Aceptar: seguridad y techo",{s:12,x:-12,k:-6,c:3},"Tienes comida y nadie te molesta. Pero ahora tus remedios dependen de lo que permita Konrad.",{flag:"cas"}),
+  ch("Aceptar solo si tu huerto y tus remedios siguen siendo tuyos",null,null,{fn:function(S){
+     if(S.c>=35)return{fx:{c:5,x:-6,s:6},res:"Tu fama de sanadora pesa: Konrad acepta tus condiciones por escrito ante el cura. Es un pacto raro, pero real.",flag:"cas",flag2:"acu"};
+     return{fx:{c:-5,x:10},res:"Konrad se ofende: «una mujer no negocia». Aún no tienes fama suficiente para exigir. Se corre el rumor de que eres orgullosa.",flag:null}}}),
+  ch("Rechazar y buscar refugio con las beguinas de Colonia",{s:-6,c:-4,x:6,k:4},"Te dicen que viajar sola es mala idea, pero en el camino conoces a una beguina que te enseña a leer unas líneas en latín.",{flag:"beg",arch:"leonor"})
+ ],
+ d:"Una novia necesitaba <i>dote</i> y un permiso: en muchas zonas los señores cobraban para autorizar bodas de siervos. Casadas, las mujeres quedaban bajo la tutela del marido. Las mujeres nobles como <b>Leonor de Aquitania</b> (1122–1204) tuvieron poder real, pero era por su rango, no por su sexo. Las beguinas eran laicas que vivían en comunidad sin votos, en el Rin y los Países Bajos."},
+{cap:"Capítulo II · Cuando la vida decide por ti",ic:"🤒",t:"Fiebres en la aldea",
+ p:["Una epidemia de fiebres recorre la aldea. La gente culpa al «aire malo» y a los extraños. En el mercado, tu vecina <b>Úrsula</b> señala a la viuda Margareth, que vive sola: «Ella trajo el mal».","Todos te miran: eres la que sabe de plantas."],
+ o:[
+  ch("Hervir el agua, separar a los enfermos y dar corteza de sauce con miel",{c:15,k:8,s:-10,x:4},"Te agotas, pero la mayoría mejora. Nadie entiende por qué funciona; para el pueblo, es tu mano la que cura.",{}),
+  ch("Rezar y encerrarte hasta que pase",{x:-4,c:-6,s:6},"No te enfermas, pero el pueblo recuerda que no ayudaste cuando más se te necesitaba.",{}),
+  ch("Defender públicamente a Margareth: la enfermedad no la trajo ella",{c:10,x:14,k:3},"Algunos te apoyan; Úrsula te mira con rencor. Acabas de ganar una amiga y una enemiga.",{flag:"voz",badge:"voz",arch:"porete"})
+ ],
+ d:"Cuando llegó la Peste Negra (1347–1351), se culpó a otros. En <b>Estrasburgo (1349)</b> cientos de judíos fueron quemados por una acusación falsa. Buscar culpables era más fácil que entender las causas. Esa misma lógica alimentó después la caza de brujas. Marguerite Porete, beguina quemada en 1310, es otro caso de «culpable» fabricado."},
+{cap:"Capítulo II · Cuando la vida decide por ti",ic:"🕯️",t:"El parto difícil",
+ p:["De madrugada te llaman: la hija del molinero lleva dos días en parto y el bebé viene mal acomodado. No hay médico: los médicos con título eran hombres formados en universidades que no admitían mujeres, y no iban a las aldeas.","El padre Anselmo dice que el dolor es el castigo de Eva y que solo hay que rezar."],
+ o:[
+  ch("Ayudar: cambiar la postura, compresas tibias y manzanilla para calmar",{k:9,c:12,x:4,s:-5},"Tras horas largas, nace una niña sana. El molinero llora de alivio. La aldea sabrá quién estuvo ahí.",{arch:"trota"}),
+  ch("Llamar a la partera mayor, Hanna, y apoyarla sin estorbar",{c:6,x:-2,k:3},"Entre las dos logran el parto. Aprendes sin arriesgarte demasiado.",{arch:"trota"}),
+  ch("Negarte: «no es asunto mío»",{x:-6,c:-12,k:-3},"La madre sobrevive por poco. Nadie te lo reprocha en voz alta, pero te llevarás el peso de esa noche.",{arch:"trota"})
+ ],
+ d:"Las parteras eran el principal cuidado de salud de las mujeres. En Salerno (Italia) hubo mujeres que escribían sobre salud femenina, y a <b>Trota de Salerno</b> (siglo XII) se le atribuyen textos sobre partos y enfermedades de mujeres. Siglos después, el <i>Malleus Maleficarum</i> acusó a las parteras de brujería: saber demasiado se volvió peligroso."},
+{cap:"Capítulo III · La sospecha",ic:"⛈️",t:"El granizo y la vaca muerta",
+ p:["Invierno de 1484. Una tormenta de granizo arrasa la cosecha y la vaca de Úrsula amanece muerta. Úrsula, que te tiene rencor, va a ver al cura: «Elsa tiene un pacto. Mi vaca murió por su culpa».","Al mismo tiempo llega a la región un <b>inquisidor dominico, fray Bernardo</b>, con una bula del Papa que dice que las brujas existen y deben ser perseguidas."],
+ o:[
+  ch("Presentarte voluntariamente con tus hierbas y tu cuaderno de remedios",{c:5,x:10,k:5},"Muestras cada planta y cada uso. Fray Bernardo ojea tus notas con el ceño fruncido, pero ve que no hay nada diabólico.",{badge:"cua"}),
+  ch("Pedir amparo al padre Anselmo",null,null,{fn:function(S){
+     if(S.f.ali)return{fx:{x:-15,c:5},res:"Anselmo te debe una noche sin tos de su madre. Habla por ti ante fray Bernardo: «esta muchacha reza y cura».",};
+     return{fx:{x:12},res:"Anselmo desconfía: no tienes con él ninguna deuda. Se encoge de hombros y te deja sola ante el inquisidor."}}}),
+  ch("Esconder todas tus plantas y no decir nada",{x:16,k:-5},"Fray Bernardo registra tu casa y encuentra los manojos escondidos. Esconder pesa más que enseñar.",{})
+ ],
+ d:"En diciembre de 1484, el papa Inocencio VIII publicó la bula <i>Summis desiderantes affectibus</i> contra la brujería. El inquisidor <b>Heinrich Kramer</b> intentó juzgar a mujeres en Innsbruck en 1485, pero el obispo Georg Golser frenó el proceso. Kramer escribió luego el <i>Malleus Maleficarum</i> (hacia 1486–1487), donde afirmaba que las mujeres eran más propensas a la brujería. Muchas acusaciones empezaban con vecinos enemistados."},
+{cap:"Capítulo III · La sospecha",ic:"⚖️",t:"El interrogatorio",
+ p:["Fray Bernardo te mira fijo.","<div class='dial'>—¿Quién te enseñó? ¿Por qué sabes lo que sabes? ¿Has invocado al Diablo? Si confiesas, será más fácil.</div>","A lo lejos, un ayudante prepara las cuerdas y las tenazas."],
+ o:[
+  ch("Responder con fe y precisión: tu madre, los herbarios, y que rezas mientras preparas",{x:-10,c:4,k:3},"Fray Bernardo toma notas. Tu calma lo desconcierta.",{badge:"sin"}),
+  ch("Replicar: «Dios dio las plantas y la razón. ¿Por qué sería pecado entenderlas?»",{x:16,k:6,c:3},"Acabas de decir algo cierto y peligroso. Dos escribanos se miran: una mujer que argumenta.",{badge:"sin"}),
+  ch("«Confesar» lo que quieren oír para que termine",{x:45,s:-20,c:-10},"Los tormentos te hicieron firmar. Una confesión forzada vale como prueba, y la que firmas no te sirve de nada.",{})
+ ],
+ d:"Desde la bula <i>Ad extirpanda</i> (1252), la Inquisición podía usar tortura. Las confesiones forzadas eran el principal «prueba». Hacia el año 900, el <i>Canon Episcopi</i> había calificado los vuelos nocturnos de brujas como ilusiones, pero esa idea se perdió. La mayor parte de la caza de brujas ocurrió después de la Edad Media, entre 1550 y 1650, y se estima que 40 000 a 50 000 personas fueron ejecutadas, cerca del 75 al 80 % mujeres."},
+{cap:"Capítulo III · La sospecha",ic:"🏛️",t:"La defensa",
+ p:["Tienes derecho a una defensa mínima. Debes elegir cómo usar el poco tiempo que te queda antes de la sentencia."],
+ o:[
+  ch("Llamar a testigos: las personas a las que curaste",null,null,{fn:function(S){
+     if(S.c>=50)return{fx:{x:-28,c:5},res:"Pasan el molinero, la madre de Jakob, Greta, el jornalero. Todos dicen lo mismo: «nos curó». El tribunal escucha."};
+     return{fx:{x:-10},res:"Solo dos personas se atreven a hablar por ti. Ayuda, pero la aldea te teme más de lo que te quiere."}}}),
+  ch("Apelar al obispo para que revise el caso",{x:-16,c:3},"Es un camino lento, pero un obispo prudente puede frenar a un inquisidor ansioso. Tu caso queda en suspenso.",{}),
+  ch("Acusar a Úrsula de envidia y de inventar todo",{x:10,c:-5,k:2},"Dices la verdad, pero acusar a quien te acusó se ve como otra señal de rebeldía.",{})
+ ],
+ d:"Muchas acusaciones nacían de rencillas de vecinos: disputas por tierras, herencias o simples celos. Algunos obispos y jueces locales frenaron procesos por falta de pruebas, como el obispo Golser en Innsbruck. El resultado dependía de la comunidad, del juez y de la fama de la acusada."},
+{cap:"Capítulo IV · El camino",ic:"🛤️",t:"Y ahora, ¿qué vas a hacer con tu vida?",final:true}
+];
+
+/* ===== Estado ===== */
+var S,STORE="sanadora-rin-v1",best={};
+function load(){try{best=JSON.parse(localStorage.getItem(STORE)||"{}")}catch(e){best={}}}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(best))}catch(e){}}
+function nuevo(){S={i:0,s:80,c:40,x:10,k:20,f:{},badges:{},arch:{},hist:[],herbOk:0,herbRound:0,mode:"play"}}
+function cl(v){return Math.max(0,Math.min(100,v))}
+var app=document.getElementById("app");
+
+/* ===== HUD ===== */
+function hud(){
+ var m=[["s","❤️","Salud"],["c","🤝","Confianza"],["x","👁️","Sospecha"],["k","📜","Saber"]],h='<div class="hud">';
+ m.forEach(function(a){var v=S[a[0]];h+='<div class="m '+a[0]+(a[0]==="x"&&v>=70?" alto":"")+'"><div class="lb"><span>'+a[1]+'</span><span>'+v+'</span></div><div class="bar"><i style="width:'+v+'%"></i></div><div class="nm">'+a[2]+'</div></div>'});
+ return h+"</div>"
+}
+function chips(fx){
+ var N={s:"Salud",c:"Confianza",x:"Sospecha",k:"Saber"},h='<div class="fx">';
+ for(var k in fx){if(!fx[k])continue;
+  var good=(k==="x")?fx[k]<0:fx[k]>0;
+  h+='<span class="chip '+(good?"p":"n")+'">'+(fx[k]>0?"+":"")+fx[k]+" "+N[k]+"</span>"}
+ return h+"</div>"
+}
+function apply(fx){for(var k in fx){S[k]=cl(S[k]+fx[k])}}
+function arch(id){if(id)S.arch[id]=1}
+
+/* ===== Pantallas ===== */
+function intro(){
+ var bs=Object.keys(best.b||{}).length,en=Object.keys(best.e||{}).length;
+ app.innerHTML='<div class="card title" style="text-align:center;margin-top:30px"><div class="seal">E</div><div class="cap" style="margin-top:14px">Historia · 2 BGU · Europa medieval, 1484</div><h1>La Sanadora del Rin</h1><div class="sub">Sobrevive. Sana. Decide.</div>'+
+ '<p style="text-align:left;margin-top:22px">Eres <b>Elsa</b>, hija de una curandera en una aldea feudal junto al Rin. Cada decisión cambia cuatro marcadores y revela un hecho histórico real. Elsa es un personaje inventado; las leyes, las personas y los hechos de cada reto <b>sí existieron</b>.</p>'+
+ '<div class="grid2" style="text-align:left;margin:14px 0"><div class="res">❤️ <b>Salud</b>: si llega a 0, caes enferma.<br>🤝 <b>Confianza</b>: cuánto te quiere el pueblo.</div><div class="res">👁️ <b>Sospecha</b>: si llega a 100, te juzgan.<br>📜 <b>Saber</b>: lo que aprendes y sabes hacer.</div></div>'+
+ '<p class="small" style="text-align:left">Hay '+Object.keys(BADGES).length+' insignias y 7 finales. No hay una sola forma de ganar. '+(bs||en?"Llevas "+bs+" insignias y "+en+" finales descubiertos.":"")+'</p>'+
+ '<button class="go" id="start">Comenzar el juego</button><p class="small" style="margin-top:16px">Las plantas son parte de la historia. No uses este juego como guía médica.</p></div>';
+ document.getElementById("start").onclick=function(){nuevo();draw()}
+}
+function draw(){
+ var sc=SC[S.i];
+ if(sc.id==="intro"){S.i=1;return draw()}
+ if(sc.herb)return herb();
+ if(sc.final)return finalScene();
+ var h=hud()+'<div class="card scene"><div class="cap">'+sc.cap+" · Reto "+S.i+'</div><div class="ico" aria-hidden="true">'+sc.ic+"</div><h2>"+sc.t+"</h2>"+sc.p.map(function(p){return p.indexOf("<div")===0?p:"<p>"+p+"</p>"}).join("")+'<div class="opts" id="opts">';
+ sc.o.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'">'+o.t+"</button>"});
+ app.innerHTML=h+"</div></div>";
+ app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){choose(sc,+b.dataset.i)}});
+ window.scrollTo(0,0)
+}
+function choose(sc,i){
+ var o=sc.o[i],r=o;
+ if(o.fn){r=o.fn(S)}
+ var fx=r.fx||{},res=r.res||o.res,fl=r.flag!==undefined?r.flag:o.flag,fl2=r.flag2;
+ apply(fx);if(fl)S.f[fl]=1;if(fl2)S.f[fl2]=1;
+ if(o.badge)S.badges[o.badge]=1;
+ arch(o.arch);S.hist.push(sc.t+": "+o.t);
+ var h=hud()+'<div class="card scene"><div class="cap">Consecuencia</div><div class="ico" aria-hidden="true">'+sc.ic+"</div><p><b>Elegiste:</b> "+o.t+"</p>"+chips(fx)+'<div class="res">'+res+"</div>"+(sc.d?'<div class="dato"><b>Dato histórico real</b>'+sc.d+"</div>":"")+'<button class="go" id="nx">Continuar</button></div>';
+ app.innerHTML=h;window.scrollTo(0,0);
+ document.getElementById("nx").onclick=function(){next()}
+}
+function next(){
+ if(S.x>=100)return ending("juicio");
+ if(S.s<=0)return ending("salud");
+ S.i++;draw()
+}
+
+/* ===== Minijuego de plantas ===== */
+var HERBS=[{id:"sauce",i:"🌳",n:"Corteza de sauce"},{id:"mil",i:"🌼",n:"Milenrama"},{id:"man",i:"🌾",n:"Manzanilla"},{id:"bel",i:"☠️",n:"Beleño"}];
+var ROUNDS=[
+ {p:"<b>Jakob</b>, de 8 años, arde de fiebre y le duele el cuerpo. ¿Qué le preparas?",ok:"sauce",ex:"La corteza de sauce contiene <b>salicina</b>, parienta de la aspirina. Baja la fiebre y calma el dolor. Es amarga, pero funciona."},
+ {p:"Un jornalero se cortó el brazo con la hoz y la herida sangra. ¿Qué le pones?",ok:"mil",ex:"La <b>milenrama</b> (<i>Achillea</i>) se llamaba «hierba de los soldados»: ayuda a frenar el sangrado. Con miel, que protege la herida, es un buen apósito."},
+ {p:"Tu vecina Greta tiene náuseas y dolor de estómago. ¿Qué le das?",ok:"man",ex:"La <b>manzanilla</b> calma el estómago y ayuda a dormir. Es de las más seguras del huerto."}
+];
+function herb(){
+ var r=ROUNDS[S.herbRound];
+ var h=hud()+'<div class="card scene"><div class="cap">Reto 2 · Ronda '+(S.herbRound+1)+" de 3</div><div class='ico' aria-hidden='true'>🧺</div><h2>El huerto de mamá</h2><p>"+r.p+'</p><div class="opts">';
+ HERBS.forEach(function(x){h+='<button class="opt herb" data-id="'+x.id+'"><b>'+x.i+"</b><span>"+x.n+"</span></button>"});
+ app.innerHTML=h+"</div></div>";
+ window.scrollTo(0,0);
+ app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){herbPick(b.dataset.id)}})
+}
+function herbPick(id){
+ var r=ROUNDS[S.herbRound],fx,msg;
+ if(id===r.ok){fx={k:8,c:4};S.herbOk++;msg="<b>¡Correcto!</b> "+r.ex}
+ else if(id==="bel"){fx={x:10,k:2,c:-3};msg="<b>¡Peligro!</b> El <b>beleño</b>, la belladona y la mandrágora eran tóxicos: en dosis pequeñas aliviaban dolor, en dosis mayores mataban. Eran las plantas de los «ungüentos de brujas». Casi envenenas a tu paciente y alguien lo vio. Lo correcto era: "+r.ex}
+ else{fx={k:2,c:-2};msg="<b>No era la mejor opción.</b> No hace daño, pero tampoco ayuda. "+r.ex}
+ apply(fx);S.hist.push("Plantas "+(S.herbRound+1)+": "+id);
+ var last=S.herbRound===2;
+ app.innerHTML=hud()+'<div class="card scene"><div class="cap">Resultado</div>'+chips(fx)+'<div class="res">'+msg+"</div>"+
+ (last?'<div class="dato"><b>Dato histórico real</b>Las mujeres eran las encargadas de la salud en las familias. Las recetas se transmitían de madres a hijas, casi siempre de forma oral. Esa tradición se llamó luego «saber de comadres», y por no estar escrita fue fácil de despreciar o de sospechar.</div>':"")+
+ '<button class="go" id="nx">'+(last?"Continuar":"Siguiente paciente")+"</button></div>";
+ window.scrollTo(0,0);
+ document.getElementById("nx").onclick=function(){
+  if(S.x>=100)return ending("juicio");
+  if(!last){S.herbRound++;return herb()}
+  if(S.herbOk===3)S.badges.bot=1;
+  S.i++;draw()}
+}
+
+/* ===== Escena final ===== */
+function finalScene(){
+ var cas=S.f.cas&&!S.f.acu;
+ var O=[
+  {id:"abad",ic:"⛪",t:"Pedir ingreso a una abadía y estudiar con las monjas",ok:S.k>=45&&S.c>=40&&!cas,need:cas?"Casada sin permiso de tu marido: no puedes irte":"Necesitas Saber 45 y Confianza 40"},
+  {id:"beg",ic:"🏘️",t:"Unirte a las beguinas de Colonia y vivir de tu trabajo",ok:!cas,need:"Casada sin permiso de tu marido: no puedes irte"},
+  {id:"gre",ic:"🧵",t:"Trabajar en un taller de mujeres de Colonia y vender tus remedios",ok:S.x<=55&&!cas,need:cas?"Casada sin permiso de tu marido: no puedes irte":"Necesitas Sospecha 55 o menos"},
+  {id:"aut",ic:"✒️",t:"Escribir tu libro de remedios y defender a las mujeres",ok:S.k>=60&&!cas,need:cas?"Casada sin permiso de tu marido: no puedes irte":"Necesitas Saber 60"},
+  {id:"sil",ic:"🏠",t:"Quedarte en la casa de Konrad y curar en silencio",ok:!!cas,need:"Solo si estás casada sin pacto"},
+  {id:"fug",ic:"🌙",t:"Huir de noche hacia Colonia",ok:!!cas,need:"Solo si estás casada sin pacto"}
+ ];
+ var h=hud()+'<div class="card scene"><div class="cap">'+SC[S.i].cap+' · Reto final</div><div class="ico">🛤️</div><h2>'+SC[S.i].t+"</h2><p>Sobreviviste al tribunal. Ahora tu futuro depende de lo que construiste: tu saber, la confianza del pueblo y la sospecha que arrastras.</p>"+
+ (cas?"<p>Estás casada con Konrad y no firmaron ningún pacto. En esta época, tu marido decide por ti.</p>":"")+'<div class="opts">';
+ O.forEach(function(o){
+  var show=true;
+  if(o.id==="sil"||o.id==="fug")show=cas;
+  if(!show)return;
+  h+='<button class="opt" data-id="'+o.id+'"'+(o.ok?"":" disabled")+">"+o.ic+" "+o.t+(o.ok?"":'<span class="need">🔒 '+o.need+"</span>")+"</button>"});
+ app.innerHTML=h+"</div></div>";window.scrollTo(0,0);
+ app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){ending(b.dataset.id)}})
+}
+
+/* ===== Finales ===== */
+var END={
+ abad:{ic:"⛪",t:"Discípula de Hildegarda",win:1,a:"hild",p:"Entras a una abadía donde aprendes a leer, copiar y escribir. Ahí tus plantas se vuelven un saber escrito, respetado y a salvo.",r:"<b>Lo que pasó en la historia:</b> los conventos fueron de los pocos lugares donde una mujer podía estudiar y escribir. Hildegarda fundó su abadía de Rupertsberg hacia 1150 y dejó obras de medicina, teología y música. El precio era alto: hacían falta dote o buena fama, y la obediencia a la Iglesia."},
+ beg:{ic:"🏘️",t:"Beguina de Colonia",win:1,a:"porete",p:"Vives con otras mujeres sin votos solemnes, rezando, hilando y cuidando enfermas. Nadie manda sobre ti, pero tampoco eres monja: caminas por una cuerda floja.",r:"<b>Lo que pasó en la historia:</b> las beguinas fundaron comunidades en el Rin y los Países Bajos. Algunas eran admiradas; otras sospechadas de herejía. Marguerite Porete fue quemada en 1310 y, en 1311–1312, el Concilio de Vienne condenó ciertas formas de vida beguina."},
+ gre:{ic:"🧵",t:"Maestra artesana de Colonia",win:1,a:"leonor",p:"En un taller de la ciudad hilas y vendes remedios. Ganas tu propio dinero, y esa libertad es tu mejor medicina.",r:"<b>Lo que pasó en la historia:</b> en Colonia hubo gremios dirigidos por mujeres, como el de hilanderas de seda y de hilo de oro, en los siglos XIV y XV. Eran de las pocas formas de trabajo propio para las mujeres, pero estaban lejos de ser la norma."},
+ aut:{ic:"✒️",t:"La autora",win:1,a:"christine",p:"Escribes tus remedios y también tus razones: las mujeres no son inferiores, solo se les cerró el camino del estudio. Tu libro circula de mano en mano.",r:"<b>Lo que pasó en la historia:</b> <b>Christine de Pizan</b>, viuda con tres hijos, vivió de su pluma. En La Ciudad de las Damas (1405) respondió a quienes decían que las mujeres eran inferiores. Es una de las primeras autoras profesionales de Europa."},
+ sil:{ic:"🏠",t:"La sanadora callada",win:1,a:null,p:"Te quedas. Curas a escondidas y Konrad finge no ver. Estás viva, pero tu saber nunca será tuyo del todo.",r:"<b>Lo que pasó en la historia:</b> la mayoría de las mujeres vivió así: sosteniendo la salud de sus familias sin título ni reconocimiento. Su saber casi no quedó escrito, y por eso la historia tradicional lo olvidó."},
+ fug:{ic:"🌙",t:"La fugitiva",win:1,a:"porete",p:"Escapas de noche. Tu marido te busca; el señor te reclama como sierva. Llegas a Colonia agotada, pero libre, y ahí las beguinas te abren la puerta.",r:"<b>Lo que pasó en la historia:</b> las siervas que huían a las ciudades podían ganar libertad con el tiempo: «el aire de la ciudad hace libre», decía un dicho alemán. El camino era peligroso y casi siempre solitario."},
+ juicio:{ic:"🔥",t:"El tribunal te condena",win:0,a:null,p:"La sospecha fue más fuerte que tu saber. Fray Bernardo firma la sentencia. No terminas como querías, pero tu caso se vuelve parte de una historia más grande.",r:"<b>Lo que pasó en la historia:</b> entre 1450 y 1750 se estima que de 40 000 a 50 000 personas fueron ejecutadas por brujería en Europa, cerca del 75–80 % mujeres. La mayoría de los casos fue entre 1550 y 1650, no en la «Edad Media oscura». Eran sociedades en crisis (guerras, hambrunas, epidemias) que buscaban culpables."},
+ salud:{ic:"🤒",t:"El cuerpo no aguantó",win:0,a:null,p:"Cuidaste a todos menos a ti. Una fiebre te vence en una noche fría y ya nadie sabe cómo prepararte el remedio.",r:"<b>Lo que pasó en la historia:</b> la esperanza de vida era corta y las epidemias frecuentes. Las cuidadoras, casi siempre mujeres, eran las primeras en contagiarse."}
+};
+function ending(id){
+ var e=END[id];
+ if(e.a)S.arch[e.a]=1;
+ if(e.win)S.badges.viv=1;
+ if(S.k>=70)S.badges.sab=1;
+ if(S.c>=70)S.badges.pue=1;
+ best.e=best.e||{};best.e[id]=1;best.b=best.b||{};for(var k in S.badges)best.b[k]=1;save();
+ var h=hud()+'<div class="card scene"><div class="cap '+(e.win?"tag-win":"tag-lose")+'">'+(e.win?"Final":"Final trágico")+'</div><div class="ico">'+e.ic+"</div><h2>"+e.t+"</h2><p>"+e.p+'</p><div class="dato"><b>Dato histórico real</b>'+e.r+"</div>"+
+ '<h3 style="margin-top:22px">Insignias de esta partida</h3><div class="badges">';
+ for(var b in BADGES){h+='<span class="bd '+(S.badges[b]?"on":"off")+'">'+BADGES[b].i+" "+BADGES[b].n+(S.badges[b]?"":" · "+BADGES[b].d)+"</span>"}
+ h+='</div><h3 style="margin-top:22px">Archivo: mujeres reales que conociste</h3><div class="arch">';
+ for(var a in ARCHIVO){var u=S.arch[a];h+='<div class="'+(u?"":"lock")+'">'+(u?"<b>"+ARCHIVO[a].n+"</b> · "+ARCHIVO[a].a+"<br>"+ARCHIVO[a].d:"🔒 Una mujer real que aún no conoces. Juega de nuevo.")+"</div>"}
+ h+='</div><h3 style="margin-top:22px">Para pensar y debatir</h3><ul class="q"><li>¿Qué hacía «peligrosa» a Elsa a ojos de la época: sus plantas, su inteligencia o ser mujer?</li><li>¿Por qué la mayor parte de la caza de brujas ocurrió después de la Edad Media?</li><li>¿Quién cuida hoy la salud con plantas en tu familia o tu barrio? ¿Su saber está reconocido?</li></ul>'+
+ '<p class="small">Finales descubiertos: '+Object.keys(best.e).length+" de "+Object.keys(END).length+" · Insignias: "+Object.keys(best.b).length+" de "+Object.keys(BADGES).length+'</p><button class="go" id="again">Jugar de nuevo con otras decisiones</button></div>';
+ app.innerHTML=h;window.scrollTo(0,0);
+ document.getElementById("again").onclick=function(){nuevo();intro()}
+}
+load();nuevo();intro();
+</script>
+</body>
+</html>
