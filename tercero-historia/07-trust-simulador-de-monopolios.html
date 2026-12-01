@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
-<title>TRUST: simulador de monopolios</title>
+<title>TRUST: de la tienda al monopolio</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
 <style>
@@ -9,46 +9,35 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.08rem/1.45 var(--body);min-height:100vh}
 button{font:inherit;color:inherit;cursor:pointer}
-.top{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#E8590C,#7048E8);padding:.55rem max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center}
-.brand{font:800 1.25rem var(--display);letter-spacing:.04em}
-.hud{display:flex;flex-wrap:wrap;gap:.35rem .8rem;flex:1;font-weight:700}
-.hud span{background:#0003;border-radius:.6rem;padding:.15rem .6rem;white-space:nowrap}
-.meter{display:inline-block;width:7rem;height:.8rem;background:#0005;border-radius:.5rem;vertical-align:middle;overflow:hidden;margin-left:.3rem}
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#E8590C,#7048E8);padding:.5rem max(12px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:.35rem .8rem;align-items:center}
+.brand{font:800 1.2rem var(--display);letter-spacing:.04em}
+.hud{display:flex;flex-wrap:wrap;gap:.3rem .6rem;flex:1;font-weight:700;font-size:.98rem}
+.hud span{background:#0003;border-radius:.6rem;padding:.1rem .55rem;white-space:nowrap}
+.meter{display:inline-block;width:5.5rem;height:.75rem;background:#0005;border-radius:.5rem;vertical-align:middle;overflow:hidden;margin-left:.3rem}
 .meter i{display:block;height:100%;width:0;background:var(--green);transition:width .3s,background .3s}
 .ctl button{background:#0004;border:0;border-radius:.6rem;padding:.3rem .7rem;font-weight:800;margin-left:.2rem}
 .ctl button.on{background:var(--yellow);color:#222}
-main{max-width:80rem;margin:0 auto;padding:.8rem max(12px,env(safe-area-inset-left,0px)) 3rem;display:grid;gap:1rem}
-@media(min-width:960px){main{grid-template-columns:1.25fr 1fr;align-items:start}}
-h2{font:800 1.3rem var(--display);margin:0 0 .5rem}
-.map{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
-@media(min-width:620px){.map{grid-template-columns:repeat(3,1fr)}}
-.tile{background:var(--surface);border:3px solid var(--line);border-radius:1rem;padding:.7rem;text-align:left;display:flex;flex-direction:column;gap:.35rem;min-height:11.5rem}
-.tile.sel{border-color:var(--yellow);box-shadow:0 0 0 3px #FFD84D55}
-.tile.lock{opacity:.9;border-style:dashed}
-.tile h3{font:800 1.05rem var(--display);margin:0}
-.era{font-size:.85rem;color:var(--muted)}
-.sky{display:flex;align-items:flex-end;gap:3px;height:3.2rem}
-.sky b{flex:1;border-radius:3px 3px 0 0;background:var(--green);transition:height .4s,background .4s}
-.bar{display:flex;height:.9rem;border-radius:.5rem;overflow:hidden;background:#0006}
-.bar i{display:block;height:100%;transition:width .4s}
-.bar .me{background:var(--orange)}.bar .r0{background:#7C78C9}.bar .r1{background:#5E5AA6}.bar .r2{background:#46428A}.bar .r3{background:#8E8BD6}
-.tile .meta{font-size:.92rem;font-weight:700}
-.buy{background:var(--violet);color:#14123A;border:0;border-radius:.7rem;padding:.55rem;font-weight:800}
-.buy:disabled{opacity:.45;cursor:default}
-.panel{background:var(--surface);border:3px solid var(--line);border-radius:1rem;padding:1rem}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem;margin:.5rem 0}
-.stat{background:var(--surface2);border-radius:.7rem;padding:.4rem .6rem}
-.stat small{display:block;color:var(--muted);font-size:.82rem}.stat b{font-size:1.15rem}
-.acts{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:.7rem}
-.act{background:var(--surface2);border:2px solid var(--line);border-radius:.8rem;padding:.55rem .6rem;text-align:left;min-height:5rem}
+main{max-width:84rem;margin:0 auto;padding:.7rem max(12px,env(safe-area-inset-left,0px)) 3rem;display:grid;gap:.9rem}
+@media(min-width:1000px){main{grid-template-columns:1.6fr 1fr;align-items:start}}
+.acts4{display:flex;gap:.4rem;margin-bottom:.5rem}
+.acts4 span{flex:1;text-align:center;padding:.2rem .3rem;border-radius:.6rem;background:var(--surface);border:2px solid var(--line);font-weight:800;font-size:.85rem}
+.acts4 .on{background:var(--violet);color:#14123A;border-color:var(--violet)}.acts4 .done{border-color:var(--green);color:var(--green)}
+#cv{width:100%;min-width:640px;height:auto;display:block;border-radius:1rem;border:3px solid var(--line);background:radial-gradient(circle at 50% 30%,#2a2570,#12102B);touch-action:manipulation}
+h2{font:800 1.25rem var(--display);margin:0 0 .4rem}
+.panel{background:var(--surface);border:3px solid var(--line);border-radius:1rem;padding:.9rem;margin-bottom:.8rem}
+.mis{margin:.2rem 0 0;padding:0;list-style:none}.mis li{padding:.15rem 0}.mis li.ok{color:var(--green)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+.act{background:var(--surface2);border:2px solid var(--line);border-radius:.8rem;padding:.5rem .6rem;text-align:left;min-height:4.4rem}
 .act b{display:block;font-size:1rem}.act small{color:var(--muted);display:block;font-size:.82rem;line-height:1.25}
 .act .c{color:var(--yellow);font-weight:800}
+.act.pw{border-color:#FF5C8A88}
+.act.on{border-color:var(--green);background:#14543A}
 .act:not(:disabled):hover{border-color:var(--orange)}
 .act:disabled{opacity:.42;cursor:default}
-.act.bad{border-color:#FF5C8A88}
-.news{margin-top:.8rem;background:#0004;border-radius:.8rem;padding:.5rem .7rem;min-height:6.5rem;font-size:.95rem}
+.sec{font:800 .85rem var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:.7rem 0 .3rem}
+.news{background:#0004;border-radius:.8rem;padding:.5rem .7rem;min-height:6rem;font-size:.95rem}
 .news p{margin:.2rem 0}.news .w{color:var(--red)}.news .g{color:var(--green)}.news .y{color:var(--yellow)}
-.link{background:none;border:2px solid var(--violet);color:var(--ink);border-radius:.7rem;padding:.4rem .8rem;font-weight:800;margin-top:.6rem}
+.link{background:none;border:2px solid var(--violet);color:var(--ink);border-radius:.7rem;padding:.4rem .8rem;font-weight:800;margin:.3rem .2rem 0 0}
 .ov{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:14px;z-index:20;overflow:auto}
 .ov.show{display:flex}
 .box{background:var(--surface);border:3px solid var(--yellow);border-radius:1.2rem;padding:1.1rem 1.2rem;max-width:40rem;width:100%;max-height:92vh;overflow:auto}
@@ -57,6 +46,9 @@ h2{font:800 1.3rem var(--display);margin:0 0 .5rem}
 .go{background:var(--orange);color:#1b1030;border:0;border-radius:.8rem;padding:.7rem 1.3rem;font-weight:800;box-shadow:0 .18em 0 #0005;margin-top:.7rem}
 .go.ghost{background:transparent;color:var(--ink);border:2px solid var(--violet);box-shadow:none}
 input[type=text]{width:100%;font:inherit;padding:.6rem .8rem;border:2px solid var(--line);border-radius:.7rem;margin:.25rem 0;background:#fff;color:#111}
+.sectors{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin:.4rem 0}
+.sectors button{background:var(--surface2);border:3px solid var(--line);border-radius:.8rem;padding:.5rem;font-weight:700;text-align:left}
+.sectors button.sel{border-color:var(--yellow);background:#3A3590}
 .case{background:var(--surface2);border-radius:.8rem;padding:.6rem .8rem;margin:.5rem 0}
 .case h3{margin:0 0 .2rem;font:800 1.05rem var(--display)}.case p{margin:0;font-size:.97rem}
 .case.locked{opacity:.5}
@@ -70,25 +62,26 @@ input[type=text]{width:100%;font:inherit;padding:.6rem .8rem;border:2px solid va
 .note{color:var(--muted);font-size:.92rem}
 </style></head><body>
 <header class="top"><span class="brand">🏙️ TRUST</span>
-<div class="hud"><span>💰 <b id="cash">0</b></span><span>📅 Año <b id="yr">1</b>/10</span><span>🔍 Vigilancia<span class="meter"><i id="scr"></i></span></span><span>😊 Gente <b id="wel">100</b></span></div>
+<div class="hud"><span>💰 <b id="cash">0</b></span><span>👥 <b id="cus">0</b>/s</span><span>📊 Cuota <b id="shr">0</b>%</span><span>🏷️ Precio <b id="pri">100</b></span><span id="hscr">🔍 Vigilancia<span class="meter"><i id="scr"></i></span></span></div>
 <div class="ctl"><button id="pz" aria-label="Pausa">⏸</button><button id="s1" class="on">x1</button><button id="s2">x2</button><button id="s4">x4</button></div></header>
 <main>
-<section><h2>La ciudad: elige un sector estratégico</h2><div class="map" id="map"></div>
-<button class="link" id="arch">📚 Archivo de casos reales</button> <button class="link" id="fin">🏁 Terminar partida</button></section>
-<section class="panel" id="panel"></section>
+<section><div class="acts4" id="acts4"></div><div id="cvw" style="overflow-x:auto;border-radius:1rem"><canvas id="cv" width="960" height="580" aria-label="Ciudad vista desde arriba"></canvas></div>
+<p class="note">Toca un terreno de la ciudad para abrir un negocio, mejorarlo o comprarlo.</p>
+<button class="link" id="arch">📚 Archivo de casos reales</button><button class="link" id="fin">🏁 Terminar partida</button></section>
+<section><div class="panel" id="mission"></div><div class="panel" id="sel"></div><div class="panel" id="glob"></div><div class="news" id="news"></div></section>
 </main>
-<div class="ov show" id="intro"><div class="box"><span class="tag">3 BGU · Historia</span><h2>TRUST: construye tu monopolio</h2>
-<p>Diriges una empresa en una ciudad con 6 sectores estratégicos. Tienes <b>10 años</b> para ganar poder de mercado: bajar precios para quebrar rivales, comprar competidores, pactar precios o presionar a las autoridades.</p>
-<p>Pero ojo: vigilan los <b>reguladores</b>, los precios altos atraen <b>nuevos competidores</b> y la gente paga las consecuencias. Cada jugada se basa en <b>casos reales</b> de empresas de EE. UU. y Europa.</p>
+<div class="ov show" id="intro"><div class="box"><span class="tag">3 BGU · Historia</span><h2>TRUST: de la tienda al monopolio</h2>
+<p>Empiezas con una empresa pequeña en un barrio. Vivirás <b>4 actos</b>: <b>1)</b> fundar tu empresa, <b>2)</b> crecer frente a la competencia, <b>3)</b> salir a la bolsa y <b>4)</b> usar el poder económico, las leyes y la política para dominar el mercado. Cada paso se basa en casos reales de EE. UU. y Europa.</p>
+<p><b>Elige tu sector:</b></p><div class="sectors" id="sectors"></div>
 <input type="text" id="nom" placeholder="Tus nombres y apellidos" autocomplete="name" aria-label="Nombres y apellidos"><input type="text" id="cur" placeholder="Tu curso (ej. 3BA)" aria-label="Curso"><input type="text" id="emp" placeholder="Nombre de tu empresa" aria-label="Nombre de tu empresa">
-<p class="msg" id="imsg"></p><button class="go" id="start">¡Empezar!</button></div></div>
+<p class="msg" id="imsg"></p><button class="go" id="start">¡Fundar mi empresa!</button></div></div>
 <div class="ov" id="modal"><div class="box" id="mbox"></div></div>
 <script>
 const $=s=>document.querySelector(s);
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const fmt=n=>'$'+Math.round(n).toLocaleString('es-EC');
-const YEAR_S=40,YEARS=10;
+const SECT={alimentos:{ic:'🛒',n:'Alimentos',d:'De tienda de barrio a cadena de supermercados'},energia:{ic:'⛽',n:'Energía',d:'De una gasolinera a una petrolera'},telecom:{ic:'📡',n:'Telefonía',d:'De una antena local a un operador nacional'},tecno:{ic:'💻',n:'Tecnología',d:'De un taller de software a una plataforma global'}};
 const CASES={
  standard:{t:'Standard Oil (EE. UU., 1870-1911)',d:'Pasó de cerca del 4 % del refinado de petróleo a más del 90 % hacia 1879. Se le acusó de vender por debajo del precio de mercado y de presionar a proveedores y distribuidores que trataban con sus rivales. En 1911, la Corte Suprema aplicó la ley Sherman (1890) y la dividió en 43 compañías.'},
  phoebus:{t:'Cártel Phoebus (1925-1939)',d:'Fabricantes de focos como Osram, Philips y General Electric acordaron limitar la vida útil de las bombillas a 1.000 horas (antes duraban cerca de 2.500) y multaban a quien fabricara focos más duraderos.'},
@@ -98,139 +91,231 @@ const CASES={
  ue:{t:'Unión Europea contra las grandes empresas',d:'La Comisión Europea multó a Intel con 1.060 millones de euros (2009), a Google Shopping con 2.420 millones (2017), a Google Android con 4.340 millones (2018) y a Apple con 1.840 millones (2024). En 2012 sancionó con 1.470 millones a un cártel de fabricantes de pantallas de TV y monitores.'},
  ecuador:{t:'¿Y en Ecuador?',d:'La Ley Orgánica de Regulación y Control del Poder de Mercado (2011) prohíbe los abusos de poder y los acuerdos entre empresas para fijar precios. La controla la Superintendencia de Control del Poder de Mercado.'}
 };
-const GEN={
- guerra:['Precios predatorios','Vender por debajo del costo hasta desgastar o quebrar al rival, y subir los precios cuando ya no hay competencia. Las leyes antimonopolio lo sancionan.'],
- comprar:['Comprar a la competencia','Cuando una empresa compra a sus rivales, tiene menos competidores y más poder para fijar precios. Así se formaron los grandes trusts del siglo XIX.'],
- pacto:['Cártel: pacto de precios','Empresas que deberían competir se ponen de acuerdo para fijar precios o producción. Los precios suben, pero si las autoridades lo descubren hay multas.'],
- subir:['Poder para fijar precios','Con poca competencia, la empresa puede subir precios sin perder clientes. Pero los precios altos pueden atraer a nuevos competidores.'],
- lobby:['Lobby: presión a las autoridades','Las grandes empresas gastan dinero para influir en leyes y controles. Es una forma de usar el poder económico en la política.']
-};
-const SEC=[
- {n:'Petróleo',ic:'⛽',era:'Desde 1870',col:0,sp:{ic:'🚂',l:'Descuentos secretos con ferrocarriles',h:'Tus rivales pagan más por transportar su crudo',cost:120,share:8,scr:10,case:'standard'}},
- {n:'Electricidad',ic:'💡',era:'Desde 1925',col:1,sp:{ic:'💡',l:'Pactar vida útil de 1.000 horas',h:'Se venden más focos, pero duran menos',cost:150,bias:6,scr:12,boost:1.35,case:'phoebus'}},
- {n:'Diamantes',ic:'💎',era:'Desde 1888',col:2,sp:{ic:'🔒',l:'Almacenar diamantes',h:'Escasez artificial: sube el precio',cost:250,bias:10,scr:8,case:'debeers'}},
- {n:'Telefonía',ic:'📞',era:'Desde 1913',col:3,sp:{ic:'🚫',l:'Negar interconexión a rivales',h:'Sus clientes no pueden llamar a tu red',cost:200,share:9,scr:10,case:'att'}},
- {n:'Software',ic:'💻',era:'Desde 1998',col:4,sp:{ic:'🧩',l:'Atar tu navegador al sistema',h:'Vienen juntos: el rival no entra',cost:300,share:10,scr:12,case:'microsoft'}},
- {n:'Plataformas',ic:'🔎',era:'Desde 2010',col:5,sp:{ic:'🔎',l:'Priorizar tus propios servicios',h:'Tu buscador te pone primero a ti',cost:400,share:10,scr:10,case:'ue'}}
-];
-const ENTRY=[0,900,2200,4500,8000,14000];
-const RN=['Delta','Orion','Nexo','Vértice','Aurora','Zenit','Cóndor','Pacífica','Andes','Atlas','Lumen','Nova'];
-let G,tm,sel=0,queue=[];
-function mult(i){return 1+i*0.7}
-function newRivals(sh){const a=[rnd(30,40),rnd(25,35),rnd(15,25)];const s=a.reduce((x,y)=>x+y,0);return a.map((v,k)=>({n:RN[(Math.floor(Math.random()*12)+k*4)%12],s:v/s*(100-sh)}))}
-function norm(s){const rest=100-s.share;const sum=s.r.reduce((a,b)=>a+b.s,0);if(!s.r.length){s.share=100;return}
- if(sum<=0){s.r.forEach(r=>r.s=rest/s.r.length);return}s.r.forEach(r=>r.s=r.s/sum*rest)}
-function gain(s,x){x=Math.min(x,100-s.share-(s.r.length?1:0));if(x<=0)return;s.share+=x;norm(s)}
-function init(){G={cash:600,t:0,scr:0,speed:1,paused:false,over:false,fines:0,breaks:0,wins:0,seen:{},log:[],
- sec:SEC.map((d,i)=>({d,i,own:i===0,cap:1,share:i===0?15:0,r:i===0?newRivals(15):[],price:100,mod:0,bias:0,modUntil:0,pacto:0,boost:0,boostUntil:0}))};
- G.sec[0].r=newRivals(15);sel=0;news('Empiezas en el sector petrolero. Invierte y gana cuota de mercado.','y')}
+/* ----- mapa ----- */
+const N=13,TW=72,TH=36,OX=480,OY=95;
+const P=(x,y)=>[OX+(x-y)*TW/2,OY+(x+y)*TH/2];
+const isRoad=(x,y)=>x%4===0||y%4===0;
+const SITES={recursos:{x:1,y:1,ic:'⛏️',n:'Mina / puerto'},medios:{x:11,y:1,ic:'📺',n:'Medios de comunicación'},bolsa:{x:1,y:11,ic:'📈',n:'Bolsa de valores'},congreso:{x:11,y:11,ic:'🏛️',n:'Congreso'}};
+const hash=(x,y)=>{let h=x*374761393+y*668265263;h=(h^(h>>13))*1274126177;return ((h^(h>>16))>>>0)/4294967295};
+const OWN={p:{top:'#FF8A3D',l:'#C96A2B',r:'#A5531F'},r0:{top:'#9B80FF',l:'#6F58C9',r:'#5744A1'},r1:{top:'#FF5C8A',l:'#C94669',r:'#A13553'},r2:{top:'#2DD4BF',l:'#22A494',r:'#1A7D70'}};
+const RIV=[{id:'r0',n:'Delta'},{id:'r1',n:'Orion'},{id:'r2',n:'Nexo'}];
+const PRICE={b:{u:1.2,a:1.5,d:-20,l:'Bajo'},n:{u:2,a:1,d:8,l:'Normal'},h:{u:3,a:.85,d:50,l:'Alto'}};
+let G,tm,sectorSel='alimentos',lots=[];
+for(let j=0;j<3;j++)for(let i=0;i<3;i++)lots.push({x:2+4*i,y:2+4*j,bx:i,by:j});
+function init(){G={t:0,act:1,cash:1000,speed:1,paused:true,over:false,sector:sectorSel,biz:[],rv:RIV.map((r,i)=>({id:r.id,n:r.n,alive:false,tre:0,re:i===2?300:0})),pol:'n',brand:0,scr:0,ipo:false,built:{},fines:0,breaks:0,seen:{},log:[],sel:null,monoT:0,coins:[],cars:[],lastEco:null,end:'',m:{}};
+ for(let i=0;i<14;i++){const ax=Math.random()<.5;G.cars.push({ax,line:[0,4,8,12][i%4],pos:rnd(0,12),dir:Math.random()<.5?1:-1,sp:rnd(.8,1.6),col:['#FFD84D','#fff','#3DDC97','#6EC1FF','#FF5C8A'][i%5]})}
+ news('Abre tu primer negocio: toca un terreno libre de la ciudad.','y')}
 function news(t,c){G.log.unshift({t,c:c||''});G.log.length=Math.min(G.log.length,5)}
-function yearNow(){return Math.min(YEARS,Math.floor(G.t/YEAR_S)+1)}
-function income(s){if(!s.own)return 0;const b=G.t<s.boostUntil?s.boostMult:1;return 30*s.cap*(s.share/100)*(s.price/100)*(1+s.i*0.55)*b}
-function welfare(s){return clamp(100-(s.price-100)*1.2-(s.r.length?0:20)-(s.share>70?(s.share-70)*0.3:0),0,100)}
-function ownedList(){return G.sec.filter(s=>s.own)}
+const lotAt=(x,y)=>lots.find(l=>l.x===x&&l.y===y);
+const bizAt=l=>G.biz.find(b=>b.x===l.x&&b.y===l.y);
+const mine=()=>G.biz.filter(b=>b.o==='p');
+const alive=()=>G.rv.filter(r=>r.alive);
+/* ----- economía ----- */
+function demand(){return 11*(1+G.t/1200)}
+function costOf(b){return 2*b.lvl*(b.o!=='p'&&G.built.recursos?2.2:1)}
+function econ(){
+ const R={custP:0,custT:0,netP:0,net:{r0:0,r1:0,r2:0},byBiz:new Map()};
+ G.biz.forEach(b=>b.cu=0);
+ for(let by=0;by<3;by++)for(let bx=0;bx<3;bx++){
+  const L=[];let tot=.35;
+  G.biz.forEach(b=>{const lb=lotAt(b.x,b.y),d=Math.max(Math.abs(lb.bx-bx),Math.abs(lb.by-by));if(d>(b.lvl>=3?2:1))return;
+   const q=(1+.45*(b.lvl-1))*(b.o==='p'?(1+.15*G.brand)*PRICE[G.pol].a:1);const w=q/Math.pow(1+d,3);L.push([b,w]);tot+=w});
+  L.forEach(([b,w])=>b.cu+=demand()*w/tot)}
+ G.biz.forEach(b=>{const unit=b.o==='p'?PRICE[G.pol].u:2;b.net=b.cu*unit-costOf(b);R.custT+=b.cu;if(b.o==='p'){R.custP+=b.cu;R.netP+=b.net}else R.net[b.o]+=b.net});
+ R.share=R.custT>0?R.custP/R.custT:0;return R}
+function priceIdx(sh){const d=PRICE[G.pol].d;return 100+d*sh+30*Math.max(0,sh-.6)+(G.lastEco&&G.lastEco.share>0&&!alive().length?10:0)}
+function welfare(sh){return clamp(100-(priceIdx(sh)-100)*1.1-(alive().length?0:20),0,100)}
+/* ----- costos ----- */
+const BRANCH=()=>500+250*(mine().length-1);
+const UP=l=>l===1?800:1800;
+const BRAND=()=>600*(G.brand+1);
+const BUYC=b=>1200*b.lvl*(1+1.5*(G.lastEco?G.lastEco.share:0));
+/* ----- tick ----- */
 function tick(dt){
- G.t+=dt;let maxShare=0;
- G.sec.forEach(s=>{if(!s.own)return;
-  if(G.t>s.modUntil)s.mod*=Math.pow(.5,dt/2);
-  if(s.pacto&&G.t>=s.pacto){s.pacto=0;s.mod=0;if(Math.random()<.35){const f=Math.min(G.cash*.15,5000);G.cash-=f;G.fines+=f;G.scr=Math.min(100,G.scr+10);news('🚨 ¡Descubrieron tu cártel en '+s.d.n+'! Multa de '+fmt(f)+'.','w');popCase('phoebus','Multa por cártel','Pasó algo parecido en la Unión Europea: en 2012 multó con 1.470 millones de euros a un cártel de fabricantes de pantallas.')}else news('El pacto de precios en '+s.d.n+' terminó sin que lo descubran. Esta vez.','y')}
-  s.r.forEach(r=>{r.s=Math.max(.5,r.s+rnd(-.12,.12)*dt)});norm(s);
-  const target=80+s.share*.8+s.bias;s.price+=((target+s.mod)-s.price)*Math.min(1,.15*dt);
-  if(s.price>128&&s.r.length<4&&Math.random()<.03*dt/(1+s.cap*.3)){const sh=Math.min(6,s.share*.25);if(sh>1){s.share-=sh;s.r.push({n:RN[Math.floor(Math.random()*12)],s:sh});norm(s);news('🆕 Los precios altos en '+s.d.n+' atrajeron a un nuevo competidor.','g')}}
-  G.cash+=income(s)*dt;maxShare=Math.max(maxShare,s.share)});
- G.scr=clamp(G.scr+(maxShare>60?.3:-.25)*dt,0,100);
- if(G.scr>=100)breakup();
- if(G.t>=YEARS*YEAR_S)finish();
-}
-function breakup(){const c=ownedList().sort((a,b)=>b.share*b.cap-a.share*a.cap)[0];if(!c)return;
- const f=Math.min(G.cash*.25,8000);G.cash-=f;G.fines+=f;G.breaks++;c.share=Math.max(8,c.share*.45);c.r=newRivals(c.share);c.price=Math.max(100,c.price*.85);c.bias=0;G.scr=45;
- news('⚖️ La autoridad dividió tu empresa en '+c.d.n+' y te multó con '+fmt(f)+'.','w');
+ G.t+=dt;const E=econ();G.lastEco=E;
+ G.cash+=E.netP*dt;if(G.ipo&&E.netP>0)G.cash-=E.netP*.2*dt;
+ /* rivales */
+ G.rv.forEach(r=>{if(!r.alive)return;r.tre+=E.net[r.id]*dt;const bs=G.biz.filter(b=>b.o===r.id);
+  const empty=lots.filter(l=>!bizAt(l));
+  if(r.tre>700+250*bs.length&&empty.length&&bs.length<4){const l=empty.sort((a,b)=>(Math.abs(a.bx-1)+Math.abs(a.by-1))-(Math.abs(b.bx-1)+Math.abs(b.by-1))||Math.random()-.5)[0];G.biz.push({x:l.x,y:l.y,o:r.id,lvl:1});r.tre-=500}
+  else if(r.tre>1100&&bs.length){const w=bs.sort((a,b)=>a.lvl-b.lvl)[0];if(w.lvl<3){w.lvl++;r.tre-=800}}
+  if(r.tre<-150||!bs.length&&r.tre<200){r.alive=false;r.re=G.t+45;G.biz=G.biz.filter(b=>b.o!==r.id);news('💥 '+r.n+' quebró. Sus locales quedaron vacíos.','g');if(G.pol==='b'&&E.share>.4)G.scr=Math.min(100,G.scr+8)}});
+ /* entrada de rivales */
+ if(G.act>=2&&!G.built.patentes)G.rv.forEach(r=>{if(!r.alive&&G.t>r.re&&lots.some(l=>!bizAt(l))){const hi=priceIdx(E.share)>108;if(r.re===0||hi||Math.random()<.01*dt){r.alive=true;r.tre=650;r.re=0;const l=lots.filter(l=>!bizAt(l)).sort(()=>Math.random()-.5)[0];G.biz.push({x:l.x,y:l.y,o:r.id,lvl:1});news(hi?'🆕 '+r.n+' entra al mercado atraída por los precios altos.':'🆕 '+r.n+' abre un negocio en la ciudad.','y')}}});
+ /* vigilancia */
+ let up=0;if(E.share>.6)up+=.3;if(G.pol==='h')up+=.5;if(G.pol==='b'&&E.share>.4)up+=.25;
+ if(G.built.congreso)up*=.5;G.scr=clamp(G.scr+(up-.15-(G.built.medios?.1:0))*dt,0,100);
+ if(G.act>=3&&G.scr>=100)antitrust();
+ /* actos */
+ checkAct(E);
+ if(G.act===4){if(G.built.recursos&&G.built.patentes&&(E.share>=.85))G.monoT+=dt;else G.monoT=Math.max(0,G.monoT-dt);if(G.monoT>=12){G.end='monopolio';finish()}}
+ if(G.breaks>=2&&!G.over){G.end='desmantelado';finish()}
+ /* monedas */
+ G.biz.filter(b=>b.o==='p'&&b.net>0).forEach(b=>{if(Math.random()<dt*.8&&G.coins.length<30)G.coins.push({x:b.x,y:b.y,h:20+b.lvl*14,t:0,v:b.net})});
+ G.coins.forEach(c=>c.t+=dt);G.coins=G.coins.filter(c=>c.t<1.6);
+ G.cars.forEach(c=>{c.pos+=c.dir*c.sp*dt;if(c.pos>12.4)c.pos=-.4;if(c.pos<-.4)c.pos=12.4})}
+function antitrust(){const m=mine().sort((a,b)=>b.lvl-a.lvl).slice(0,2);const f=Math.min(G.cash*.2,9000);G.cash-=f;G.fines+=f;G.breaks++;
+ let r=alive()[0];if(!r){r=G.rv[0];r.alive=true;r.tre=800;r.re=0}
+ m.forEach(b=>b.o=r.id);G.scr=50;news('⚖️ La autoridad te obligó a vender 2 negocios y te multó con '+fmt(f)+'.','w');
  popCase('standard','⚖️ ¡Te dividen!','Los reguladores actuaron contra tu empresa. Igual le pasó a Standard Oil en 1911.')}
-/* ---------- UI ---------- */
-function skyBars(s){const seeds=[.5,.9,.7,1,.6,.8];const col=s.share>60?'var(--red)':s.share>30?'var(--orange)':'var(--green)';return '<div class="sky">'+seeds.map(k=>'<b style="height:'+Math.round(18+Math.min(s.cap,8)*5*k+(s.own?10:0))+'%;background:'+(s.own?col:'#4a4690')+'"></b>').join('')+'</div>'}
-function barHtml(s){return '<div class="bar"><i class="me" style="width:'+s.share+'%"></i>'+s.r.map((r,k)=>'<i class="r'+(k%4)+'" style="width:'+r.s+'%"></i>').join('')+'</div>'}
-function drawMap(){$('#map').innerHTML=G.sec.map(s=>{
- if(!s.own){const c=ENTRY[s.i];return '<div class="tile lock"><h3>'+s.d.ic+' '+s.d.n+'</h3><span class="era">'+s.d.era+'</span>'+skyBars(s)+'<button class="buy" data-buy="'+s.i+'" '+(G.cash<c?'disabled':'')+'>🔓 Entrar al sector '+fmt(c)+'</button></div>'}
- return '<button class="tile'+(sel===s.i?' sel':'')+'" data-sel="'+s.i+'"><h3>'+s.d.ic+' '+s.d.n+'</h3><span class="era">'+s.d.era+' · nivel '+s.cap+'</span>'+skyBars(s)+barHtml(s)+'<span class="meta">Tu cuota: '+Math.round(s.share)+'%'+(s.r.length?'':' · MONOPOLIO')+'</span></button>'}).join('')}
-function acts(s){const m=mult(s.i);const small=s.r.length?Math.min(...s.r.map(r=>r.s)):0;
- const A=[
- {k:'invest',ic:'🏗️',l:'Invertir en capacidad',h:'Produces más y ganas más cada segundo',c:200*Math.pow(1.7,s.cap-1)*m,ok:s.cap<8},
- {k:'guerra',ic:'📉',l:'Guerra de precios',h:'Bajas precios para quitar clientes a tus rivales',c:150*m,ok:s.r.length>0,bad:1},
- {k:'comprar',ic:'🏢',l:'Comprar al rival más chico',h:'Absorbes su cuota de mercado',c:Math.max(300,small*40)*m,ok:s.r.length>0,bad:1},
- {k:'pacto',ic:'🤝',l:'Pactar precios con rivales',h:'Todos suben precios. Riesgo de multa',c:100*m,ok:s.r.length>=2&&!s.pacto,bad:1},
- {k:'subir',ic:'📈',l:'Subir precios',h:'Necesitas 40 % de cuota. Los consumidores pagan más',c:0,ok:s.share>=40&&s.bias<40,bad:1},
- {k:'lobby',ic:'🏛️',l:'Lobby político',h:'Baja la vigilancia de las autoridades',c:300*m,ok:G.scr>5},
- {k:'sp',ic:s.d.sp.ic,l:s.d.sp.l,h:s.d.sp.h,c:s.d.sp.cost*m,ok:s.r.length>0||s.d.sp.bias,bad:1}];return A}
-function drawPanel(){const s=G.sec[sel];const w=welfare(s);
- if(!s.own){$('#panel').innerHTML='<h2>'+s.d.ic+' '+s.d.n+'</h2><p>Aún no entras a este sector. Cuando tengas capital, pulsa «Entrar al sector» en su recuadro.</p>';return}
- const A=acts(s);
- $('#panel').innerHTML='<h2>'+s.d.ic+' '+s.d.n+'</h2><div class="stats"><div class="stat"><small>Tu cuota</small><b>'+Math.round(s.share)+'%</b></div><div class="stat"><small>Ganas por segundo</small><b>'+fmt(income(s))+'</b></div><div class="stat"><small>Precio al consumidor</small><b>'+Math.round(s.price)+' <span class="note">(100 = justo)</span></b></div><div class="stat"><small>Rivales vivos</small><b>'+s.r.length+'</b></div><div class="stat"><small>Bienestar de la gente</small><b>'+Math.round(w)+'/100</b></div><div class="stat"><small>Caso real</small><b style="font-size:.95rem">'+CASES[s.d.sp.case].t.split('(')[0]+'</b></div></div>'+barHtml(s)+'<div class="acts">'+A.map(a=>'<button class="act'+(a.bad?' bad':'')+'" data-act="'+a.k+'" '+((!a.ok||G.cash<a.c)?'disabled':'')+'><b>'+a.ic+' '+a.l+'</b><small>'+a.h+'</small><span class="c">'+(a.c?fmt(a.c):'Gratis')+'</span></button>').join('')+'</div><div class="news" id="news"></div>'}
-function drawHud(){$('#cash').textContent=fmt(G.cash);$('#yr').textContent=yearNow();const sc=$('#scr');sc.style.width=G.scr+'%';sc.style.background=G.scr>70?'var(--red)':G.scr>40?'var(--yellow)':'var(--green)';
- const o=ownedList();$('#wel').textContent=Math.round(o.reduce((a,s)=>a+welfare(s),0)/o.length);
- const n=$('#news');if(n)n.innerHTML=G.log.map(l=>'<p class="'+l.c+'">'+l.t+'</p>').join('')}
-function render(){drawMap();drawPanel();drawHud()}
-/* ---------- acciones ---------- */
+/* ----- actos ----- */
+function checkAct(E){
+ const n=mine().length;
+ if(G.act===1){G.m={a:n>=1,b:E.custP>=25,c:G.cash>=1500};if(G.m.a&&G.m.b&&G.m.c)setAct(2)}
+ else if(G.act===2){G.m={a:n>=4,b:E.share>=.3,c:G.cash>=3500};if(G.m.a&&G.m.b&&G.m.c)setAct(3)}
+ else if(G.act===3){G.m={a:G.ipo,b:E.share>=.55};if(G.m.a&&G.m.b)setAct(4)}
+ else G.m={a:!!G.built.recursos,b:!!G.built.patentes,c:E.share>=.85}}
+const ACTS=[null,
+ ['Acto 1: Fundación','Una empresa nace con un <b>capital inicial</b>. El dueño abre un negocio en un barrio y debe conseguir clientes. Una empresa pequeña compite en un <b>mercado</b>: la oferta (lo que vende) y la demanda (lo que la gente quiere comprar).'],
+ ['Acto 2: Crecimiento y consolidación','Si el negocio funciona, aparecen <b>competidores</b>. Para crecer, la empresa abre sucursales, mejora su calidad y hace publicidad. Cuanto más grande, más barato produce cada unidad: son las <b>economías de escala</b>.'],
+ ['Acto 3: Salida a la bolsa','Una empresa grande puede vender <b>acciones</b> al público para conseguir mucho dinero (<b>capital</b>). Así nacen los <b>accionistas</b>: nuevos dueños que exigen ganancias. Esta unión entre la industria y las finanzas se llama <b>capital financiero</b>.'],
+ ['Acto 4: El monopolio','Con dinero y poder, la empresa puede dominar el mercado: baja precios para quebrar rivales, compra a la competencia, controla recursos, patentes y medios, y presiona a políticos y leyes. Pero las <b>autoridades</b> vigilan, y la gente paga el precio.']];
+function setAct(a){G.act=a;const t=ACTS[a];
+ if(a===2){G.rv[0].re=0;}
+ popup('<span class="tag">Acto '+a+' de 4</span><h2>'+t[0].split(': ')[1]+'</h2><p>'+t[1]+'</p>',a===1?'¡A trabajar!':'Continuar');
+ news('➡️ '+t[0]+'.','y');render()}
+function missionHtml(){const t=ACTS[G.act],E=G.lastEco||{share:0,custP:0};const M=G.m,li=(ok,tx)=>'<li class="'+(ok?'ok':'')+'">'+(ok?'✅ ':'⬜ ')+tx+'</li>';
+ let L='';
+ if(G.act===1)L=li(M.a,'Abre tu primer negocio')+li(M.b,'Llega a 25 clientes por segundo')+li(M.c,'Reúne $1.500');
+ if(G.act===2)L=li(M.a,'Ten 4 negocios')+li(M.b,'Atiende al 30 % de los clientes')+li(M.c,'Reúne $3.500');
+ if(G.act===3)L=li(M.a,'Sal a la bolsa (botón «Finanzas»)')+li(M.b,'Atiende al 55 % de los clientes (compra rivales)');
+ if(G.act===4)L=li(M.a,'Controla un recurso clave (mina o puerto)')+li(M.b,'Levanta barreras de entrada (patentes)')+li(M.c,'Domina el 85 % del mercado y mantenlo 12 s')+'<li>⚠️ Si la autoridad te divide 2 veces, pierdes.</li>';
+ return '<h2>🎯 '+t[0]+'</h2><ul class="mis">'+L+'</ul>'}
+/* ----- acciones ----- */
+function build(l){if(bizAt(l))return;const first=!mine().length;const c=first?500:BRANCH();if(G.cash<c)return;G.cash-=c;G.biz.push({x:l.x,y:l.y,o:'p',lvl:1});news('🏪 Abriste un negocio de '+SECT[G.sector].n.toLowerCase()+'.','g');G.sel=l;
+ if(first)popup('<span class="tag">💡 Concepto</span><h2>Tu primera empresa</h2><p>Con un capital de '+fmt(1000)+' abriste tu primer negocio. Ahora los vecinos del barrio pueden comprarte. Mejora la calidad para atraer más clientes.</p>');render()}
+function upgrade(b){if(b.lvl>=3||G.cash<UP(b.lvl))return;G.cash-=UP(b.lvl);b.lvl++;news('⬆️ Mejoraste tu negocio al nivel '+b.lvl+'. Más calidad atrae más clientes.','g');render()}
+function brandUp(){if(G.brand>=5||G.cash<BRAND())return;G.cash-=BRAND();G.brand++;news('📣 Campaña de publicidad: tu marca atrae más clientes.','g');if(!G.seen.brand){G.seen.brand=1;popup('<span class="tag">💡 Concepto</span><h2>Publicidad y marca</h2><p>Las empresas grandes invierten en publicidad para que los clientes prefieran su marca aunque no sea la más barata.</p>')}render()}
+function doIPO(){if(G.act!==3||G.ipo)return;const E=G.lastEco,val=Math.max(10000,E.netP*240),raise=Math.round(val*.3);
+ popup('<span class="tag">📈 Salida a la bolsa</span><h2>¡Vendes acciones!</h2><p>Tu empresa vale unos <b>'+fmt(val)+'</b>. Vendes el 30 % en la bolsa y recibes <b>'+fmt(raise)+'</b> para crecer.</p><p><b>Pero ahora tienes socios:</b> los accionistas se llevan el 20 % de tus ganancias y esperan que sigas creciendo. Esto es el <b>capital financiero</b>: el dinero de los inversionistas impulsa a las grandes empresas.</p>','Recibir el dinero',()=>{G.cash+=raise;G.ipo=true;G.built.bolsa=true;news('📈 Saliste a la bolsa y recaudaste '+fmt(raise)+'. Ahora los accionistas esperan ganancias.','g');render()})}
+function buyRival(b){const c=BUYC(b);if(!G.ipo||G.cash<c)return;G.cash-=c;b.o='p';G.scr=Math.min(100,G.scr+(G.built.congreso?7:14));news('🏢 Compraste un negocio rival.','y');
+ if(!G.seen.buy){G.seen.buy=1;popup('<span class="tag">💡 Concepto</span><h2>Comprar a la competencia</h2><p>Con el dinero de la bolsa puedes comprar a tus rivales. Menos competidores significa más poder para fijar precios.</p><div class="case"><h3>'+CASES.standard.t+'</h3><p>'+CASES.standard.d+'</p></div>')}render()}
+const POW={
+ recursos:{c:5000,l:'Controlar un recurso clave',h:'Mina o puerto: los rivales pagan el doble por producir',case:'debeers'},
+ patentes:{c:3500,l:'Patentes y contratos exclusivos',h:'Bloquea la entrada de nuevos competidores',case:'microsoft'},
+ medios:{c:3000,l:'Comprar medios de comunicación',h:'Mejora tu imagen y baja la vigilancia',case:null,txt:'Quien controla los medios influye en lo que la gente piensa de la empresa. La vigilancia de las autoridades baja más rápido.'},
+ congreso:{c:4000,l:'Financiar campañas políticas',h:'Lobby: la vigilancia sube más lento',case:'ue',txt:'Las grandes empresas gastan dinero para influir en leyes y controles. Aun así, en Europa las autoridades han multado a las más grandes.'}};
+function power(k){const p=POW[k];if(G.act<4||G.built[k]||G.cash<p.c)return;G.cash-=p.c;G.built[k]=true;news('🏗️ '+p.l+'.','w');
+ popup('<span class="tag">⚡ Poder</span><h2>'+p.l+'</h2>'+(p.txt?'<p>'+p.txt+'</p>':'')+(p.case?'<div class="case"><h3>'+CASES[p.case].t+'</h3><p>'+CASES[p.case].d+'</p></div>':''));render()}
+function lobbyists(){if(G.act<4||G.cash<1500||G.scr<10)return;G.cash-=1500;G.scr=Math.max(0,G.scr-30);news('🤝 Contrataste lobistas: la vigilancia sobre tu empresa bajó.','y');if(!G.seen.lob){G.seen.lob=1;popup('<span class="tag">💡 Concepto</span><h2>Lobby</h2><p>Las grandes empresas contratan lobistas para influir en leyes y autoridades. Es legal en muchos países, pero concentra poder económico y político.</p>')}render()}
+function setPol(k){if(k==='h'&&(G.act<4||(G.lastEco&&G.lastEco.share<.5)))return;if(k==='b'&&G.act<4)return;G.pol=k;
+ if(k==='b'&&!G.seen.pb){G.seen.pb=1;popup('<span class="tag">💡 Concepto</span><h2>Guerra de precios</h2><p>Vender barato atrae clientes y deja sin ingresos a tus rivales, que pueden quebrar. Cuando ya no hay competencia, vuelves a subir los precios. Es la <b>práctica predatoria</b> que las leyes antimonopolio sancionan.</p><div class="case"><h3>'+CASES.standard.t+'</h3><p>'+CASES.standard.d+'</p></div>')}
+ if(k==='h'&&!G.seen.ph){G.seen.ph=1;popup('<span class="tag">💡 Concepto</span><h2>Poder de fijar precios</h2><p>Con mucha cuota, la empresa puede subir precios aunque pierda algunos clientes. La gente paga más. Si los precios altos duran, atraen a nuevos competidores, salvo que haya barreras de entrada.</p>')}render()}
+/* ----- UI ----- */
+function drawPanels(){
+ const E=G.lastEco||{share:0,custP:0,netP:0,custT:0};
+ $('#acts4').innerHTML=[1,2,3,4].map(a=>'<span class="'+(a===G.act?'on':a<G.act?'done':'')+'">'+(a<G.act?'✓ ':'')+'Acto '+a+'</span>').join('');
+ $('#mission').innerHTML=missionHtml();
+ /* selección */
+ const l=G.sel,b=l&&bizAt(l);let h='<h2>📍 Terreno seleccionado</h2>';
+ if(!l)h+='<p class="note">Toca un terreno en la ciudad.</p>';
+ else if(!b){const first=!mine().length,c=first?500:BRANCH();h+='<p>Terreno libre.</p><button class="act" data-do="build" '+(G.cash<c?'disabled':'')+'><b>🏗️ '+(first?'Abrir tu primer negocio':'Abrir una sucursal')+'</b><small>'+SECT[G.sector].d+'</small><span class="c">'+fmt(c)+'</span></button>'}
+ else if(b.o==='p'){h+='<p>Tu negocio · nivel '+b.lvl+' · gana '+fmt(b.net)+'/s</p>'+(b.lvl<3?'<button class="act" data-do="up" '+(G.cash<UP(b.lvl)?'disabled':'')+'><b>⬆️ Mejorar a nivel '+(b.lvl+1)+'</b><small>Más calidad, atrae más clientes</small><span class="c">'+fmt(UP(b.lvl))+'</span></button>':'<p class="note">Nivel máximo.</p>')}
+ else{const r=G.rv.find(x=>x.id===b.o);const c=BUYC(b);h+='<p>Negocio de <b>'+r.n+'</b> · nivel '+b.lvl+'</p>'+(G.ipo?'<button class="act pw" data-do="buy" '+(G.cash<c?'disabled':'')+'><b>🏢 Comprar este negocio</b><small>Un rival menos</small><span class="c">'+fmt(c)+'</span></button>':'<p class="note">Podrás comprarlo cuando salgas a la bolsa (Acto 3).</p>')}
+ $('#sel').innerHTML=h;
+ /* globales */
+ let g='<h2>🏢 Tu empresa</h2><div class="grid2"><button class="act" data-do="brand" '+((G.act<2||G.brand>=5||G.cash<BRAND())?'disabled':'')+'><b>📣 Publicidad (nivel '+G.brand+'/5)</b><small>Más clientes para tu marca</small><span class="c">'+(G.brand>=5?'Máximo':fmt(BRAND()))+'</span></button>'+
+  '<button class="act pw" data-do="ipo" '+((G.act!==3||G.ipo)?'disabled':'')+'><b>📈 Salir a la bolsa</b><small>'+(G.ipo?'Ya vendiste acciones':'Vende el 30 % y recibe capital')+'</small><span class="c">'+(G.ipo?'Hecho':'Acto 3')+'</span></button></div>'+
+  '<div class="sec">Política de precios</div><div class="grid2" style="grid-template-columns:repeat(3,1fr)">'+['b','n','h'].map(k=>'<button class="act '+(G.pol===k?'on':'')+'" data-pol="'+k+'" '+((k==='b'&&G.act<4)||(k==='h'&&(G.act<4||E.share<.5))?'disabled':'')+'><b>'+(k==='b'?'📉':k==='n'?'⚖️':'📈')+' '+PRICE[k].l+'</b><small>'+(k==='b'?'Guerra de precios':k==='n'?'Precio justo':'Exige 50 % de cuota')+'</small></button>').join('')+'</div>'+
+  '<div class="sec">Poder (Acto 4)</div><div class="grid2">'+Object.keys(POW).map(k=>{const p=POW[k];return '<button class="act pw '+(G.built[k]?'on':'')+'" data-pow="'+k+'" '+((G.act<4||G.built[k]||G.cash<p.c)?'disabled':'')+'><b>'+(SITES[k]?SITES[k].ic:'📜')+' '+p.l+'</b><small>'+p.h+'</small><span class="c">'+(G.built[k]?'✓ Hecho':fmt(p.c))+'</span></button>'}).join('')+'<button class="act pw" data-do="lob" '+((G.act<4||G.cash<1500||G.scr<10)?'disabled':'')+'><b>🤝 Contratar lobistas</b><small>Baja la vigilancia en 30 puntos</small><span class="c">$1.500</span></button></div>';
+ $('#glob').innerHTML=g}
+function drawHud(){const E=G.lastEco||{share:0,custP:0};$('#cash').textContent=fmt(G.cash);$('#cus').textContent=Math.round(E.custP);$('#shr').textContent=Math.round(E.share*100);$('#pri').textContent=Math.round(priceIdx(E.share));
+ const sc=$('#scr');sc.style.width=G.scr+'%';sc.style.background=G.scr>70?'var(--red)':G.scr>40?'var(--yellow)':'var(--green)';$('#hscr').style.visibility=G.act>=3?'visible':'hidden';
+ $('#news').innerHTML=G.log.map(l=>'<p class="'+l.c+'">'+l.t+'</p>').join('')}
+function render(){drawPanels();drawHud()}
+/* ----- popups ----- */
+let queue=[];
 function popup(html,btn,cb){queue.push({html,btn,cb});if(!$('#modal').classList.contains('show'))nextPop()}
 function nextPop(){const q=queue.shift();if(!q){$('#modal').classList.remove('show');return}
  G.paused=true;$('#mbox').innerHTML=q.html+'<button class="go" id="mok">'+(q.btn||'Entendido')+'</button>';$('#modal').classList.add('show');
  $('#mok').onclick=()=>{if(q.cb)q.cb();if(queue.length)nextPop();else{$('#modal').classList.remove('show');G.paused=$('#pz').classList.contains('on')}}}
 function popCase(k,title,lead){const c=CASES[k];popup('<span class="tag">📚 Caso real</span><h2>'+title+'</h2><p>'+lead+'</p><div class="case"><h3>'+c.t+'</h3><p>'+c.d+'</p></div>')}
-function popGen(k){if(G.seen[k])return;G.seen[k]=1;const g=GEN[k];popup('<span class="tag">💡 Concepto</span><h2>'+g[0]+'</h2><p>'+g[1]+'</p>')}
-function doAct(k){const s=G.sec[sel],m=mult(s.i);const a=acts(s).find(x=>x.k===k);if(!a||!a.ok||G.cash<a.c)return;G.cash-=a.c;
- if(k==='invest'){s.cap++;news('🏗️ Ampliaste tu capacidad en '+s.d.n+' (nivel '+s.cap+').','g')}
- if(k==='guerra'){gain(s,6);s.mod=-18;s.modUntil=G.t+12;G.scr=Math.min(100,G.scr+8);news('📉 Bajaste precios en '+s.d.n+': los consumidores celebran… por ahora.','y');popGen('guerra')}
- if(k==='comprar'){const r=[...s.r].sort((x,y)=>x.s-y.s)[0];const i=s.r.indexOf(r);s.share=Math.min(100,s.share+r.s);s.r.splice(i,1);norm(s);G.scr=Math.min(100,G.scr+12);news('🏢 Compraste a '+r.n+'. Quedan '+s.r.length+' rivales en '+s.d.n+'.',s.r.length?'y':'w');popGen('comprar')}
- if(k==='pacto'){s.pacto=G.t+20;s.mod=22;s.modUntil=G.t+20;G.scr=Math.min(100,G.scr+15);news('🤝 Pactaste precios con tus rivales en '+s.d.n+'. Los precios suben.','w');popGen('pacto')}
- if(k==='subir'){s.bias=Math.min(40,s.bias+8);G.scr=Math.min(100,G.scr+5);news('📈 Subiste precios en '+s.d.n+'. Tus ganancias suben; la gente paga más.','w');popGen('subir')}
- if(k==='lobby'){G.scr=Math.max(0,G.scr-25);news('🏛️ Tu lobby redujo la vigilancia sobre tu empresa.','y');popGen('lobby')}
- if(k==='sp'){const p=s.d.sp;if(p.share)gain(s,p.share);if(p.bias)s.bias=Math.min(40,s.bias+p.bias);if(p.boost){s.boostUntil=G.t+20;s.boostMult=p.boost}G.scr=Math.min(100,G.scr+p.scr);news(s.d.sp.ic+' '+p.l+' en '+s.d.n+'.','w');
-  if(!G.seen['sp'+s.i]){G.seen['sp'+s.i]=1;popCase(p.case,p.l,'Esta jugada se parece a algo que ocurrió en la vida real.')}}
- render()}
-function enter(i){const c=ENTRY[i],s=G.sec[i];if(s.own||G.cash<c)return;G.cash-=c;s.own=true;s.share=15;s.r=newRivals(15);sel=i;news('🔓 Entraste al sector '+s.d.n+'.','g');
- const cs=CASES[s.d.sp.case];popup('<span class="tag">📚 Caso real</span><h2>'+s.d.ic+' '+s.d.n+'</h2><div class="case"><h3>'+cs.t+'</h3><p>'+cs.d+'</p></div>');render()}
-/* ---------- archivo ---------- */
-function openArch(){const own=new Set(ownedList().map(s=>s.d.sp.case));own.add('ecuador');
- G.paused=true;$('#mbox').innerHTML='<h2>📚 Archivo de casos reales</h2><p class="note">Se desbloquean al entrar a cada sector.</p>'+Object.keys(CASES).map(k=>own.has(k)?'<div class="case"><h3>'+CASES[k].t+'</h3><p>'+CASES[k].d+'</p></div>':'<div class="case locked"><h3>🔒 Caso sin desbloquear</h3><p>Entra al sector correspondiente.</p></div>').join('')+'<button class="go" id="mok">Cerrar</button>';
+function openArch(){G.paused=true;$('#mbox').innerHTML='<h2>📚 Archivo de casos reales</h2>'+Object.keys(CASES).map(k=>'<div class="case"><h3>'+CASES[k].t+'</h3><p>'+CASES[k].d+'</p></div>').join('')+'<button class="go" id="mok">Cerrar</button>';
  $('#modal').classList.add('show');$('#mok').onclick=()=>{$('#modal').classList.remove('show');G.paused=$('#pz').classList.contains('on')}}
-/* ---------- final ---------- */
+/* ----- render canvas ----- */
+const cv=$('#cv'),cx=cv.getContext('2d');
+function poly(pts,fill,stroke){cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();if(fill){cx.fillStyle=fill;cx.fill()}if(stroke){cx.strokeStyle=stroke;cx.lineWidth=2;cx.stroke()}}
+function tileD(x,y,s,z,fill,stroke){const c=x+.5,d=y+.5,h=s/2,up=z||0;const a=P(c-h,d-h),b=P(c+h,d-h),e=P(c+h,d+h),f=P(c-h,d+h);poly([a,b,e,f].map(p=>[p[0],p[1]-up]),fill,stroke)}
+function box(x,y,sx,sy,h,col,z0){const x0=x+.5-sx/2,x1=x+.5+sx/2,y0=y+.5-sy/2,y1=y+.5+sy/2,z=z0||0;
+ const A=P(x0,y0),B=P(x1,y0),C=P(x1,y1),D=P(x0,y1);const u=(p,k)=>[p[0],p[1]-k];
+ poly([u(D,z),u(C,z),u(C,z+h),u(D,z+h)],col.l);poly([u(C,z),u(B,z),u(B,z+h),u(C,z+h)],col.r);poly([u(A,z+h),u(B,z+h),u(C,z+h),u(D,z+h)],col.top)}
+function label(txt,x,y,sz,al){cx.font=(sz||22)+'px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif';cx.textAlign=al||'center';cx.textBaseline='middle';cx.fillText(txt,x,y)}
+const GR=['#79C96E','#6FBF66'],HC=[{top:'#F4E9D8',l:'#D9C9AF',r:'#BFAE92'},{top:'#E8D5F2',l:'#C9B1D9',r:'#AD94BF'},{top:'#D6EAF8',l:'#AFCBE0',r:'#93B1C6'},{top:'#FCE7C8',l:'#DFC49C',r:'#C4A97F'}];
+function siteDraw(k){const s=SITES[k],bt=G.built[k];
+ if(!bt){tileD(s.x,s.y,.9,0,'rgba(60,40,20,.35)','rgba(255,216,77,.7)');cx.fillStyle='#fff';cx.globalAlpha=.55;const p=P(s.x+.5,s.y+.5);label(s.ic,p[0],p[1],18);cx.globalAlpha=1;return}
+ const p=P(s.x+.5,s.y+.5);
+ if(k==='bolsa'){box(s.x,s.y,.8,.8,86,{top:'#6EC1FF',l:'#3F8FD0',r:'#2E6EA6'});label('📈',p[0],p[1]-100,26)}
+ if(k==='congreso'){box(s.x,s.y,1.1,.9,26,{top:'#F5F3FF',l:'#D8D4EE',r:'#B9B4DB'});box(s.x,s.y,.7,.6,16,{top:'#E3DFF7',l:'#C4BFE3',r:'#A39EC9'},26);label('🏛️',p[0],p[1]-58,26)}
+ if(k==='medios'){box(s.x,s.y,.8,.8,34,{top:'#FF8AD0',l:'#C8609E',r:'#9E4B7C'});label('📺',p[0],p[1]-48,24)}
+ if(k==='recursos'){box(s.x,s.y,.9,.9,22,{top:'#FFD84D',l:'#B79A2E',r:'#8F7822'});label('⛏️',p[0],p[1]-38,24)}}
+function drawScene(now){
+ cx.clearRect(0,0,960,580);
+ /* isla */
+ const a=P(0,0),b=P(N,0),c=P(N,N),d=P(0,N);poly([[d[0],d[1]],[c[0],c[1]],[c[0],c[1]+14],[d[0],d[1]+14]],'#0b0a22');poly([[c[0],c[1]],[b[0],b[1]],[b[0],b[1]+14],[c[0],c[1]+14]],'#08071a');
+ for(let s=0;s<2*N-1;s++){for(let x=0;x<N;x++){const y=s-x;if(y<0||y>=N)continue;tileD(x,y,1,0,isRoad(x,y)?'#3B3F58':GR[(x+y)%2])}}
+ /* líneas de calle */
+ cx.strokeStyle='rgba(255,255,255,.18)';cx.lineWidth=1.5;cx.setLineDash([6,8]);[0,4,8,12].forEach(v=>{let p=P(.5,v+.5),q=P(N-.5,v+.5);cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1]);cx.stroke();p=P(v+.5,.5);q=P(v+.5,N-.5);cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1]);cx.stroke()});cx.setLineDash([]);
+ /* objetos ordenados */
+ const objs=[];
+ for(let x=0;x<N;x++)for(let y=0;y<N;y++){if(isRoad(x,y))continue;if(lotAt(x,y))continue;const sk=Object.keys(SITES).find(k=>SITES[k].x===x&&SITES[k].y===y);
+  if(sk)objs.push({k:x+y+.01,f:()=>siteDraw(sk)});else{const hh=hash(x,y);objs.push({k:x+y,f:()=>{const col=HC[Math.floor(hh*4)];box(x,y,.62,.62,16+Math.floor(hh*18),col);const p=P(x+.5,y+.5);cx.fillStyle='#E8590C';poly([[p[0]-6,p[1]-22-Math.floor(hh*18)],[p[0],p[1]-30-Math.floor(hh*18)],[p[0]+6,p[1]-22-Math.floor(hh*18)]],'#C0392B')}})}}
+ lots.forEach(l=>{const bz=bizAt(l);objs.push({k:l.x+l.y+.02,f:()=>{
+  const sel=G.sel&&G.sel.x===l.x&&G.sel.y===l.y;
+  if(!bz){tileD(l.x,l.y,.92,0,'#E7DDB5',sel?'#FFD84D':'rgba(0,0,0,.35)');const p=P(l.x+.5,l.y+.5);cx.fillStyle='#8a7a40';label('＋',p[0],p[1],22)}
+  else{tileD(l.x,l.y,.98,0,'#CFC9A8',sel?'#FFD84D':null);const col=OWN[bz.o],h=18+bz.lvl*18;box(l.x,l.y,.84,.84,h,{top:col.top,l:col.l,r:col.r});
+   if(bz.lvl>=2)box(l.x,l.y,.55,.55,12,{top:col.top,l:col.l,r:col.r},h);if(bz.lvl>=3){const p=P(l.x+.5,l.y+.5);cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.moveTo(p[0],p[1]-h-12);cx.lineTo(p[0],p[1]-h-34);cx.stroke()}
+   const p=P(l.x+.5,l.y+.5);label(SECT[G.sector].ic,p[0],p[1]-h-(bz.lvl>=2?22:10)-(bz.lvl>=3?18:0),24);
+   if(bz.o!=='p'){cx.fillStyle='#fff';cx.font='bold 13px system-ui';cx.textAlign='center';cx.fillText(G.rv.find(r=>r.id===bz.o).n,p[0],p[1]+22)}else{cx.fillStyle='#fff';cx.font='bold 13px system-ui';cx.textAlign='center';cx.fillText('TÚ',p[0],p[1]+22)}}}})});
+ G.cars.forEach(cr=>{const x=cr.ax?cr.pos:cr.line,y=cr.ax?cr.line:cr.pos;objs.push({k:x+y+.5,f:()=>box(x-.5+.5,y-.5+.5,.28,.28,7,{top:cr.col,l:'#999',r:'#777'})})});
+ objs.sort((p,q)=>p.k-q.k).forEach(o=>o.f());
+ /* monedas */
+ G.coins.forEach(c=>{const p=P(c.x+.5,c.y+.5);const a=1-c.t/1.6;cx.globalAlpha=a;cx.fillStyle='#FFD84D';cx.font='bold 18px system-ui';cx.textAlign='center';cx.fillText('+$'+Math.round(c.v),p[0],p[1]-c.h-c.t*30);cx.globalAlpha=1});
+ /* ticker bolsa */
+ if(G.ipo){cx.fillStyle='#000a';cx.fillRect(0,556,960,24);cx.fillStyle='#3DDC97';cx.font='bold 14px system-ui';cx.textAlign='left';const v=Math.round(100+G.t/6+(G.lastEco?G.lastEco.share*60:0));cx.fillText('📈 BOLSA · '+(G.emp||'TU EMPRESA').toUpperCase()+' '+v+' ▲   ·   accionistas esperan crecimiento',10,568)}}
+function loop(now){drawScene(now);requestAnimationFrame(loop)}
+/* ----- entrada ----- */
+function pickLot(mx,my){let best=null,bd=1e9;lots.forEach(l=>{const p=P(l.x+.5,l.y+.5),bz=bizAt(l),h=bz?(18+bz.lvl*18)/2:0;const d=Math.hypot(mx-p[0],my-(p[1]-h));if(d<bd){bd=d;best=l}});return bd<50?best:null}
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*580/r.height;const l=pickLot(mx,my);if(l){G.sel=l;render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.do){const l=G.sel,bz=l&&bizAt(l);const k=b.dataset.do;
+  if(k==='build'&&l)build(l);else if(k==='up'&&bz)upgrade(bz);else if(k==='buy'&&bz)buyRival(bz);else if(k==='brand')brandUp();else if(k==='ipo')doIPO();else if(k==='lob')lobbyists()}
+ else if(b.dataset.pol)setPol(b.dataset.pol);else if(b.dataset.pow)power(b.dataset.pow);
+ else if(b.classList.contains('opt')&&!b.disabled){const q=b.dataset.q;G.ans[q]=+b.dataset.i;document.querySelectorAll('.opt[data-q="'+q+'"]').forEach(x=>x.classList.toggle('sel',x===b))}});
+$('#arch').onclick=openArch;
+$('#fin').onclick=()=>{if(confirm('¿Terminar la partida ahora y ver tu informe?')){G.end=G.end||'manual';finish()}};
+$('#pz').onclick=()=>{const on=$('#pz').classList.toggle('on');$('#pz').textContent=on?'▶':'⏸';G.paused=on};
+[['s1',1],['s2',2],['s4',4]].forEach(([id,v])=>$('#'+id).onclick=()=>{G.speed=v;['s1','s2','s4'].forEach(x=>$('#'+x).classList.toggle('on',x===id))});
+$('#sectors').innerHTML=Object.keys(SECT).map(k=>'<button data-sec="'+k+'" class="'+(k===sectorSel?'sel':'')+'">'+SECT[k].ic+' '+SECT[k].n+'<br><small class="note">'+SECT[k].d+'</small></button>').join('');
+$('#sectors').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sectorSel=b.dataset.sec;document.querySelectorAll('#sectors button').forEach(x=>x.classList.toggle('sel',x===b))});
+$('#start').onclick=()=>{const n=$('#nom').value.trim(),c=$('#cur').value.trim(),m=$('#emp').value.trim();
+ if(!n||!c||!m){$('#imsg').textContent='Escribe tu nombre, tu curso y el nombre de tu empresa.';return}
+ init();G.nom=n;G.cur=c;G.emp=m;$('#intro').classList.remove('show');setTimeout(()=>{const w=$('#cvw');w.scrollLeft=(w.scrollWidth-w.clientWidth)/2},50);
+ popup('<span class="tag">Acto 1 de 4</span><h2>'+ACTS[1][0].split(': ')[1]+'</h2><p>'+ACTS[1][1]+'</p><p><b>Tu sector:</b> '+SECT[G.sector].ic+' '+SECT[G.sector].n+'. '+SECT[G.sector].d+'.</p>','¡A trabajar!',()=>{G.paused=false});render()};
+/* ----- final ----- */
 const QZ=[
  ['Vender por debajo del costo para quebrar a los rivales y luego subir los precios se llama…',['Precios predatorios','Economía solidaria','Subsidio','Trueque'],0],
- ['Empresas independientes que se ponen de acuerdo para fijar precios forman un…',['Cártel','Sindicato','Mercado libre','Cooperativa'],0],
+ ['Cuando una empresa vende acciones al público para conseguir capital, hace una…',['Salida a la bolsa','Quiebra','Nacionalización','Donación'],0],
  ['¿Qué pasó con Standard Oil en 1911?',['La Corte Suprema la dividió en 43 compañías','Fue premiada por su eficiencia','Se fusionó con De Beers','Fue nacionalizada en Ecuador'],0],
  ['¿Por qué los precios muy altos pueden atraer a nuevos competidores?',['Porque otras empresas ven ganancias y quieren entrar al mercado','Porque el gobierno obliga a competir','Porque los precios altos son ilegales','Porque nadie compra'],0],
- ['¿Qué ley regula el poder de mercado en Ecuador?',['Ley Orgánica de Regulación y Control del Poder de Mercado','Ley Sherman','Ley de Comercio Electrónico','Ley de Herencias'],0]
-];
-function finish(){if(G.over)return;G.over=true;G.paused=true;clearInterval(tm);
- const o=ownedList();const avgS=o.reduce((a,s)=>a+s.share,0)/o.length,avgP=o.reduce((a,s)=>a+s.price,0)/o.length,avgW=o.reduce((a,s)=>a+welfare(s),0)/o.length;
- G.rep={cash:G.cash,n:o.length,sh:Math.round(avgS),pr:Math.round(avgP-100),w:Math.round(avgW)};
- const ver=G.breaks||G.fines?'Los reguladores te frenaron: ganaste dinero, pero con multas o divisiones.':avgS>60?'Lograste dominar mercados sin que te frenen. Pero la gente pagó más.':'Competiste sin dominar del todo. La gente salió mejor parada.';
- G.order=QZ.map((q,i)=>i);G.ans={};
- $('#mbox').innerHTML='<span class="tag">🏁 Fin de los 10 años</span><h2>Informe de tu imperio</h2><div class="case"><p><b>Capital final:</b> '+fmt(G.cash)+'<br><b>Sectores controlados:</b> '+o.length+' de 6<br><b>Cuota promedio:</b> '+G.rep.sh+'%<br><b>Precio promedio para la gente:</b> '+(G.rep.pr>=0?'+':'')+G.rep.pr+'% sobre el precio justo<br><b>Multas:</b> '+fmt(G.fines)+' · <b>Divisiones forzadas:</b> '+G.breaks+'<br><b>Bienestar de la gente:</b> '+G.rep.w+'/100</p></div><p>'+ver+'</p><h2>Mini quiz final</h2><div id="qz"></div><p class="msg" id="qmsg"></p><button class="go" id="grade">Calificar</button><div id="result"></div>';
+ ['¿Qué ley regula el poder de mercado en Ecuador?',['Ley Orgánica de Regulación y Control del Poder de Mercado','Ley Sherman','Ley de Comercio Electrónico','Ley de Herencias'],0]];
+const ENDS={monopolio:'🏆 Lograste un casi monopolio. Dominas el mercado, pero la gente paga más y hay poca competencia.',desmantelado:'⚖️ La autoridad desmanteló tu empresa. El poder económico también tiene límites legales.',manual:'🏁 Terminaste la partida antes de dominar el mercado.'};
+function finish(){if(G.over)return;G.over=true;G.paused=true;queue.length=0;const E=G.lastEco||{share:0},pi=Math.round(priceIdx(E.share)-100),w=Math.round(welfare(E.share));G.ans={};
+ G.rep={cash:G.cash,sh:Math.round(E.share*100),pr:pi,w,act:G.act};
+ $('#mbox').innerHTML='<span class="tag">🏁 Fin de la partida</span><h2>Informe de tu empresa</h2><div class="case"><p><b>Llegaste al:</b> Acto '+G.act+' de 4<br><b>Capital final:</b> '+fmt(G.cash)+'<br><b>Cuota de mercado:</b> '+G.rep.sh+'%<br><b>Precio para la gente:</b> '+(pi>=0?'+':'')+pi+'% sobre el precio justo<br><b>Bienestar de la gente:</b> '+w+'/100<br><b>Multas:</b> '+fmt(G.fines)+' · <b>Divisiones forzadas:</b> '+G.breaks+'</p></div><p>'+(ENDS[G.end]||ENDS.manual)+'</p><h2>Mini quiz final</h2><div id="qz"></div><p class="msg" id="qmsg"></p><button class="go" id="grade">Calificar</button><div id="result"></div>';
  $('#modal').classList.add('show');
  $('#qz').innerHTML=QZ.map((q,qi)=>'<div class="case"><h3>'+(qi+1)+'. '+q[0]+'</h3>'+q[1].map((t,i)=>[t,i]).sort(()=>Math.random()-.5).map(([t,i])=>'<button class="opt" data-q="'+qi+'" data-i="'+i+'">'+t+'</button>').join('')+'</div>').join('');
  $('#grade').onclick=grade}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function grade(){if(Object.keys(G.ans).length<QZ.length){$('#qmsg').textContent='Responde las 5 preguntas.';return}
  $('#qmsg').textContent='';let ok=0;document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const q=+b.dataset.q,i=+b.dataset.i;if(i===QZ[q][2])b.classList.add('right');else if(G.ans[q]===i)b.classList.add('wrong');if(i===QZ[q][2]&&G.ans[q]===i)ok++});
  const nota=(ok*2).toFixed(2).replace('.',',');$('#grade').style.display='none';
  const f=new Date().toLocaleString('es-EC',{timeZone:'America/Guayaquil',dateStyle:'medium',timeStyle:'short'});
- $('#result').innerHTML='<div class="card"><div class="note" style="color:#55527A">Tarjeta de resultados · TRUST</div><div class="big">'+nota+' / 10</div><div>Aciertos del quiz: '+ok+' de 5</div><dl><dt>Estudiante</dt><dd>'+esc(G.nom)+'</dd><dt>Curso</dt><dd>'+esc(G.cur)+'</dd><dt>Empresa</dt><dd>'+esc(G.emp)+'</dd><dt>Capital final</dt><dd>'+fmt(G.rep.cash)+'</dd><dt>Cuota / Precio</dt><dd>'+G.rep.sh+'% / '+(G.rep.pr>=0?'+':'')+G.rep.pr+'%</dd><dt>Multas / divisiones</dt><dd>'+fmt(G.fines)+' / '+G.breaks+'</dd><dt>Fecha y hora</dt><dd>'+f+'</dd></dl></div><p class="note">Toma una captura de pantalla de esta tarjeta y envíala.</p><button class="go ghost" id="again">Jugar de nuevo</button>';
+ $('#result').innerHTML='<div class="card"><div class="note" style="color:#55527A">Tarjeta de resultados · TRUST</div><div class="big">'+nota+' / 10</div><div>Aciertos del quiz: '+ok+' de 5</div><dl><dt>Estudiante</dt><dd>'+esc(G.nom)+'</dd><dt>Curso</dt><dd>'+esc(G.cur)+'</dd><dt>Empresa</dt><dd>'+esc(G.emp)+' ('+SECT[G.sector].n+')</dd><dt>Acto alcanzado</dt><dd>'+G.rep.act+' de 4</dd><dt>Capital final</dt><dd>'+fmt(G.rep.cash)+'</dd><dt>Cuota / Precio</dt><dd>'+G.rep.sh+'% / '+(G.rep.pr>=0?'+':'')+G.rep.pr+'%</dd><dt>Multas / divisiones</dt><dd>'+fmt(G.fines)+' / '+G.breaks+'</dd><dt>Fecha y hora</dt><dd>'+f+'</dd></dl></div><p class="note">Toma una captura de pantalla de esta tarjeta y envíala.</p><button class="go ghost" id="again">Jugar de nuevo</button>';
  $('#again').onclick=()=>location.reload();$('#result').scrollIntoView({behavior:'smooth'})}
-function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-/* ---------- eventos ---------- */
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.sel!==undefined){sel=+b.dataset.sel;render()}
- else if(b.dataset.buy!==undefined)enter(+b.dataset.buy);
- else if(b.dataset.act)doAct(b.dataset.act);
- else if(b.classList.contains('opt')&&!b.disabled){const q=b.dataset.q;G.ans[q]=+b.dataset.i;document.querySelectorAll('.opt[data-q="'+q+'"]').forEach(x=>x.classList.toggle('sel',x===b))}});
-$('#arch').onclick=openArch;
-$('#fin').onclick=()=>{if(confirm('¿Terminar la partida ahora y ver tu informe?'))finish()};
-$('#pz').onclick=()=>{const on=$('#pz').classList.toggle('on');$('#pz').textContent=on?'▶':'⏸';G.paused=on};
-[['s1',1],['s2',2],['s4',4]].forEach(([id,v])=>$('#'+id).onclick=()=>{G.speed=v;['s1','s2','s4'].forEach(x=>$('#'+x).classList.toggle('on',x===id))});
-$('#start').onclick=()=>{const n=$('#nom').value.trim(),c=$('#cur').value.trim(),e=$('#emp').value.trim();
- if(!n||!c||!e){$('#imsg').textContent='Escribe tu nombre, tu curso y el nombre de tu empresa.';return}
- G.nom=n;G.cur=c;G.emp=e;$('#intro').classList.remove('show');G.paused=false;render()};
+/* ----- bucle ----- */
 init();G.paused=true;render();
 let pressing=false;document.addEventListener('pointerdown',()=>pressing=true);['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>setTimeout(()=>pressing=false,60)));
-let last=performance.now();
-tm=setInterval(()=>{const now=performance.now();const dt=Math.min(.5,(now-last)/1000);last=now;if(!G.paused&&!G.over){tick(dt*G.speed);if(!pressing)render()}},250);
+let last=performance.now(),acc=0;
+tm=setInterval(()=>{const now=performance.now();const dt=Math.min(.5,(now-last)/1000);last=now;if(!G.paused&&!G.over){tick(dt*G.speed);acc+=dt;if(!pressing&&acc>.5){acc=0;render()}}},100);
+requestAnimationFrame(loop);
 </script></body></html>
