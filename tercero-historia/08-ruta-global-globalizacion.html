@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>Ruta global: actividad de globalización</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+:root{--bg:#FFF6E3;--surface:#fff;--ink:#1D1B3A;--muted:#55527A;--line:#E6D9BD;--accent:#E8590C;--accent2:#7048E8;--ok:#168A4A;--ok-soft:#D7F5E3;--bad:#C2255C;--bad-soft:#FFE0EB;
+--display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.5 var(--body);padding:0 max(16px,env(safe-area-inset-left,0px)) 3rem}
+.wrap{max-width:46rem;margin:0 auto}
+header{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:1rem max(16px,env(safe-area-inset-left,0px))}
+header .brand{font:800 .8rem var(--display);letter-spacing:.08em;text-transform:uppercase}
+h1{font:800 1.8rem/1.15 var(--display);margin:.2rem 0 0;text-wrap:balance}
+h2{font:800 1.35rem var(--display);margin:0 0 .4rem}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:1rem;padding:1rem 1.1rem;margin-block:.9rem}
+input[type=text]{width:100%;font:inherit;padding:.65rem .8rem;border:2px solid var(--line);border-radius:.7rem;margin-block:.3rem}
+.btn{font:inherit;font-weight:800;background:var(--accent);color:#fff;border:0;border-radius:.8rem;padding:.7rem 1.3rem;box-shadow:0 .18em 0 #0003;cursor:pointer;margin-top:.5rem}
+.btn:disabled{opacity:.45;cursor:default}
+.msg{color:var(--bad);font-weight:700;min-height:1.4em}
+.steps{display:flex;gap:.4rem;margin:.8rem 0}.steps span{flex:1;text-align:center;border-radius:.6rem;padding:.25rem;background:#fff;border:2px solid var(--line);font-weight:800;font-size:.9rem}.steps .on{background:var(--accent2);color:#fff;border-color:var(--accent2)}.steps .done{background:var(--ok-soft);border-color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+.stage,.country{font:inherit;font-weight:700;text-align:left;border:3px solid var(--line);background:#fff;border-radius:.9rem;padding:.6rem .8rem;cursor:pointer;color:var(--ink)}
+.stage.sel{border-color:var(--accent2);background:#EFE9FF}
+.stage.done{border-color:var(--ok);background:var(--ok-soft)}.stage.bad{border-color:var(--bad);background:var(--bad-soft)}
+.country{font-size:1.05rem}.country:hover{border-color:var(--accent)}
+.country small,.stage small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.fb{margin-top:.6rem;padding:.6rem .9rem;border-radius:.8rem;background:#FFEAB8;border:2px solid #F2C45A;font-weight:700}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:700;border:3px solid var(--line);background:#fff;border-radius:.8rem;padding:.65rem .85rem;margin-block:.4rem;cursor:pointer;color:var(--ink)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.why{font-size:.95rem;color:var(--muted);margin:.4rem 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.card{border:4px solid var(--ink);border-radius:1.2rem;background:#fff;padding:1.1rem 1.2rem;margin-block:1rem;box-shadow:.4rem .4rem 0 var(--ink)}
+.big{font:800 3.4rem/1 var(--display);color:var(--accent)}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin:.6rem 0 0}.card dt{font-weight:800}.card dd{margin:0;overflow-wrap:anywhere}
+.note{font-size:.92rem;color:var(--muted)}
+.hide{display:none}
+</style></head><body><div class="wrap">
+<header><span class="brand">3 BGU · Historia · Segundo trimestre</span><h1>Ruta global: el celular que cruza el mundo</h1></header>
+<section class="panel" id="p0"><h2>Tus datos</h2><p class="note">Esta actividad es individual y tiene 3 retos. Al final obtienes una nota sobre 10.</p>
+<input type="text" id="nom" placeholder="Nombres y apellidos" autocomplete="name"><input type="text" id="cur" placeholder="Curso (ej. 3BA)">
+<p class="msg" id="msg"></p><button class="btn" id="start">Empezar</button></section>
+<div id="game" class="hide"><div class="steps"><span id="t1">Reto 1</span><span id="t2">Reto 2</span><span id="t3">Reto 3</span></div>
+<section class="panel" id="r1"><h2>Reto 1: ¿dónde se hace cada parte?</h2><p>Un celular típico se diseña, se fabrica y se vende en países distintos. Toca una <b>etapa</b> y luego el <b>país</b> donde ocurre. Cada acierto a la primera vale 0,5.</p>
+<div class="grid" id="stages"></div><h2 style="margin-top:1rem">Países</h2><div class="grid" id="countries"></div><div class="fb hide" id="fb1"></div><p class="note">Ejemplo típico de la industria de celulares.</p><button class="btn hide" id="n1">Ir al reto 2</button></section>
+<section class="panel hide" id="r2"><h2>Reto 2: ¿ventaja o riesgo para Ecuador?</h2><p>Cada acierto vale 0,5.</p><div id="cards"></div><button class="btn hide" id="n2">Ir al reto 3</button></section>
+<section class="panel hide" id="r3"><h2>Reto 3: decide como ciudadano</h2><p>Cada acierto vale 1.</p><div id="decs"></div><button class="btn hide" id="n3">Ver mi nota</button></section>
+<section class="hide" id="fin"><div class="card" aria-live="polite"><div class="note">Tarjeta de resultados · Ruta global</div><div class="big" id="nota"></div><div id="det"></div><dl><dt>Estudiante</dt><dd id="cn"></dd><dt>Curso</dt><dd id="cc"></dd><dt>Reto 1</dt><dd id="d1"></dd><dt>Reto 2</dt><dd id="d2"></dd><dt>Reto 3</dt><dd id="d3"></dd><dt>Fecha y hora</dt><dd id="cf"></dd></dl></div>
+<div class="fb">Toma una captura de pantalla de esta tarjeta (con tu nombre, curso y fecha) y envíala.</div><button class="btn" onclick="location.reload()">Intentar de nuevo</button></section>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const ST=[['🎨','Diseño y software','Se diseña en California','us'],['⛏️','Cobalto para baterías','Se extrae principalmente en África','cd'],['🧂','Litio para baterías','Se extrae en los salares andinos','cl'],['🔬','Chips avanzados','Se fabrican en islas de Asia','tw'],['🏭','Ensamblaje final','Se arma en grandes fábricas','cn'],['🛒','Venta al cliente','El comprador está en Quito','ec']];
+const CO={us:['🇺🇸','Estados Unidos','California'],cd:['🇨🇩','R. D. del Congo','África central'],cl:['🇨🇱','Chile','Desierto de Atacama'],tw:['🇹🇼','Taiwán','Asia oriental'],cn:['🇨🇳','China','Asia oriental'],ec:['🇪🇨','Ecuador','Sudamérica']};
+const CARDS=[
+['Las flores ecuatorianas se venden en Europa y EE. UU.',1,'Ventaja: nuevos mercados y empleo, sobre todo en la Sierra.'],
+['Unas pocas cadenas de supermercados compran casi todo el banano y presionan el precio.',0,'Riesgo: pocos compradores grandes tienen poder para fijar el precio. Es poder de mercado.'],
+['Puedes comprar celulares y computadoras importadas más baratos.',1,'Ventaja: más acceso a tecnología.'],
+['Una crisis económica en otro país reduce las compras de tus productos.',0,'Riesgo: dependes de lo que pase afuera.'],
+['Puedes seguir cursos y bibliotecas de todo el mundo por internet.',1,'Ventaja: más acceso a conocimiento.'],
+['Ropa importada muy barata deja sin clientes a los talleres textiles locales.',0,'Riesgo: la industria local pierde frente a la competencia global.'],
+['Una gran transnacional compra a las empresas pequeñas del país.',0,'Riesgo: menos competidores locales y más poder para la transnacional.'],
+['El camarón ecuatoriano llega a mercados de Asia.',1,'Ventaja: se venden más productos y entran divisas.']];
+const DEC=[
+['Eres productor de banano. Tres cadenas de supermercados compran el 60 % y te piden bajar el precio. ¿Qué haces?',['Aceptas sin negociar','Te asocias con otros productores para negociar y buscar más compradores','Subes tu precio tú solo y esperas'],1,'Unidos tienen más fuerza para negociar y menos dependencia de un solo comprador.'],
+['Una transnacional vende bajo el costo en tu ciudad hasta quebrar a los comercios locales. ¿Qué institución debería investigar?',['La Superintendencia de Control del Poder de Mercado','El Registro Civil','El Banco de Alimentos'],0,'Esa institución aplica la Ley Orgánica de Regulación y Control del Poder de Mercado (2011).'],
+['¿Cómo se relaciona la globalización con el capitalismo monopolista?',['Las grandes empresas se volvieron transnacionales y reparten su producción por el mundo','No tienen ninguna relación','La globalización eliminó a todas las empresas grandes'],0,'Los monopolios y grandes grupos financieros crecieron hasta operar en muchos países.']];
+let nom,cur,p1=0,p2=0,p3=0,selS=null,placed=0;
+$('#start').onclick=()=>{nom=$('#nom').value.trim();cur=$('#cur').value.trim();if(!nom||!cur){$('#msg').textContent='Escribe tu nombre y tu curso.';return}
+ $('#p0').classList.add('hide');$('#game').classList.remove('hide');step(1);buildR1()};
+function step(n){[1,2,3].forEach(i=>{$('#t'+i).className=i===n?'on':i<n?'done':''})}
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+function buildR1(){$('#stages').innerHTML=ST.map((s,i)=>'<button class="stage" data-i="'+i+'">'+s[0]+' '+s[1]+'<small>'+s[2]+'</small></button>').join('');
+ $('#countries').innerHTML=shuf(Object.keys(CO)).map(k=>'<button class="country" data-k="'+k+'">'+CO[k][0]+' '+CO[k][1]+'<small>'+CO[k][2]+'</small></button>').join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('stage')&&!b.classList.contains('done')){selS=+b.dataset.i;document.querySelectorAll('.stage').forEach(x=>x.classList.toggle('sel',x===b));$('#fb1').classList.add('hide')}
+ else if(b.classList.contains('country')){if(selS===null){fb('Primero toca una etapa.');return}
+  const st=ST[selS],ok=st[3]===b.dataset.k,el=document.querySelector('.stage[data-i="'+selS+'"]');
+  if(ok){if(!miss[selS])p1+=.5;placed++;el.classList.remove('sel');el.classList.add('done');el.insertAdjacentHTML('beforeend','<small>✅ '+CO[st[3]][0]+' '+CO[st[3]][1]+'</small>');selS=null;fb('¡Correcto! Esta etapa ocurre en '+CO[b.dataset.k][1]+'.');
+   if(placed===ST.length){$('#n1').classList.remove('hide');fb('¡Completaste la ruta! El celular recorre el mundo antes de llegar a Quito.')}}
+  else{miss[selS]=1;el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),500);fb('No es ahí. Piensa dónde se hace esa etapa e inténtalo otra vez.');}}});
+let miss={};
+function fb(t){const f=$('#fb1');f.textContent=t;f.classList.remove('hide')}
+$('#n1').onclick=()=>{$('#r1').classList.add('hide');$('#r2').classList.remove('hide');step(2);buildR2()};
+let ans2=0;
+function buildR2(){$('#cards').innerHTML=CARDS.map((c,i)=>'<div class="panel" style="margin-block:.5rem" id="c'+i+'"><b>'+c[0]+'</b><div class="two"><button class="opt" data-c="'+i+'" data-v="1">✅ Ventaja</button><button class="opt" data-c="'+i+'" data-v="0">⚠️ Riesgo</button></div></div>').join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('.opt[data-c]');if(!b||b.disabled)return;const i=+b.dataset.c,c=CARDS[i],ok=+b.dataset.v===c[1];
+ document.querySelectorAll('.opt[data-c="'+i+'"]').forEach(x=>{x.disabled=true;if(+x.dataset.v===c[1])x.classList.add('right')});if(!ok)b.classList.add('wrong');else p2+=.5;
+ document.getElementById('c'+i).insertAdjacentHTML('beforeend','<p class="why">'+(ok?'Correcto. ':'Incorrecto. ')+c[2]+'</p>');ans2++;if(ans2===CARDS.length)$('#n2').classList.remove('hide')});
+$('#n2').onclick=()=>{$('#r2').classList.add('hide');$('#r3').classList.remove('hide');step(3);buildR3()};
+let ans3=0;
+function buildR3(){$('#decs').innerHTML=DEC.map((d,i)=>'<div class="panel" style="margin-block:.5rem" id="d'+i+'"><b>'+(i+1)+'. '+d[0]+'</b>'+shuf(d[1].map((t,k)=>[t,k])).map(([t,k])=>'<button class="opt" data-d="'+i+'" data-k="'+k+'">'+t+'</button>').join('')+'</div>').join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('.opt[data-d]');if(!b||b.disabled)return;const i=+b.dataset.d,d=DEC[i],ok=+b.dataset.k===d[2];
+ document.querySelectorAll('.opt[data-d="'+i+'"]').forEach(x=>{x.disabled=true;if(+x.dataset.k===d[2])x.classList.add('right')});if(!ok)b.classList.add('wrong');else p3+=1;
+ document.getElementById('d'+i).insertAdjacentHTML('beforeend','<p class="why">'+(ok?'Correcto. ':'Incorrecto. ')+d[3]+'</p>');ans3++;if(ans3===DEC.length)$('#n3').classList.remove('hide')});
+$('#n3').onclick=()=>{$('#game').classList.add('hide');$('#fin').classList.remove('hide');const t=p1+p2+p3,f=n=>n.toFixed(2).replace('.',',');
+ $('#nota').textContent=f(t)+' / 10';$('#cn').textContent=nom;$('#cc').textContent=cur;$('#d1').textContent=f(p1)+' / 3';$('#d2').textContent=f(p2)+' / 4';$('#d3').textContent=f(p3)+' / 3';
+ $('#cf').textContent=new Date().toLocaleString('es-EC',{timeZone:'America/Guayaquil',dateStyle:'medium',timeStyle:'short'});window.scrollTo({top:0})};
+</script></div></body></html>
