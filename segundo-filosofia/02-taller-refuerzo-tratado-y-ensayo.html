@@ -6,118 +6,160 @@
 <title>Taller de refuerzo: tratado y ensayo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
 <style>
-/* Concepto: hoja cuadriculada de cuaderno. Cuadrícula de fondo, margen rojo, tinta azul y resaltador amarillo. Quiz en pantalla + tareas para hacer en la hoja de cuadros + tarjeta de nota para capturar. */
-:root{--bg:#F6F3E8;--grid:#CFD9EA;--paper:#FFFFFF;--ink:#14213D;--muted:#4F5B75;--line:#C9D1E3;--blue:#1F4FD8;--blue-soft:#DDE6FF;--red:#D6343B;--red-soft:#FBE0E1;--ok:#17803D;--ok-soft:#DCF4E4;--hl:#FFE066;--onb:#FFFFFF;
---head:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1424;--grid:#1B2540;--paper:#151D33;--ink:#EEF1FA;--muted:#AAB4CE;--line:#2C3859;--blue:#7FA2FF;--blue-soft:#1C2A55;--red:#FF7A80;--red-soft:#3A1D22;--ok:#6FD79A;--ok-soft:#163626;--hl:#6B5A10;--onb:#0E1424;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0E1424;--grid:#1B2540;--paper:#151D33;--ink:#EEF1FA;--muted:#AAB4CE;--line:#2C3859;--blue:#7FA2FF;--blue-soft:#1C2A55;--red:#FF7A80;--red-soft:#3A1D22;--ok:#6FD79A;--ok-soft:#163626;--hl:#6B5A10;--onb:#0E1424;color-scheme:dark}
+/* Concepto: cuaderno de colores. Hoja cuadriculada con tinta violeta, coral, turquesa y amarillo sol. Un repaso con ejemplos, un quiz que anima, tareas para la hoja y una tarjeta de nota para capturar. */
+:root{--bg:#FFF8E7;--grid:#FFE0A8;--paper:#FFFFFF;--ink:#2B1B5A;--muted:#5C4E8A;--line:#E3D9FA;
+--violet:#6C3CE9;--violet-soft:#EAE2FF;--coral:#FF5A6E;--coral-soft:#FFE1E5;--teal:#00A99D;--teal-soft:#D3F5F1;--sun:#FFC93C;--sun-soft:#FFF0BF;--sky:#2F9BFF;--sky-soft:#DCEEFF;--onv:#FFFFFF;
+--head:"Baloo 2","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--body:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A1238;--grid:#2A1F55;--paper:#251A4D;--ink:#F6F1FF;--muted:#C9BCF2;--line:#43347E;--violet:#A58BFF;--violet-soft:#33256E;--coral:#FF8A98;--coral-soft:#4A2037;--teal:#3DDCCF;--teal-soft:#143F46;--sun:#FFD460;--sun-soft:#4B3C14;--sky:#6FBBFF;--sky-soft:#1B3560;--onv:#1A1238;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1238;--grid:#2A1F55;--paper:#251A4D;--ink:#F6F1FF;--muted:#C9BCF2;--line:#43347E;--violet:#A58BFF;--violet-soft:#33256E;--coral:#FF8A98;--coral-soft:#4A2037;--teal:#3DDCCF;--teal-soft:#143F46;--sun:#FFD460;--sun-soft:#4B3C14;--sky:#6FBBFF;--sky-soft:#1B3560;--onv:#1A1238;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;color:var(--ink);font-family:var(--body);font-size:clamp(18px,2.7vw,22px);line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 48px;min-height:100vh}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;color:var(--ink);font-family:var(--body);font-weight:600;font-size:clamp(18px,2.7vw,22px);line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 48px;min-height:100vh}
 #app{max-width:780px;margin:0 auto}
-h1,h2,h3{font-family:var(--head);margin:0;line-height:1.15;text-wrap:balance}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.1;text-wrap:balance}
 button{font-family:var(--body);cursor:pointer}
-.card{background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:clamp(18px,3.4vw,28px) clamp(18px,3.4vw,28px) clamp(18px,3.4vw,28px) clamp(30px,5vw,44px);margin-top:16px;position:relative;box-shadow:5px 5px 0 var(--ink)}
-.card::before{content:"";position:absolute;left:clamp(14px,2.6vw,22px);top:0;bottom:0;width:2px;background:var(--red);opacity:.7}
-.tag{font:800 clamp(12px,2.3vw,14px)/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
-.hl{background:linear-gradient(transparent 55%,var(--hl) 55%);padding:0 3px}
-h1{font-size:clamp(32px,7.5vw,56px);margin:10px 0 8px}
-h2{font-size:clamp(24px,4.4vw,32px);margin:8px 0 12px}
-.prog{display:flex;gap:10px;align-items:center;margin-top:6px}
-.bar{flex:1;height:14px;border:2px solid var(--ink);border-radius:9px;background:var(--paper);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .4s}
+.card{background:var(--paper);border:3px solid var(--ink);border-top:12px solid var(--violet);border-radius:20px;padding:clamp(18px,3.4vw,28px);margin-top:16px;box-shadow:6px 6px 0 var(--ink);position:relative}
+.card.c-coral{border-top-color:var(--coral)}.card.c-teal{border-top-color:var(--teal)}.card.c-sun{border-top-color:var(--sun)}.card.c-sky{border-top-color:var(--sky)}
+.tag{display:inline-block;font:800 clamp(12px,2.3vw,14px)/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--onv);background:var(--violet);padding:7px 11px;border-radius:999px}
+.tag.coral{background:var(--coral)}.tag.teal{background:var(--teal)}.tag.sky{background:var(--sky)}
+.hl{background:linear-gradient(transparent 55%,var(--sun) 55%);padding:0 3px}
+h1{font-size:clamp(36px,8.5vw,64px);margin:12px 0 8px;color:var(--violet)}
+h2{font-size:clamp(25px,4.6vw,34px);margin:12px 0 10px}
+.prog{display:flex;gap:10px;align-items:center}
+.bar{flex:1;height:18px;border:3px solid var(--ink);border-radius:10px;background:var(--paper);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--sun),var(--teal));width:0;transition:width .4s}
 .xp{font:800 clamp(14px,2.6vw,17px)/1 var(--body);white-space:nowrap}
 .opts{display:grid;gap:12px;margin-top:16px}
-.opt{display:block;width:100%;text-align:left;padding:15px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:600 clamp(18px,2.6vw,21px)/1.35 var(--body);min-height:56px;transition:transform .1s,background .1s}
-.opt:hover:not(:disabled){background:var(--blue-soft);transform:translateY(-2px)}
-.opt:focus-visible,.go:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
-.opt.ok{background:var(--ok-soft);border-color:var(--ok)}
-.opt.bad{background:var(--red-soft);border-color:var(--red)}
+.opt{display:block;width:100%;text-align:left;padding:15px 18px;border-radius:14px;border:3px solid var(--ink);border-left-width:12px;background:var(--paper);color:var(--ink);font:700 clamp(18px,2.6vw,21px)/1.35 var(--body);min-height:58px;transition:transform .1s,background .1s}
+.opts .opt:nth-child(4n+1){border-left-color:var(--violet)}.opts .opt:nth-child(4n+2){border-left-color:var(--coral)}.opts .opt:nth-child(4n+3){border-left-color:var(--teal)}.opts .opt:nth-child(4n+4){border-left-color:var(--sun)}
+.opt:hover:not(:disabled){background:var(--sun-soft);transform:translateY(-2px) rotate(-.4deg)}
+.opt:focus-visible,.go:focus-visible,input:focus-visible,.pill:focus-visible{outline:4px solid var(--sky);outline-offset:2px}
+.opt.ok{background:var(--teal-soft);border-color:var(--teal)}
+.opt.bad{background:var(--coral-soft);border-color:var(--coral)}
 .opt:disabled{cursor:default}
-.go{margin-top:20px;padding:15px 26px;border:2px solid var(--ink);border-radius:12px;background:var(--blue);color:var(--onb);font:800 clamp(18px,2.8vw,21px)/1 var(--body);min-height:54px;box-shadow:3px 3px 0 var(--ink)}
+.go{margin-top:20px;padding:15px 28px;border:3px solid var(--ink);border-radius:14px;background:var(--coral);color:#fff;font:800 clamp(18px,2.8vw,22px)/1 var(--head);min-height:56px;box-shadow:4px 4px 0 var(--ink);transition:transform .1s}
+.go:hover:not(:disabled){transform:translate(-1px,-1px)}
 .go:disabled{opacity:.45;cursor:not-allowed}
 .go.sec{background:var(--paper);color:var(--ink)}
-.fb{margin-top:16px;padding:14px 16px;border-radius:12px;border:2px solid;font-size:clamp(17px,2.5vw,20px)}
-.fb.ok{background:var(--ok-soft);border-color:var(--ok)}.fb.bad{background:var(--red-soft);border-color:var(--red)}
-.note{background:var(--blue-soft);border:2px dashed var(--blue);border-radius:12px;padding:14px 16px;margin:14px 0}
-.hoja{background:var(--hl);color:#14213D;border:2px solid var(--ink);border-radius:12px;padding:14px 16px;margin:14px 0;font-weight:600}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;border:3px solid;font-size:clamp(17px,2.5vw,20px)}
+.fb.ok{background:var(--teal-soft);border-color:var(--teal)}.fb.bad{background:var(--coral-soft);border-color:var(--coral)}
+.cheer{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--sun-soft);border:3px dashed var(--sun);font-weight:800}
+.note{background:var(--sky-soft);border:3px dashed var(--sky);border-radius:14px;padding:14px 16px;margin:14px 0}
+.hoja{background:var(--sun);color:#2B1B5A;border:3px solid var(--ink);border-radius:14px;padding:14px 16px;margin:14px 0;font-weight:800}
 .rows{display:grid;gap:10px;margin-top:14px}
-.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--paper)}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 12px;border:3px solid var(--line);border-radius:14px;background:var(--paper)}
 .row .pair{display:flex;gap:8px}
-.pill{padding:10px 14px;border-radius:10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:800 16px/1 var(--body);min-height:46px}
-.pill.on{background:var(--blue);color:var(--onb)}
-.pill.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}.pill.bad{background:var(--red-soft);border-color:var(--red);color:var(--ink)}
+.pill{padding:10px 14px;border-radius:12px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);font:800 16px/1 var(--body);min-height:48px}
+.pill.on{background:var(--violet);color:var(--onv)}
+.pill.ok{background:var(--teal-soft);border-color:var(--teal);color:var(--ink)}.pill.bad{background:var(--coral-soft);border-color:var(--coral);color:var(--ink)}
 @media (max-width:560px){.row{grid-template-columns:1fr}}
 .ord{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.slot{min-width:46px;min-height:46px;padding:10px 12px;border:2px dashed var(--ink);border-radius:10px;font-weight:800}
-.chk{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-weight:600}
-.chk input{width:28px;height:28px;flex:none;margin-top:2px;accent-color:var(--blue)}
-input[type=text]{width:100%;padding:14px;border:2px solid var(--ink);border-radius:12px;font:600 clamp(18px,2.6vw,21px) var(--body);background:var(--paper);color:var(--ink);margin-top:6px}
+.slot{min-width:46px;min-height:46px;padding:10px 14px;border:3px dashed var(--violet);border-radius:12px;font-weight:800}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-weight:800}
+.chk input{width:30px;height:30px;flex:none;margin-top:2px;accent-color:var(--teal)}
+input[type=text]{width:100%;padding:14px;border:3px solid var(--ink);border-radius:14px;font:700 clamp(18px,2.6vw,21px) var(--body);background:var(--paper);color:var(--ink);margin-top:6px}
 label{font-weight:800;display:block;margin-top:12px}
-.txt{background:var(--paper);border-left:6px solid var(--blue);padding:10px 14px;margin:10px 0;font-style:italic}
-.nota{font:800 clamp(56px,16vw,104px)/1 var(--head);color:var(--blue)}
-.lvl{display:inline-block;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;font-weight:800;background:var(--hl);color:#14213D}
-.small{font-size:15px;color:var(--muted);font-weight:600}
+.txt{background:var(--paper);border-left:10px solid var(--sky);border-radius:0 12px 12px 0;padding:10px 14px;margin:10px 0;font-style:italic;font-weight:600}
+.txt.t{border-left-color:var(--violet)}.txt.e{border-left-color:var(--coral)}
+.nota{font:800 clamp(64px,18vw,116px)/1 var(--head);color:var(--violet)}
+.lvl{display:inline-block;padding:9px 16px;border:3px solid var(--ink);border-radius:999px;font-weight:800;background:var(--sun);color:#2B1B5A}
+.small{font-size:15px;color:var(--muted);font-weight:700}
 ul.l{padding-left:1.2em;margin:.4em 0}ul.l li{margin:.35em 0}
-.stamp{display:grid;gap:6px;margin:10px 0;font-weight:600}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.stamp{display:grid;gap:6px;margin:10px 0;font-weight:700}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media (max-width:620px){.duo{grid-template-columns:1fr}}
+.bx{border:3px solid var(--ink);border-radius:16px;padding:12px 14px;background:var(--paper)}
+.bx.t{background:var(--violet-soft)}.bx.e{background:var(--coral-soft)}.bx.n{background:var(--teal-soft)}.bx.y{background:var(--sky-soft)}
+.bx h3{font-size:22px;margin-bottom:4px}
+.badge{display:inline-block;font:800 13px/1 var(--body);padding:5px 9px;border-radius:999px;border:2px solid var(--ink);background:var(--sun);color:#2B1B5A;margin:2px 4px 2px 0}
+.dots{display:flex;gap:8px;margin-top:6px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line);border:2px solid var(--ink)}
+.dots i.on{background:var(--coral)}
+.pop{animation:pop .5s ease both}
+@keyframes pop{0%{transform:scale(.8);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.confetti{font-size:34px;letter-spacing:6px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
 "use strict";
-/* ===== Preguntas en pantalla (Parte A) ===== */
+/* ===== Preguntas en pantalla (Parte A) — alineadas con la evaluación de mejora ===== */
 var QS=[
 {t:"mc",q:"Un tratado se caracteriza por…",o:["organizar el tema paso a paso, con definiciones y demostraciones","contar solo recuerdos personales","no tener ninguna estructura","terminar siempre con una pregunta abierta"],a:0,e:"El tratado es un texto ordenado que explica y demuestra."},
 {t:"mc",q:"Un ensayo es…",o:["un texto libre y personal en el que se prueban y discuten ideas","una lista de pasos para armar algo","una demostración con fórmulas","un informe de asistencia"],a:0,e:"“Ensayar” es probar ideas. El ensayo da libertad de forma y de voz."},
 {t:"tf",q:"En un ensayo, quien escribe puede usar la primera persona (“yo pienso”).",a:true,e:"Sí. La voz personal es una de sus marcas."},
-{t:"sort",q:"Toca el cuadro correcto: ¿tratado o ensayo?",items:[["Avanza con definiciones, proposiciones y demostraciones.",0],["Se permite dudar y hacerse preguntas en voz alta.",1],["Suele estar escrito en tercera persona (“se demuestra”).",0],["Parte de la experiencia de quien escribe.",1]],cats:["Tratado","Ensayo"],e:"Tratado = ordenado y demostrativo. Ensayo = libre, personal y con dudas."},
-{t:"mc",q:"Cuando decimos que un tratado busca ser “objetivo”, queremos decir que…",o:["pretende describir el tema sin depender de quién lo escribe","expresa las emociones de quien escribe","no usa argumentos","solo habla de Ecuador"],a:0,e:"La objetividad pretende un conocimiento que valga para cualquiera."},
+{t:"sort",q:"¿Tratado o ensayo? Toca el cuadro correcto en cada rasgo.",items:[["Avanza con definiciones, proposiciones y demostraciones.",0],["Se permite dudar y hacerse preguntas en voz alta.",1],["Suele estar escrito en tercera persona (“se demuestra”).",0],["Su forma es libre y personal.",1],["Parte de la experiencia de quien escribe.",1]],cats:["Tratado","Ensayo"],e:"Tratado = ordenado y demostrativo. Ensayo = libre, personal y con dudas."},
+{t:"mc",q:"Cuando decimos que un tratado busca ser “objetivo”, queremos decir que…",o:["pretende ser válido sin depender de quién lo escribe","expresa las emociones de quien escribe","no usa argumentos","solo habla de Ecuador"],a:0,e:"La objetividad pretende un conocimiento que valga para cualquiera."},
 {t:"mc",q:"La subjetividad de un ensayo significa que…",o:["parte del punto de vista y la experiencia de quien escribe","miente sobre los hechos","no puede discutirse","copia otro texto"],a:0,e:"Subjetivo no es “falso”: es pensar desde una experiencia propia."},
-{t:"tf",q:"Un texto objetivo es totalmente neutral: no se escribe desde ningún lugar ni época.",a:false,e:"Falso. Todo texto se escribe desde un lugar y un tiempo, aunque pretenda ser universal."},
+{t:"tf",q:"Un texto objetivo no se escribe desde ningún lugar ni época: es totalmente neutral.",a:false,e:"Falso. Todo texto se escribe desde un lugar y un tiempo, aunque pretenda ser universal. Objetivo no es lo mismo que neutral."},
+{t:"tf",q:"“Subjetivo” significa lo mismo que “falso”.",a:false,e:"Falso. Subjetivo es pensar desde una experiencia propia, y eso puede tener mucho valor."},
 {t:"tf",q:"Como el ensayo habla en primera persona, entonces no es filosofía.",a:false,e:"Falso. Un ensayo también es filosofía: cambia la forma de pensar por escrito."},
+{t:"mc",q:"Detective: “Proposición 1. Todo se aprende por pasos. Proposición 2. Si algo se aprende por pasos, vale para cualquiera. Demostración: queda probado.” Este texto es…",o:["un tratado","un ensayo","un diario personal","un chiste"],a:0,e:"Tiene proposiciones y demostración, y es impersonal: es un tratado."},
+{t:"mc",q:"Detective: “Ayer quise escribir sobre mi barrio y noté que no podía hablar de él sin hablar de mí. ¿Es un defecto? Yo creo que no.” Este texto es…",o:["un ensayo","un tratado","una demostración","un reglamento"],a:0,e:"Usa primera persona, pregunta y duda: rasgos del ensayo."},
 {t:"order",q:"Ordena las partes de un buen ensayo (toca en orden).",items:["Tesis (la idea que defiendo)","Argumentos con ejemplos","Contraargumento (lo que podría objetar alguien)","Conclusión"],e:"Primero la tesis, luego los argumentos con ejemplos, el contraargumento y al final la conclusión."},
-{t:"mc",q:"Una tesis es…",o:["la idea principal que se defiende en el texto","el título del libro","la última frase","un dato que nadie puede discutir"],a:0,e:"La tesis es la idea central; los argumentos la apoyan."},
-{t:"mc",q:"Lee: “Ayer quise escribir sobre mi barrio y noté que no podía hablar de él sin hablar de mí. ¿Es un defecto? Yo creo que no”. Este fragmento es más propio de…",o:["un ensayo","un tratado","una demostración","un reglamento"],a:0,e:"Usa primera persona, pregunta y duda: rasgos del ensayo."},
-{t:"mc",q:"¿Cuál frase muestra pensar desde un “nosotros”?",o:["“Nuestra identidad se construye con la historia y la memoria de la comunidad.”","“Pienso solo, luego existo solo.”","“Nadie más puede opinar sobre esto.”","“La razón de un individuo basta para todo.”"],a:0,e:"El “nosotros” parte de una historia compartida, no de un individuo aislado."}
+{t:"sort",q:"¿Desde qué referente habla cada frase? Toca “Yo” o “Nosotros”.",items:[["“Pienso, luego existo.”",0],["“Lo que somos viene de una historia compartida de conquista, mestizaje y resistencia.”",1],["“El individuo que duda es el punto de partida de todo conocimiento.”",0],["“Nuestra identidad se construye con la comunidad y su memoria.”",1],["“La razón de cada persona basta para llegar a la verdad.”",0]],cats:["Yo","Nosotros"],e:"El “yo” parte del individuo que piensa; el “nosotros”, de una historia y una comunidad compartidas."},
+{t:"mc",q:"¿Cuál es un ejemplo de pensar desde un “nosotros” en Ecuador?",o:["la minga: la comunidad trabaja junta por un bien común","un examen que cada uno resuelve solo y a escondidas","una demostración matemática","una receta escrita por un solo chef"],a:0,e:"La minga nace de una historia y una comunidad compartidas: es un “nosotros” en acción."}
 ];
-/* ===== Tareas para la hoja cuadriculada (Parte B) ===== */
+/* ===== Tareas para la hoja cuadriculada (Parte B) — mismas competencias que la evaluación ===== */
 var TASKS=[
-{n:"Tarea 1 · Cuadro comparativo",html:"Dibuja un cuadro de <b>3 columnas</b> (Rasgo · Tratado · Ensayo) y <b>5 filas</b>. En las filas compara: <b>1)</b> cómo está organizado, <b>2)</b> en qué persona escribe, <b>3)</b> cómo piensa o argumenta, <b>4)</b> cuánta libertad de forma tiene y <b>5)</b> si es más objetivo o más subjetivo."},
-{n:"Tarea 2 · Detective de textos",html:"Lee los dos textos. Para cada uno escribe: <b>a)</b> si es tratado o ensayo, <b>b)</b> dos frases que te dieron la pista y <b>c)</b> una línea que explique tu decisión.<div class='txt'><b>Texto A.</b> “Proposición 1. Todo conocimiento se obtiene siguiendo pasos ordenados. Proposición 2. Si un texto sigue pasos ordenados, sus conclusiones valen para cualquier lector. Demostración: por la proposición 1, queda probado.”</div><div class='txt'><b>Texto B.</b> “Ayer quise escribir sobre mi barrio y noté que no podía hablar de él sin hablar de mí. ¿Es eso un defecto? Yo creo que no: pienso desde donde vivo, con lo que me contaron mis abuelos. Quizá pensar también sea eso: preguntarse con la voz propia.”</div>"},
-{n:"Tarea 3 · Mi mini-ensayo",html:"Escribe un ensayo de <b>6 a 8 líneas</b> en primera persona que responda: <b>¿se puede pensar sin hablar desde un lugar y una historia propia?</b> Debe tener: una <b>tesis</b>, un <b>argumento con un ejemplo</b> (de tu vida o de Ecuador), un <b>contraargumento</b> y una <b>conclusión</b>."},
-{n:"Tarea 4 · Mi aprendizaje",html:"En 2 líneas escribe: “Hoy aprendí que… y lo que más me costó fue…”."}
+{c:"coral",n:"Tarea 1 · Cuadro comparativo",html:"Dibuja un cuadro de <b>3 columnas</b> (Rasgo · Tratado · Ensayo) y <b>5 filas</b>. En las filas compara: <b>1)</b> cómo está organizado, <b>2)</b> en qué persona escribe, <b>3)</b> cómo piensa o argumenta, <b>4)</b> cuánta libertad de forma tiene y <b>5)</b> si es más objetivo o más subjetivo."},
+{c:"teal",n:"Tarea 2 · Detective de textos",html:"Lee los dos textos. Para cada uno escribe: <b>a)</b> si es tratado o ensayo, <b>b)</b> una frase que te dio la pista y <b>c)</b> una línea que explique tu decisión.<div class='txt t'><b>Texto A.</b> “Proposición 1. Todo conocimiento se obtiene siguiendo pasos ordenados. Proposición 2. Si un texto sigue pasos ordenados, sus conclusiones valen para cualquier lector. Demostración: por la proposición 1, queda probado.”</div><div class='txt e'><b>Texto B.</b> “Ayer quise escribir sobre mi barrio y noté que no podía hablar de él sin hablar de mí. ¿Es eso un defecto? Yo creo que no: pienso desde donde vivo, con lo que me contaron mis abuelos. Quizá pensar también sea eso: preguntarse con la voz propia.”</div>"},
+{c:"sky",n:"Tarea 3 · Objetivo, neutral y “nosotros”",html:"Con los textos de la Tarea 2, responde en <b>3 a 4 líneas cada una</b>: <b>a)</b> ¿por qué un texto que pretende ser objetivo, como el Texto A, igual se escribe desde un lugar y un tiempo, y qué se gana con la subjetividad del Texto B? <b>b)</b> ¿Por qué el Texto B habla desde un “nosotros” y no desde un “yo” universal? Da un ejemplo de tu barrio, tu familia o Ecuador."},
+{c:"violet",n:"Tarea 4 · Mi mini-ensayo",html:"Escribe un ensayo de <b>5 a 6 líneas</b>, en primera persona, que responda: <b>¿se puede pensar sin hablar desde un lugar y una historia propia?</b> Debe tener una <b>tesis</b>, un <b>argumento con un ejemplo</b> (de tu vida o de Ecuador), un <b>contraargumento</b> y una <b>conclusión</b>."},
+{c:"sun",n:"Tarea 5 · Mi aprendizaje",html:"En 2 líneas escribe: “Hoy aprendí que… y lo que más me costó fue…”."}
 ];
+var FRASES=["Respira. No hay prisa: tómate el tiempo que necesites. 🌿","Equivocarse también es aprender. ¡Sigue! 💪","Cada intento te acerca más. Vas bien. ⭐","Tú puedes con esto, y con más. 🚀","Lo importante no es dónde empiezas, sino hasta dónde llegas. 🌈","Tu esfuerzo de hoy es tu nota de mañana. ✨","Confía en ti: ya sabes más de lo que crees. 🧠","Paso a paso se llega lejos. 👣"];
 var S;
 var app=document.getElementById("app");
-function nuevo(){S={k:0,pts:0,streak:0,best:0,miss:[],tasks:[0,0,0,0],name:"",curso:""};try{S.name=localStorage.getItem("tr-name")||"";S.curso=localStorage.getItem("tr-curso")||""}catch(e){}}
+function nuevo(){S={k:0,pts:0,streak:0,best:0,miss:[],tasks:[0,0,0,0,0],name:"",curso:""};try{S.name=localStorage.getItem("tr-name")||"";S.curso=localStorage.getItem("tr-curso")||""}catch(e){}}
 function fm(x){return (Math.round(x*10)/10).toFixed(1).replace(".",",")}
-function lvl(x){return x>=9?"Domina los aprendizajes requeridos (DA)":x>=7?"Alcanza los aprendizajes requeridos (AA)":x>4?"Está próximo a alcanzar los aprendizajes (PAA)":"No alcanza los aprendizajes requeridos (NAA)"}
+function lvl(x){return x>=9?"Domina los aprendizajes requeridos (DA)":x>=7?"Alcanza los aprendizajes requeridos (AA)":x>4?"Está próximo a alcanzar los aprendizajes (PAA)":"Aún no alcanza los aprendizajes (NAA)"}
+function msg(x){return x>=9?"🎉 ¡Brillante! Lo lograste con esfuerzo y constancia. Estás más que listo para tu evaluación. ¡Felicitaciones!":x>=7?"👏 ¡Muy bien! Estás en el camino. Repasa las ideas de abajo y llegarás aún más lejos.":x>4?"🌟 ¡Estás muy cerca! Repasa las ideas de abajo y vuelve a intentarlo. Cada intento te hace más fuerte, y aquí nadie se rinde.":"💛 Esto no define lo que eres capaz de hacer. Respira, repasa el resumen y vuelve a intentarlo cuando quieras: puedes mejorar, y te estamos esperando con paciencia."}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function stamp(){var d=new Date();function z(n){return(n<10?"0":"")+n}return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" · "+z(d.getHours())+":"+z(d.getMinutes())}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function topbar(){var p=Math.round(S.k/QS.length*100);return '<div class="prog"><div class="bar"><i style="width:'+p+'%"></i></div><div class="xp">'+(S.streak>=2?"🔥 racha "+S.streak+" · ":"")+"⭐ "+fm(S.pts)+"</div></div>"}
 
 function home(){
- app.innerHTML='<div class="card"><div class="tag">Filosofía · 2 BGU · Taller de refuerzo</div><h1>Tratado <span class="hl">vs.</span> Ensayo</h1><p>Un quiz en pantalla y un taller en tu <b>hoja cuadriculada</b>. Con las dos partes cierras tu refuerzo.</p>'+
- '<div class="hoja">✏️ Antes de empezar ten lista <b>una hoja cuadriculada (hoja de cuadros) aparte</b> y un esfero. Las <b>4 tareas de la Parte B</b> se hacen y se responden en esa hoja.</div>'+
- '<div class="note"><b>Cómo funciona</b><ul class="l"><li><b>Parte A:</b> '+QS.length+' preguntas en esta pantalla. Tu nota sale sobre 10.</li><li><b>Parte B:</b> 4 tareas que haces en tu hoja de cuadros.</li><li><b>Al final:</b> tomas una <b>captura de pantalla de tu nota</b> y la envías junto con la foto de tu hoja.</li></ul></div>'+
- '<label for="nm">Tu nombre y apellido</label><input id="nm" type="text" autocomplete="name" value="'+S.name.replace(/"/g,"")+'"><label for="cu">Tu curso y paralelo (ej.: 2 BGU A)</label><input id="cu" type="text" value="'+S.curso.replace(/"/g,"")+'"><button class="go" id="st">Comenzar la Parte A</button><p class="small">Se hace de forma individual y sin ayuda de compañeros.</p></div>';
+ app.innerHTML='<div class="card"><span class="tag">Filosofía · 2 BGU · Taller de refuerzo</span><h1>Tratado <span class="hl">vs.</span> Ensayo</h1><div class="confetti" aria-hidden="true">📚✏️🌟</div>'+
+ '<div class="cheer pop">💜 Esta es tu oportunidad de mejorar. No te preocupes, no hay prisa y puedes intentarlo las veces que necesites. Lo importante no es dónde empiezas, sino hasta dónde llegas. ¡Tú puedes!</div>'+
+ '<div class="hoja">✏️ Antes de empezar ten lista <b>una hoja cuadriculada (hoja de cuadros) aparte</b> y un esfero. Las <b>5 tareas de la Parte B</b> se hacen y se responden en esa hoja.</div>'+
+ '<div class="note"><b>Cómo funciona</b><ul class="l"><li>🧠 <b>Repaso rápido</b> con ejemplos, para que empieces con todo claro.</li><li>🎯 <b>Parte A:</b> '+QS.length+' preguntas en pantalla. Tu nota sale sobre 10.</li><li>📝 <b>Parte B:</b> 5 tareas que haces en tu hoja de cuadros.</li><li>📸 <b>Al final:</b> tomas una <b>captura de pantalla de tu nota</b> y la envías junto con la foto de tu hoja.</li></ul></div>'+
+ '<label for="nm">Tu nombre y apellido</label><input id="nm" type="text" autocomplete="name" value="'+esc(S.name)+'"><label for="cu">Tu curso y paralelo (ej.: 2 BGU A)</label><input id="cu" type="text" value="'+esc(S.curso)+'"><button class="go" id="st">¡Vamos! Ver el repaso</button><p class="small">Se hace de forma individual y sin ayuda de compañeros.</p></div>';
  document.getElementById("st").onclick=function(){
   S.name=document.getElementById("nm").value.trim();S.curso=document.getElementById("cu").value.trim();
-  if(!S.name||!S.curso){alert2("Escribe tu nombre y tu curso para continuar.");return}
+  if(!S.name||!S.curso){warn("Escribe tu nombre y tu curso para continuar.");return}
   try{localStorage.setItem("tr-name",S.name);localStorage.setItem("tr-curso",S.curso)}catch(e){}
-  S.k=0;ask()}
+  repaso(0)}
 }
-function alert2(m){var d=document.getElementById("al");if(!d){d=document.createElement("div");d.id="al";d.setAttribute("role","alert");d.className="fb bad";document.querySelector(".card").appendChild(d)}d.textContent=m}
+function warn(m){var d=document.getElementById("al");if(!d){d=document.createElement("div");d.id="al";d.setAttribute("role","alert");d.className="fb bad";document.querySelector(".card").appendChild(d)}d.textContent=m}
+
+/* ===== Repaso con ejemplos ===== */
+var REP=[
+{c:"",tag:"Repaso 1 de 4",t:"Tratado y ensayo: dos formas de pensar por escrito",h:'<div class="duo"><div class="bx t"><h3>📘 Tratado</h3><span class="badge">ordenado</span><span class="badge">demuestra</span><span class="badge">3.ª persona</span><span class="badge">objetivo</span><div class="txt t">“Proposición 1… Demostración: queda probado.”</div></div><div class="bx e"><h3>✍️ Ensayo</h3><span class="badge">libre</span><span class="badge">personal</span><span class="badge">1.ª persona</span><span class="badge">subjetivo</span><div class="txt e">“Me pregunto si… Yo creo que…”</div></div></div><p>Los dos son filosofía: cambia la <b>forma</b> de pensar por escrito.</p>'},
+{c:"c-coral",tag:"Repaso 2 de 4",t:"Objetivo no es neutral · Subjetivo no es falso",h:'<div class="duo"><div class="bx y"><h3>🔭 Objetivo</h3><p>Pretende valer para cualquiera, sin importar quién lo escribe. Pero <b>todo texto se escribe desde un lugar y un tiempo</b>.</p></div><div class="bx n"><h3>💬 Subjetivo</h3><p>Parte de la experiencia de quien escribe. No es mentira: es una <b>voz propia</b> que aporta algo.</p></div></div><div class="note">💡 <b>Ejemplo:</b> un recetario “universal” parece neutral, pero siempre se escribe desde una cocina, una región y una cultura concretas.</div>'},
+{c:"c-teal",tag:"Repaso 3 de 4",t:"Cómo se arma un ensayo",h:'<div class="rows"><div class="row"><span>1️⃣ <b>Tesis:</b> la idea que defiendo.</span></div><div class="row"><span>2️⃣ <b>Argumentos con ejemplos:</b> las razones que la apoyan.</span></div><div class="row"><span>3️⃣ <b>Contraargumento:</b> lo que alguien podría objetar.</span></div><div class="row"><span>4️⃣ <b>Conclusión:</b> mi cierre.</span></div></div><div class="note">💡 <b>Ejemplo:</b> “Creo que pensar es también escuchar a tu comunidad. Por ejemplo, en una minga decidimos juntos cómo arreglar el camino. Podrían decir que decidir solo es más rápido, pero…”</div>'},
+{c:"c-sky",tag:"Repaso 4 de 4",t:"Pensar desde el “yo” y desde el “nosotros”",h:'<div class="duo"><div class="bx t"><h3>🧍 Yo</h3><p>Parte del individuo que duda y piensa.</p><div class="txt t">“Pienso, luego existo.”</div></div><div class="bx n"><h3>👥 Nosotros</h3><p>Parte de una historia y una comunidad compartidas.</p><div class="txt e">“Lo que somos viene de nuestra memoria común.”</div></div></div><div class="note">💡 <b>Ejemplo en Ecuador:</b> la <b>minga</b> es trabajo comunitario por un bien común: un “nosotros” en acción.</div>'}
+];
+function repaso(i){
+ var r=REP[i];
+ app.innerHTML='<div class="card '+r.c+'"><span class="tag">'+r.tag+'</span><h2>'+r.t+'</h2>'+r.h+'<div class="cheer">'+FRASES[(i*3)%FRASES.length]+'</div><button class="go" id="nx">'+(i+1<REP.length?"Siguiente":"¡A practicar! Empezar la Parte A")+'</button></div>';
+ window.scrollTo(0,0);
+ document.getElementById("nx").onclick=function(){if(i+1<REP.length)repaso(i+1);else{S.k=0;ask()}}
+}
+
+/* ===== Parte A ===== */
 function ask(){
  if(S.k>=QS.length)return taskScreen(0);
- var q=QS[S.k];
- var h='<div class="card">'+topbar()+'<div class="tag" style="margin-top:12px">Parte A · Pregunta '+(S.k+1)+" de "+QS.length+"</div><h2>"+q.q+"</h2>";
+ var q=QS[S.k],cc=["","c-coral","c-teal","c-sky"][S.k%4],tg=["","coral","teal","sky"][S.k%4];
+ var h='<div class="card '+cc+'">'+topbar()+'<span class="tag '+tg+'" style="margin-top:12px">Parte A · Pregunta '+(S.k+1)+" de "+QS.length+"</span><h2>"+q.q+"</h2>";
+ if(S.k===Math.floor(QS.length/2))h+='<div class="cheer pop">🏃 ¡Ya vas por la mitad! Sigue así, lo estás haciendo muy bien.</div>';
  if(q.t==="mc"){S.ord=shuf(q.o.map(function(t,i){return[t,i]}));h+='<div class="opts">';S.ord.forEach(function(p,i){h+='<button class="opt" data-i="'+i+'">'+p[0]+"</button>"});h+="</div>"}
- else if(q.t==="tf"){h+='<div class="opts"><button class="opt" data-v="1">Verdadero</button><button class="opt" data-v="0">Falso</button></div>'}
+ else if(q.t==="tf"){h+='<div class="opts"><button class="opt" data-v="1">✅ Verdadero</button><button class="opt" data-v="0">❌ Falso</button></div>'}
  else if(q.t==="sort"){S.sel={};h+='<div class="rows">';q.items.forEach(function(it,i){h+='<div class="row"><span>'+it[0]+'</span><span class="pair"><button class="pill" data-i="'+i+'" data-c="0">'+q.cats[0]+'</button><button class="pill" data-i="'+i+'" data-c="1">'+q.cats[1]+"</button></span></div>"});h+='</div><button class="go" id="chk" disabled>Comprobar</button>'}
  else if(q.t==="order"){S.pick=[];S.ord=shuf(q.items.map(function(t,i){return[t,i]}));h+='<div class="note">Toca las partes en el orden correcto.</div><div class="opts" id="ol">';S.ord.forEach(function(p,i){h+='<button class="opt" data-i="'+i+'">'+p[0]+"</button>"});h+='</div><div class="ord" id="slots"></div><button class="go sec" id="rs">Borrar y empezar de nuevo</button>'}
  h+='<div id="fb"></div></div>';
@@ -137,27 +179,29 @@ function bind(q){
 function done(f,q){
  var okAll=f>=0.999;S.pts+=f*10/QS.length;
  if(okAll){S.streak++;if(S.streak>S.best)S.best=S.streak}else{S.streak=0;S.miss.push(q)}
- var msgs=["¡Eso!","¡Muy bien!","¡Vas con todo!"];
- document.getElementById("fb").innerHTML='<div class="fb '+(okAll?"ok":"bad")+'"><b>'+(okAll?msgs[S.k%3]:(f>0?"Casi.":"Todavía no."))+"</b> "+q.e+'</div><button class="go" id="nx">'+(S.k+1<QS.length?"Siguiente":"Pasar a la Parte B")+"</button>";
+ var ok=["¡Eso!","¡Muy bien!","¡Vas con todo!","¡Excelente!"];
+ document.getElementById("fb").innerHTML='<div class="fb '+(okAll?"ok":"bad")+'"><b>'+(okAll?ok[S.k%4]:(f>0?"Casi, ¡vas bien!":"No pasa nada, así se aprende."))+"</b> "+q.e+'</div><div class="cheer">'+FRASES[(S.k*2+(okAll?0:1))%FRASES.length]+'</div><button class="go" id="nx">'+(S.k+1<QS.length?"Siguiente":"Pasar a la Parte B")+"</button>";
  document.getElementById("nx").onclick=function(){S.k++;ask()};
  var x=document.querySelector(".xp");if(x)x.textContent=(S.streak>=2?"🔥 racha "+S.streak+" · ":"")+"⭐ "+fm(S.pts)
 }
+
+/* ===== Parte B ===== */
 function taskScreen(i){
- var t=TASKS[i];
- var h='<div class="card"><div class="tag">Parte B · En tu hoja cuadriculada · '+(i+1)+" de "+TASKS.length+"</div><h2>"+t.n+'</h2><div class="hoja">✏️ Esta tarea se hace y se responde <b>en tu hoja de cuadros aparte</b>, no en la pantalla.</div><p>'+t.html+'</p><label class="chk"><input type="checkbox" id="ck"'+(S.tasks[i]?" checked":"")+'> <span>Ya la escribí en mi hoja cuadriculada.</span></label><button class="go" id="nx"'+(S.tasks[i]?"":" disabled")+">"+(i+1<TASKS.length?"Siguiente tarea":"Ver mi nota")+"</button></div>";
+ var t=TASKS[i],dots='<div class="dots" aria-hidden="true">'+TASKS.map(function(_,j){return '<i class="'+(j<=i?"on":"")+'"></i>'}).join("")+"</div>";
+ var h='<div class="card c-'+t.c+'"><span class="tag">Parte B · En tu hoja cuadriculada · '+(i+1)+" de "+TASKS.length+"</span>"+dots+"<h2>"+t.n+'</h2><div class="hoja">✏️ Esta tarea se hace y se responde <b>en tu hoja de cuadros aparte</b>, no en la pantalla.</div><p>'+t.html+'</p><div class="cheer">'+(i===0?"🎨 ¡Llegaste a la Parte B! Toma tu tiempo y escribe con calma.":i===TASKS.length-1?"🏁 ¡Última tarea! Ya casi terminas. Estás haciendo un gran trabajo.":FRASES[(i+3)%FRASES.length])+'</div><label class="chk"><input type="checkbox" id="ck"'+(S.tasks[i]?" checked":"")+'> <span>Ya la escribí en mi hoja cuadriculada.</span></label><button class="go" id="nx"'+(S.tasks[i]?"":" disabled")+">"+(i+1<TASKS.length?"Siguiente tarea":"Ver mi nota")+"</button></div>";
  app.innerHTML=h;window.scrollTo(0,0);
  var ck=document.getElementById("ck"),nx=document.getElementById("nx");
  ck.onchange=function(){S.tasks[i]=ck.checked?1:0;nx.disabled=!ck.checked};
  nx.onclick=function(){if(i+1<TASKS.length)taskScreen(i+1);else result()}
 }
 function result(){
- var n=Math.min(10,S.pts),h='<div class="card" id="card"><div class="tag">Taller de refuerzo · Filosofía · Tratado vs. Ensayo</div><h2>Tu resultado</h2><div class="nota">'+fm(n)+'<span style="font-size:.35em"> / 10</span></div><p><span class="lvl">'+lvl(n)+'</span></p>'+
- '<div class="stamp"><div>👤 '+S.name.replace(/</g,"&lt;")+" · "+S.curso.replace(/</g,"&lt;")+"</div><div>🕒 "+stamp()+"</div><div>🔥 Mejor racha: "+S.best+" · ✅ Parte B: "+S.tasks.reduce(function(a,b){return a+b},0)+" de 4 tareas hechas en la hoja</div></div>"+
- '<div class="hoja">📸 <b>Qué debes enviar:</b><ul class="l"><li>1) Una <b>captura de pantalla de esta tarjeta</b> (con tu nombre, nota y hora).</li><li>2) Una <b>foto clara de tu hoja cuadriculada</b> con las 4 tareas de la Parte B, con tu nombre y curso arriba.</li></ul>Envíalas por el medio que te indique tu docente.</div>';
- if(S.miss.length){h+='<div class="note"><b>Repasa estas ideas antes de enviar:</b><ul class="l">';S.miss.slice(0,4).forEach(function(q){h+="<li>"+q.e+"</li>"});if(S.miss.length>4)h+="<li>…y "+(S.miss.length-4)+" ideas más: repasa tus apuntes.</li>";h+="</ul></div>"}
- h+='<button class="go sec" id="rt">Intentar de nuevo la Parte A</button><p class="small">Si repites, se guarda como nota final la última tarjeta que captures.</p></div>';
+ var n=Math.min(10,S.pts),h='<div class="card" id="card"><span class="tag">Taller de refuerzo · Filosofía · Tratado vs. Ensayo</span><h2>Tu resultado</h2><div class="nota pop">'+fm(n)+'<span style="font-size:.35em"> / 10</span></div><p><span class="lvl">'+lvl(n)+'</span></p><div class="cheer">'+msg(n)+"</div>"+
+ '<div class="stamp"><div>👤 '+esc(S.name)+" · "+esc(S.curso)+"</div><div>🕒 "+stamp()+"</div><div>🔥 Mejor racha: "+S.best+" · ✅ Parte B: "+S.tasks.reduce(function(a,b){return a+b},0)+" de "+TASKS.length+" tareas hechas en la hoja</div></div>"+
+ '<div class="hoja">📸 <b>Qué debes enviar:</b><ul class="l"><li>1) Una <b>captura de pantalla de esta tarjeta</b> (con tu nombre, nota y hora).</li><li>2) Una <b>foto clara de tu hoja cuadriculada</b> con las '+TASKS.length+' tareas de la Parte B, con tu nombre y curso arriba.</li></ul>Envíalas por el medio que te indique tu docente.</div>';
+ if(S.miss.length){h+='<div class="note"><b>Repasa estas ideas antes de enviar:</b><ul class="l">';S.miss.slice(0,4).forEach(function(q){h+="<li>"+q.e+"</li>"});if(S.miss.length>4)h+="<li>…y "+(S.miss.length-4)+" ideas más: repasa el resumen.</li>";h+="</ul></div>"}
+ h+='<button class="go sec" id="rt">Intentar de nuevo la Parte A</button><p class="small">Si repites, queda como nota final la última tarjeta que captures. Sigue intentando: ¡cada intento cuenta! 💜</p></div>';
  app.innerHTML=h;window.scrollTo(0,0);
- document.getElementById("rt").onclick=function(){var nm=S.name,cu=S.curso;nuevo();S.name=nm;S.curso=cu;S.k=0;ask()}
+ document.getElementById("rt").onclick=function(){var nm=S.name,cu=S.curso;nuevo();S.name=nm;S.curso=cu;repaso(0)}
 }
 nuevo();home();
 </script>
