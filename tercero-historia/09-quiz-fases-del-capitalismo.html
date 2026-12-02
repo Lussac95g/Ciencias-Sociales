@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>Quiz: las fases del capitalismo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+:root{--bg:#FFF6E3;--surface:#fff;--ink:#1D1B3A;--muted:#55527A;--line:#E6D9BD;--accent:#E8590C;--accent2:#7048E8;--ok:#168A4A;--ok-soft:#D7F5E3;--bad:#C2255C;--bad-soft:#FFE0EB;
+--display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.5 var(--body);padding:0 max(16px,env(safe-area-inset-left,0px)) 3rem}
+.wrap{max-width:46rem;margin:0 auto}
+header{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:1rem max(16px,env(safe-area-inset-left,0px))}
+header .brand{font:800 .8rem var(--display);letter-spacing:.08em;text-transform:uppercase}
+h1{font:800 1.8rem/1.15 var(--display);margin:.2rem 0 0;text-wrap:balance}
+h2{font:800 1.3rem var(--display);margin:0 0 .4rem}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:1rem;padding:1rem 1.1rem;margin-block:.9rem}
+input[type=text]{width:100%;font:inherit;padding:.65rem .8rem;border:2px solid var(--line);border-radius:.7rem;margin-block:.3rem;background:#fff;color:var(--ink)}
+.q{border:2px solid var(--line);border-radius:1rem;background:#fff;padding:1rem 1.1rem;margin-block:.9rem}
+.q.ok{border-color:var(--ok)}.q.bad{border-color:var(--bad)}
+.q h3{font:800 1.05rem var(--display);margin:0 0 .5rem}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:700;border:3px solid var(--line);background:#fff;border-radius:.8rem;padding:.6rem .85rem;margin-block:.4rem;cursor:pointer;color:var(--ink)}
+.opt.sel{border-color:var(--accent2);background:#EFE9FF}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.why{font-size:.92rem;color:var(--muted);margin:.3rem 0 0}
+.btn{font:inherit;font-weight:800;background:var(--accent);color:#fff;border:0;border-radius:.8rem;padding:.7rem 1.3rem;box-shadow:0 .18em 0 #0003;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:default}
+.msg{color:var(--bad);font-weight:700;min-height:1.4em}
+.card{display:none;border:4px solid var(--ink);border-radius:1.2rem;background:#fff;padding:1.1rem 1.2rem;margin-block:1rem;box-shadow:.4rem .4rem 0 var(--ink)}
+.card.show{display:block}
+.big{font:800 3.4rem/1 var(--display);color:var(--accent)}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin:.6rem 0 0}.card dt{font-weight:800}.card dd{margin:0;overflow-wrap:anywhere}
+.shot{background:#FFEAB8;border:2px solid #F2C45A;border-radius:.9rem;padding:.7rem 1rem;font-weight:700}
+.note{font-size:.9rem;color:var(--muted)}
+.guide summary{font:800 1.1rem var(--display);cursor:pointer}
+.fases{display:grid;gap:.5rem;margin-top:.6rem}
+.f{border-left:8px solid var(--c);background:var(--cs);border-radius:.6rem;padding:.5rem .8rem}.f b{display:block}.f span{display:block;font-size:.95rem}
+.f1{--c:#E8590C;--cs:#FFE9D6}.f2{--c:#7048E8;--cs:#EFE9FF}.f3{--c:#168A4A;--cs:#D7F5E3}.f4{--c:#C2255C;--cs:#FFE0EB}.f5{--c:#1C7ED6;--cs:#DDEEFF}
+.badge{display:inline-block;font:800 .78rem var(--display);letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--c);border-radius:2rem;padding:.15rem .7rem;margin-bottom:.4rem}
+.b1{--c:#E8590C}.b2{--c:#7048E8}.b3{--c:#168A4A}.b4{--c:#C2255C}.b5{--c:#1C7ED6}
+.cheer{font:800 1.15rem var(--display);color:var(--accent2);margin:.4rem 0}
+</style></head><body><div class="wrap">
+<header><span class="brand">3 BGU · Historia · Mejora directa</span><h1>Misión: las 5 fases del capitalismo</h1></header>
+<section class="panel" id="datos"><h2>Tus datos</h2><p class="note">Aparecerán en la captura de tu nota.</p>
+<input type="text" id="nom" placeholder="Nombres y apellidos" autocomplete="name" aria-label="Nombres y apellidos"><input type="text" id="cur" placeholder="Curso (ej. 3BA)" aria-label="Curso">
+<p class="msg" id="msg"></p></section>
+<section class="panel"><h2>Cómo funciona</h2><ol><li>Escribe tu nombre y tu curso.</li><li>Lee la guía rápida. Recorre las 5 paradas (una por fase) y responde las 10 preguntas. Cada una vale 1 punto.</li><li>Pulsa «Calificar». Verás tu nota sobre 10.</li><li>Toma una captura de pantalla de la tarjeta de tu nota y envíala.</li></ol><p class="shot">Todo lo que aparece en este quiz y en su guía rápida entra en el examen de mejora directa. ¡Estúdialo!</p></section>
+<details class="panel guide" open><summary>Guía rápida: las 5 fases (léela antes de responder)</summary><div class="fases"><div class="f f1"><b>1 · Comercial o mercantil</b> (siglos XV–XVIII)<span>Los reinos buscan oro y plata y venden más de lo que compran. Economía triangular: manufacturas a África, personas esclavizadas a América, materias primas a Europa.</span></div><div class="f f2"><b>2 · Industrial</b> (fines del siglo XVIII y XIX)<span>Máquina de vapor, fábricas y ferrocarril. El liberalismo defiende la libre competencia, la propiedad privada y poca intervención del Estado. En Ecuador, el ferrocarril llega a Quito en 1908.</span></div><div class="f f3"><b>3 · Financiera</b><span>Los bancos prestan a la industria y compran acciones: capital financiero. Las acciones se compran y venden en la bolsa de valores.</span></div><div class="f f4"><b>4 · Monopolista</b> (1870–1914)<span>Monopolio: una sola empresa domina. Cártel: empresas independientes acuerdan precios. Trust: varias empresas se unen bajo una dirección. Holding: una sociedad posee acciones de otras. EE. UU. responde con la ley Sherman (1890) y en 1911 manda dividir la Standard Oil.</span></div><div class="f f5"><b>5 · Globalizada</b> (desde 1970–1980)<span>Neoliberalismo, internet y transporte en contenedores. La OMC se crea en 1995. Cadenas globales de valor. Ecuador vende banano, camarón, flores y cacao, usa el dólar desde el año 2000 y depende de los precios internacionales.</span></div></div></details>
+<div id="qs"></div>
+<div class="row"><button class="btn" id="go">Calificar</button></div>
+<section class="card" id="card" aria-live="polite"><div class="note">Tarjeta de calificación</div><div class="big" id="nota">0</div><div id="det"></div><div class="cheer" id="cheer"></div><div class="note" id="rep"></div>
+<dl><dt>Estudiante</dt><dd id="cn"></dd><dt>Curso</dt><dd id="cc"></dd><dt>Intento</dt><dd id="ci"></dd><dt>Fecha y hora</dt><dd id="cf"></dd><dt>Tema</dt><dd>Las fases del capitalismo</dd></dl></section>
+<div class="shot" id="shot" style="display:none">Toma una captura de pantalla de la tarjeta de tu nota (con tu nombre, curso y fecha) y envíala. Luego baja para revisar tus respuestas.</div>
+<div class="panel" id="again" style="display:none"><p>Puedes intentar de nuevo. En la captura se ve el número de intento.</p><button class="btn ghost" id="re">Nuevo intento</button></div>
+</div>
+<script>
+const Q=[
+ [1,'Entre los siglos XV y XVIII, según el mercantilismo, ¿qué hacía rico a un reino?',['Acumular oro y plata y vender más de lo que compraba','Repartir la tierra entre todos los campesinos','Producir solo para su propio consumo','Eliminar el comercio con sus colonias'],0,'Los reinos buscaban metales preciosos y exportar más de lo que importaban.'],
+ [1,'Europa enviaba manufacturas a África; África, personas esclavizadas a América; y América, materias primas a Europa. Este circuito se llama…',['Economía triangular','Mercado común','Economía circular','Trueque andino'],0,'Ese comercio permitió acumular capital en Europa (acumulación originaria).'],
+ [2,'¿Qué invento cambió la energía de las fábricas en la Revolución Industrial?',['La máquina de vapor','El teléfono celular','La computadora','La imprenta'],0,'Con el vapor nacieron las fábricas y el ferrocarril. En Ecuador, el ferrocarril llegó a Quito en 1908.'],
+ [2,'En la fase industrial, ¿qué defendía el liberalismo económico?',['Libre competencia, propiedad privada y poca intervención del Estado','Que el Estado fije todos los precios','Que las fábricas sean de toda la comunidad','Que se prohíba el comercio exterior'],0,'Para el liberalismo, el mercado libre y la propiedad privada impulsan la riqueza.'],
+ [3,'La unión del capital de los bancos con el capital de la industria se llama…',['Capital financiero','Capital comercial','Capital natural','Capital humano'],0,'Los bancos prestaban a la industria y también compraban acciones de las empresas.'],
+ [3,'Una empresa vende acciones al público para conseguir dinero y crecer. ¿Dónde se compran y se venden esas acciones?',['En la bolsa de valores','En el mercado de abastos','En la aduana','En el registro civil'],0,'Quien compra una acción es dueño de una parte de la empresa. En Ecuador hay bolsas de valores en Quito y Guayaquil.'],
+ [4,'Cuatro empresas de cemento acuerdan vender al mismo precio para no competir entre ellas. Esto es un…',['Cártel','Monopolio','Holding','Mercado libre'],0,'Cártel: empresas independientes que se ponen de acuerdo. Monopolio: una sola empresa domina. Trust: varias empresas se unen bajo una sola dirección. Holding: una sociedad posee acciones de otras.'],
+ [4,'¿Cómo respondió Estados Unidos a los monopolios?',['Con la ley Sherman (1890) y, en 1911, ordenando dividir la Standard Oil','Con la ley de Indias, que los protegía','Con impuestos más bajos para los trusts','No hizo nada'],0,'La ley Sherman fue la primera ley antimonopolio importante y la Standard Oil fue dividida en 1911.'],
+ [5,'¿Qué impulsó la globalización desde los años 1970 y 1980?',['El neoliberalismo (menos barreras al comercio), internet y los contenedores','El regreso del trueque','El cierre de las fronteras','La desaparición de las grandes empresas'],0,'Además, en 1995 se creó la Organización Mundial del Comercio (OMC) para regular el comercio mundial.'],
+ [5,'Un celular se diseña en un país, sus minerales se extraen en otros, se ensambla lejos y se vende en Ecuador. Esto es una…',['Cadena global de valor','Economía de subsistencia','Hacienda colonial','Planificación central'],0,'Ecuador vende banano, camarón, flores y cacao y usa el dólar desde el año 2000: gana mercados, pero depende de los precios internacionales.']
+];
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const FN=['', 'Fase comercial', 'Fase industrial', 'Fase financiera', 'Fase monopolista', 'Fase globalizada'];
+let order,ans,graded;
+function render(){order=Q.map((_,i)=>i);ans={};graded=false;const h=$('#qs');h.innerHTML='';
+ order.forEach((qi,n)=>{const q=Q[qi];const d=document.createElement('div');d.className='q';d.id='q'+qi;d.innerHTML='<span class="badge b'+q[0]+'">Parada '+q[0]+' · '+FN[q[0]]+'</span><h3>'+(n+1)+'. '+q[1]+'</h3>';
+  shuffle(q[2].map((t,i)=>[t,i])).forEach(([t,i],k)=>{const b=document.createElement('button');b.className='opt';b.textContent='abcd'[k]+') '+t;b.dataset.i=i;
+   b.onclick=()=>{if(graded)return;ans[qi]=i;[...d.querySelectorAll('.opt')].forEach(x=>x.classList.toggle('sel',x===b))};d.appendChild(b)});h.appendChild(d)});
+ ['card','shot','again'].forEach(id=>{const e=$('#'+id);e.classList.remove('show');if(id!=='card')e.style.display='none'});$('#go').disabled=false}
+function intento(){let n=1;try{n=(+localStorage.getItem('quizfases_n')||0)+1;localStorage.setItem('quizfases_n',n)}catch(e){n=window.__n=(window.__n||0)+1}return n}
+$('#go').onclick=()=>{const nom=$('#nom').value.trim(),cur=$('#cur').value.trim();
+ if(!nom||!cur){$('#msg').textContent='Escribe tu nombre y tu curso antes de calificar.';$('#datos').scrollIntoView({behavior:'smooth'});return}
+ $('#msg').textContent='';
+ const faltan=Q.length-Object.keys(ans).length;
+ if(faltan>0&&!confirm('Te faltan '+faltan+' pregunta(s) sin responder y valen 0. ¿Calificar igual?'))return;
+ graded=true;let ok=0;
+ order.forEach(qi=>{const q=Q[qi],d=$('#q'+qi);const good=ans[qi]===q[3];if(good)ok++;d.classList.add(good?'ok':'bad');
+  [...d.querySelectorAll('.opt')].forEach(b=>{b.disabled=true;if(+b.dataset.i===q[3])b.classList.add('right');else if(+b.dataset.i===ans[qi])b.classList.add('wrong')});
+  const p=document.createElement('p');p.className='why';p.textContent=(good?'Correcto. ':(ans[qi]===undefined?'Sin responder. ':'Incorrecto. '))+q[2][q[3]]+'. '+q[4];d.appendChild(p)});
+ const nota=ok.toFixed(2).replace('.',',');
+ $('#nota').textContent=nota+' / 10';$('#det').textContent='Aciertos: '+ok+' de '+Q.length;
+ const fallas=[...new Set(order.filter(qi=>ans[qi]!==Q[qi][3]).map(qi=>Q[qi][0]))];
+ const cheer=ok>=9?'¡Misión cumplida! Dominas las fases del capitalismo.':ok>=7?'¡Muy bien! Estás casi listo para el examen.':ok>=5?'¡Buen avance! Con un repaso mejoras tu nota.':'¡Tú puedes! Lee la guía rápida y vuelve a intentarlo.';
+ $('#cheer').textContent=cheer;$('#rep').textContent=fallas.length?'Repasa: '+fallas.map(f=>FN[f]).join(', ')+'.':'No necesitas repasar ninguna fase.';
+ $('#cn').textContent=nom;$('#cc').textContent=cur;$('#ci').textContent=intento();
+ $('#cf').textContent=new Date().toLocaleString('es-EC',{timeZone:'America/Guayaquil',dateStyle:'medium',timeStyle:'short'});
+ $('#card').classList.add('show');$('#shot').style.display='block';$('#again').style.display='block';$('#go').disabled=true;
+ $('#card').scrollIntoView({behavior:'smooth',block:'start'})};
+$('#re').onclick=()=>{render();window.scrollTo({top:0,behavior:'smooth'})};
+render();
+</script></body></html>
