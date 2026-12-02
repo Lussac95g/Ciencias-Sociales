@@ -123,6 +123,12 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .ptabs button { background: transparent; color: #a9a2b8; padding: 11px 1px 12px; font-weight: 800; font-size: 11.5px; position: relative; letter-spacing: -.01em; }
 .ptabs button[aria-selected="true"] { color: var(--gold); }
 .ptabs button[aria-selected="true"]::before { content: ""; position: absolute; left: 25%; right: 25%; top: 0; height: 3px; background: var(--gold); border-radius: 0 0 3px 3px; }
+body.david .ptabs { grid-template-columns: repeat(2, 1fr); }
+body.david .ptabs [data-tab]:not([data-role="dv"]) { display: none; }
+body:not(.david) .ptabs [data-role="dv"] { display: none; }
+body.david .btag em { display: none; }
+.atk { background: #ffe3dc; border: 2px solid var(--coral); border-radius: 12px; padding: 8px 10px; margin: 8px 0; font-weight: 800; font-size: 13px; }
+.atk small { display: block; font-weight: 600; color: var(--ink-soft); margin-top: 2px; }
 .ptabs .dot { position: absolute; top: 6px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
 @media (orientation: landscape) {
   .panel { left: auto; top: 0; width: var(--pw); height: auto; border-radius: 18px 0 0 18px; padding-top: env(safe-area-inset-top, 0px); }
@@ -285,6 +291,8 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; }
     <button role="tab" data-tab="power" aria-selected="false">Poder<span class="dot" id="dotPower" hidden></span></button>
     <button role="tab" data-tab="soc" aria-selected="false">Sociedad<span class="dot" id="dotSoc" hidden></span></button>
     <button role="tab" data-tab="empire" aria-selected="false">Imperio<span class="dot" id="dotEmpire" hidden></span></button>
+    <button role="tab" data-tab="dvm" data-role="dv" aria-selected="false">Mercado</button>
+    <button role="tab" data-tab="dvs" data-role="dv" aria-selected="false">Estrategia</button>
   </nav>
 </aside>
 
@@ -429,7 +437,9 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; }
   // =====================================================================
   // ESTADO (se guarda en el teléfono; se borra al desinstalar)
   // =====================================================================
-  const SAVE_KEY = 'trust.aula.v1';
+  const ROLE = (() => { try { return localStorage.getItem('trust.role') || ''; } catch (e) { return ''; } })();
+  const SAVE_KEY = ROLE === 'david' ? 'trust.aula.v1.david' : 'trust.aula.v1';
+  const loadStu = () => { try { return JSON.parse(localStorage.getItem('trust.stu') || 'null') || {}; } catch (e) { return {}; } };
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
   function fresh() {
     const now = Date.now();
@@ -442,7 +452,7 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; }
       lic: IND.map((_, i) => i === 0), tech: IND.map(() => 0), up: { ads: 0, auto: 0, lobby: 0, flex: 0, mgr: 0 },
       strike: IND.map(() => 0), boost: null, goal: 0,
       stats: { coins: 0, acq: 0, built: 0, events: 0, strikes: 0, fines: 0, lowered: 0, golden: 0 },
-      last: now, day: '', streak: 0, won: false, intro: false,
+      last: now, day: '', streak: 0, won: false, intro: false, role: ROLE,
       nextRival: now + 20000, nextEvent: now + 30000, nextStrike: now + 20000,
     };
   }
@@ -473,6 +483,7 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; }
   }
   const hotData = window.claude?.hot?.data;
   let S = migrate((hotData && hotData.state) || load() || fresh());
+  if (ROLE === 'david' && !S.dv) { S.role = 'david'; S.dv = dvNew(); S.money = 150; }
   window.claude?.hot?.snapshot?.(() => ({ state: S }));
 
   // =====================================================================
@@ -588,6 +599,7 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; }
   if (!S.ready) {
     for (let c = 0; c < NC; c++) ensureMarkets(c, mulberry(S.seed + c * 31));
     if (S.mk[0][0].length) S.mk[0][0][0] = 0;
+    if (ROLE === 'david') { const m = S.mk[0][0]; for (let j = 0; j < m.length; j++) m[j] = j === 0 ? 0 : 1; }
     S.ready = true;
   }
 
@@ -2015,7 +2027,7 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; }
   ];
   function goalAt(k) { return GOALS[Math.min(k, GOALS.length - 1)]; }
   const goalDone = () => S.goal >= GOALS.length;
-  const goalReward = k => Math.max(Math.round(40 * Math.pow(2.2, Math.min(k, 30))), Math.round(cache.inc * 60));
+  const goalReward = k => S.role === 'david' ? 40 + 30 * k : Math.max(Math.round(40 * Math.pow(2.2, Math.min(k, 30))), Math.round(cache.inc * 60));
   function renderGoal() {
     if (goalDone()) { $('#goalNum').textContent = 'Acto 4 · ¡Todas las metas cumplidas!'; $('#goalTxt').textContent = 'Mira tu informe y tu nota'; $('#goalNear').textContent = ''; $('#goalFill').style.width = '100%'; $('#goalBtn').disabled = false; $('#goalBtn').textContent = 'Ver mi nota'; $('#goal').classList.add('ready'); return; }
     const g = goalAt(S.goal), [v, max] = g.p(), p = Math.min(1, v / max);
@@ -2038,7 +2050,7 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; }
   });
 
   // ---------- panel ----------
-  let tab = 'city';
+  let tab = ROLE === 'david' ? 'dvm' : 'city';
   const pbody = $('#pbody');
   function bar(seg) { return `<div class="sbar" aria-hidden="true">${seg.filter(s => s[0] > 0).map(s => `<i style="flex:${s[0]};background:${s[1]}"></i>`).join('')}</div>`; }
   function shareBar(c, i) { const n = CNT[c][i]; return bar([[n.own, '#ffc93c'], [n.r[0], RIVAL_CSS[0]], [n.r[1], RIVAL_CSS[1]], [n.r[2], RIVAL_CSS[2]], [n.empty, 'var(--lot)']]); }
@@ -2204,7 +2216,7 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; }
       h += '</div>';
     }
     h += `<div class="sech">Finanzas</div><div class="card2"><div class="up"><div><b>Salir a la bolsa</b><small>${S.ipo ? 'Tus acciones ya se negocian. Los accionistas se llevan el 20 % de tus ganancias.' : actNow() >= 3 ? 'Vendes el 30 % de tu empresa al público y recibes capital. Tendrás nuevos dueños.' : 'Se habilita en el Acto 3.'}</small></div>${S.ipo ? '<span class="done">Hecho</span>' : `<button class="pill" data-act="ipo" ${actNow() >= 3 ? '' : 'disabled'}>Salir</button>`}</div></div>
-      <div class="card2"><button class="b soft full" data-act="help">Cómo se juega</button><button class="b soft full" data-act="cases">Archivo de casos reales</button><button class="b gold full" data-act="finish">Terminar y ver mi nota</button></div>`;
+      <div class="card2"><button class="b soft full" data-act="help">Cómo se juega</button><button class="b soft full" data-act="cases">Archivo de casos reales</button><button class="b soft full" data-dv="swap">Jugar como David, el emprendedor</button><button class="b gold full" data-act="finish">Terminar y ver mi nota</button></div>`;
     return h;
   }
   function refreshPanel() {
@@ -2651,7 +2663,7 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; }
   campaign = wrap('campaign', campaign, 'publicidad');
   buyMedia = wrap('buyMedia', buyMedia, 'medios');
   function eduCheck() {
-    if (!S.intro) return;
+    if (!S.intro || S.role === 'david') return;
     if (cache.monos >= 1) eduOnce('mono');
     if (cache.secMono.some(Boolean)) eduOnce('sector');
   }
@@ -2672,6 +2684,11 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; }
       <li>Al final, <b>Terminar y ver mi nota</b> (pestaña Imperio): informe y mini quiz.</li></ul>`, actions: [{ label: 'Entendido', cls: 'cta' }] });
   }
   function intro(msg, v) {
+    if (!ROLE) { roleChooser(); return; }
+    v = v || loadStu();
+    return S.role === 'david' ? introD(msg, v) : introM(msg, v);
+  }
+  function introM(msg, v) {
     v = v || {};
     const m = modal({ locked: true, kick: '3 BGU · Historia', title: 'TRUST: de la tienda al monopolio',
       body: `<p>Empiezas con una tienda de barrio. Vivirás <b>4 actos</b>: formar tu empresa, crecer, salir a la bolsa y desarrollar un monopolio. Cada paso se basa en casos reales de EE. UU., Europa y Ecuador.</p>
@@ -2681,7 +2698,7 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; }
       actions: [{ label: 'Fundar mi empresa', cls: 'cta', fn: () => {
         const q = x => (m.el.querySelector(x).value || '').trim(), n = q('#stN'), c = q('#stC'), e = q('#stE');
         if (!n || !c || !e) { intro('Escribe tu nombre, tu curso y el nombre de tu empresa.', { n, c, e }); return; }
-        S.stu = { n, c, e }; S.intro = true; renderHeader(); save(); actModal(1);
+        S.stu = { n, c, e }; try { localStorage.setItem('trust.stu', JSON.stringify({ n, c })); } catch (x) {} S.intro = true; renderHeader(); save(); actModal(1);
       } }] });
   }
   const CASES = [
@@ -2703,6 +2720,7 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; }
     ['¿Qué ley regula el poder de mercado en Ecuador?', ['Ley Orgánica de Regulación y Control del Poder de Mercado', 'Ley Sherman', 'Ley de Comercio Electrónico', 'Ley de Herencias']],
   ];
   function finishGame() {
+    if (S.role === 'david') return finishDavid();
     if (document.getElementById('finOv')) return;
     S.done = true; save(); computeAll();
     const stu = S.stu || { n: '—', c: '—', e: coName() };
@@ -2732,6 +2750,303 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; }
       w.querySelector('#qzRes').scrollIntoView({ behavior: 'smooth' });
     });
   }
+  // =====================================================================
+  // MODO DAVID: el emprendedor frente al gigante
+  // =====================================================================
+  const GOL = IND[0].rivals[0];
+  const DV_COST = { atenc: [80, 300, 900], publi: [70, 240, 650], nicho: 450, coop: 800, den: 200 };
+  const DV_NICHOS = [
+    { n: 'Productos locales y de temporada', d: 'Compras directo a productores de tu zona. Goliat no puede cortarte el suministro.', b: 0.05 },
+    { n: 'Confianza, fiado y entrega a domicilio', d: 'Conoces a tus clientes por su nombre y llevas el pedido a casa. Es difícil de copiar.', b: 0.06 },
+    { n: 'Pedidos por WhatsApp y pago digital', d: 'Vendes por celular. Si Goliat copia tu idea, tú ya vas un paso adelante.', b: 0.05 },
+  ];
+  const DV_PRUEBAS = ['Captura de los precios de Goliat bajo el costo', 'Factura de tu proveedor con aumento sin explicación', 'Fotos de los carteles de oferta solo en tu cuadra', 'Mensaje de un proveedor que ya no puede venderte', 'Boleta de tus ventas que cayeron esa semana', 'Testimonio de otro tendero del barrio'];
+  function dvNew() { return { cuota: 0.08, t: 0, atenc: 0, publi: 0, nicho: -1, coop: false, ev: 0, evTotal: 0, evNext: 0, war: 0, sup: 0, copy: 0, warN: 0, supN: 0, copyN: 0, warDone: 0, supDone: 0, copyDone: 0, den: 0, denUntil: 0, pause: 0, buy: '', buyAmt: 0, over: false }; }
+  const dvMarket = () => 120 + 40 * S.stage[0];
+  const dvPrice = () => 1 + 0.6 * Math.max(0, ((1 - S.dv.cuota) - 0.5) / 0.5);
+  const dvImmuneSup = () => S.dv.coop || S.dv.nicho === 0;
+  const dvImmuneCopy = () => S.dv.nicho === 2 || S.dv.atenc >= 2;
+  function dvInc() {
+    const d = S.dv, now = Date.now(), rev = d.cuota * dvMarket();
+    if (now < d.war) return -(0.7 + rev * 0.1);
+    let m = 0.34 + (d.coop ? 0.05 : 0) + 0.01 * d.atenc;
+    if (now < d.sup && !dvImmuneSup()) m *= 0.6;
+    return rev * m - 0.8 * (d.coop ? 0.85 : 1);
+  }
+  function dvTarget() {
+    const d = S.dv, now = Date.now();
+    let t = 0.07 + 0.03 * d.atenc + 0.025 * d.publi + (d.nicho >= 0 ? DV_NICHOS[d.nicho].b : 0) + (d.coop ? 0.03 : 0) + 0.04 * Math.min(2, d.den);
+    if (now < d.war) { t -= 0.06; if (S.money <= 0.5) t -= 0.05; }
+    if (now < d.copy && !dvImmuneCopy()) t -= 0.06;
+    if (d.buy === 'sold') t = 0.01;
+    return clamp(t, 0.01, 0.6);
+  }
+  computeAll = (o => function () { o(); if (S.role === 'david' && S.dv) { cache.inc = dvInc(); cache.rev = S.dv.cuota * dvMarket(); cache.control = S.dv.cuota; cache.monos = 0; } })(computeAll);
+  function dvSync() {
+    const m = S.mk[0][0], n = m.length; if (n < 2) return;
+    const d = S.dv; let own = 0; m.forEach(v => { if (v === 0) own++; });
+    const want = clamp(Math.round(d.cuota * n), 1, n - 1);
+    for (let j = 0; j < n; j++) if (m[j] !== 0 && m[j] !== 1) { m[j] = 1; S.lv[0][0][j] = 0; changed(0, 0, j, false); }
+    while (own < want) { const j = m.findIndex(v => v === 1); if (j < 0) break; m[j] = 0; S.lv[0][0][j] = 0; changed(0, 0, j, true); own++; }
+    while (own > want) { const j = m.lastIndexOf(0); if (j < 0) break; m[j] = 1; S.lv[0][0][j] = 0; changed(0, 0, j, true); own--; }
+  }
+  const DV_EDU = {
+    war: { kick: 'Goliat contraataca · Precios predatorios', title: '¡Guerra de precios en tu cuadra!', body: `<p><b>${GOL}</b> bajó sus precios <b>por debajo de su costo</b>, justo en tu barrio. Puede aguantarlo porque gana en otros lugares. Tú no: pierdes clientes y dinero cada segundo. Cuando el pequeño quiebra, el gigante vuelve a subir los precios.</p>
+      <div class="ecase"><b>Amazon y Diapers.com (2010)</b><br>Según correos publicados por el Congreso de EE. UU., Amazon bajó sus precios de pañales para presionar a Quidsi, la empresa de Diapers.com, y luego la compró por 545 millones de dólares.</div>
+      <div class="ecase"><b>Tiendas de barrio de Ecuador</b><br>La Red de Tenderos del Ecuador calcula que entre 15.000 y 20.000 tiendas desaparecieron en diez años y que, por cada tienda de descuento que abre, cierran entre 15 y 20 cercanas (Vistazo, 2025).</div>
+      <p><b>Qué hacer:</b> en la pestaña Estrategia guarda <b>pruebas</b> del abuso y, con 3 pruebas, denuncia. Mantén algo de dinero para aguantar.</p>` },
+    sup: { kick: 'Goliat contraataca · Acuerdos exclusivos', title: 'Tus proveedores te cierran la puerta', body: `<p><b>${GOL}</b> firmó contratos de exclusividad: los proveedores y distribuidores le venden a ella primero y a ti más caro o nada. Tu margen se reduce.</p>
+      <div class="ecase"><b>Standard Oil (EE. UU., 1870-1911)</b><br>Se le acusó de presionar a proveedores y distribuidores que trataban con sus rivales. En 1911 la Corte Suprema la dividió en 43 compañías.</div>
+      <p><b>Qué hacer:</b> los pequeños se defienden <b>asociándose</b>. Una cooperativa de compras o proveedores propios (productos locales) te protegen de este bloqueo.</p>` },
+    copy: { kick: 'Goliat contraataca · Copiar la idea', title: 'Goliat copia lo que tú inventaste', body: `<p>Cuando un negocio pequeño tiene una buena idea, el grande puede <b>copiarla</b> y ofrecerla a todos con su marca y su dinero.</p>
+      <div class="ecase"><b>Instagram y Snapchat (2016)</b><br>Instagram, que pertenece a Facebook, lanzó "Stories", una función muy parecida a la de Snapchat, una empresa mucho más pequeña.</div>
+      <p><b>Qué hacer:</b> diferénciate donde el grande no puede copiar fácil: <b>buena atención</b> (nivel 2) o un <b>nicho digital</b>.</p>` },
+    buy: { kick: 'La oferta', title: `${GOL} quiere comprarte`, body: `<p>Como no pudo sacarte del mercado, el gigante te ofrece comprar tu negocio. Aceptar da dinero seguro, pero <b>elimina a un competidor</b> y los precios del barrio vuelven a subir.</p>
+      <div class="ecase"><b>Dollar Shave Club (2016)</b><br>Unilever la compró por unos 1.000 millones de dólares. Para sus fundadores fue un gran negocio.</div>
+      <div class="ecase"><b>Quidsi (2010)</b><br>Amazon la compró por 545 millones de dólares después de la guerra de precios.</div>` },
+    coop: { kick: 'Concepto', title: 'Economía popular y solidaria', body: `<p>Juntos, los pequeños compran en mayor cantidad, consiguen mejor precio y pueden negociar con los proveedores. En Ecuador, la <b>Ley Orgánica de la Economía Popular y Solidaria</b> (2011) reconoce las asociaciones y cooperativas.</p>
+      <div class="ecase"><b>Tiendas de barrio</b><br>Hay unas 130.000 en el país. La Red de Tenderos del Ecuador organiza capacitaciones para que adopten pagos digitales, mejoren su inventario y vendan lo que las cadenas de descuento no tienen.</div>` },
+    nicho: { kick: 'Concepto y caso real', title: 'El nicho', body: `<p>Un <b>nicho</b> es un grupo de clientes que el gigante atiende mal. Competir en todo contra Goliat es imposible, pero en un nicho puedes ser el mejor.</p>
+      <div class="ecase"><b>Dollar Shave Club contra Gillette</b><br>En 2010 Gillette tenía cerca del 70 % del mercado de afeitado en EE. UU. y en 2016 tenía 54 % (datos de Fox Business citados por Motley Fool). Dollar Shave Club (2011) vendía por internet, con suscripción y precios menores, y fue una de las empresas que le quitó clientes.</div>` },
+    scpm: { kick: 'Concepto y caso real', title: 'La denuncia funcionó', body: `<p>En Ecuador, la <b>Ley Orgánica de Regulación y Control del Poder de Mercado</b> (2011) prohíbe el abuso de poder de mercado. Las denuncias se presentan ante la <b>Superintendencia de Control del Poder de Mercado</b>. Sin pruebas, una denuncia es débil.</p>
+      <div class="ecase"><b>Otros países</b><br>Standard Oil fue dividida en 43 compañías en 1911. La Unión Europea multó a Google con 2.420 millones de euros en 2017 (caso Google Shopping).</div>
+      <p>La autoridad ordenó medidas correctivas: <b>${GOL}</b> frena sus ataques por un tiempo y te llegan más clientes.</p>` },
+  };
+  Object.assign(EDU, {});
+  const ACTS_D = [
+    null,
+    { n: 'Formación del negocio', kick: 'Acto 1 de 4', body: `<p>Eres <b>David</b>. Abres una tienda en un barrio donde <b>${GOL}</b>, una gran cadena, vende casi todo. Tienes poco capital, pocos clientes y ninguna ventaja de tamaño.</p><p>Lo que le dificulta a un negocio nuevo entrar a un mercado se llama <b>barrera de entrada</b>: el capital, las marcas conocidas, los contratos con proveedores y los precios bajos que logra el que compra en grandes cantidades.</p><p>Tu primera meta es ganar clientes con buena atención y con el boca a boca.</p>` },
+    { n: 'Encontrar tu nicho', kick: 'Acto 2 de 4', body: `<p>Competir en todo contra un gigante es imposible. Los pequeños que sobreviven escogen un <b>nicho</b>: un grupo de clientes al que el grande atiende mal, como los que quieren productos locales, confianza o pedidos por celular.</p><p>Elige tu nicho y haz crecer tu cuota de mercado. Mientras seas pequeño, Goliat te ignorará. Cuando empieces a molestarla, contraatacará.</p>` },
+    { n: 'Goliat contraataca', kick: 'Acto 3 de 4', body: `<p>Ya molestas. Una empresa grande puede usar su poder para frenar a un pequeño: <b>precios por debajo del costo</b>, <b>exclusividades</b> con los proveedores y <b>copiar tu idea</b>.</p><p>Tus defensas: aguantar con dinero guardado, <b>asociarte</b> con otros pequeños y reunir <b>pruebas</b> para denunciar el abuso ante la autoridad.</p>` },
+    { n: 'Competir con reglas justas', kick: 'Acto 4 de 4', body: `<p>Si resistes, el gigante puede intentar <b>comprarte</b>. Tú decides si vendes o sigues. Tu meta final es llegar al <b>25 % del mercado</b>: así ${GOL} deja de tener un monopolio y los precios del barrio bajan para todos.</p>` },
+  ];
+  const GOALS_D = [
+    { a: 1, t: 'Mejora la atención de tu tienda (pestaña Estrategia)', p: () => [S.dv.atenc, 1] },
+    { a: 1, t: 'Haz publicidad de boca a boca (pestaña Estrategia)', p: () => [S.dv.publi, 1] },
+    { a: 1, t: 'Llega al 10 % de cuota de mercado', p: () => [S.dv.cuota, 0.10] },
+    { a: 2, t: 'Elige tu nicho', p: () => [S.dv.nicho >= 0 ? 1 : 0, 1] },
+    { a: 2, t: 'Llega al 15 % de cuota de mercado', p: () => [S.dv.cuota, 0.15] },
+    { a: 2, t: 'Mejora la atención al nivel 2', p: () => [S.dv.atenc, 2] },
+    { a: 3, t: 'Resiste la guerra de precios de Goliat', p: () => [Math.min(S.dv.warDone, 1), 1] },
+    { a: 3, t: 'Guarda 3 pruebas del abuso (Estrategia)', p: () => [S.dv.evTotal, 3] },
+    { a: 3, t: 'Asóciate en una cooperativa de compras', p: () => [S.dv.coop ? 1 : 0, 1] },
+    { a: 3, t: 'Denuncia a Goliat ante la autoridad', p: () => [S.dv.den, 1] },
+    { a: 4, t: 'Resiste el bloqueo de proveedores', p: () => [Math.min(S.dv.supDone, 1), 1] },
+    { a: 4, t: 'Responde a la oferta de compra de Goliat', p: () => [S.dv.buy === 'rejected' ? 1 : 0, 1] },
+    { a: 4, t: 'Llega al 25 % y quítale a Goliat su monopolio', p: () => [S.dv.cuota, 0.25] },
+  ];
+  function dvInfo(k, label, fn) { const e = DV_EDU[k]; modal({ kick: e.kick, title: e.title, body: e.body, actions: [{ label: label || 'Entendido', cls: 'cta', fn }] }); }
+  function dvAttack(kind) {
+    const d = S.dv, now = Date.now(), dur = { war: 75000, sup: 90000, copy: 90000 }[kind];
+    d[kind] = now + dur; d[kind + 'N'] = 1; d.evNext = 0; sfx.bad && sfx.bad();
+    dvInfo(kind); renderPanel(); save();
+  }
+  function dvEnd(kind, early) {
+    const d = S.dv; d[kind] = 0; d[kind + 'Done']++;
+    toast(early ? 'La autoridad frenó el ataque de Goliat' : kind === 'war' ? 'Aguantaste la guerra de precios: Goliat sube sus precios otra vez' : kind === 'sup' ? 'Tus proveedores volvieron a venderte' : 'Tus clientes siguen contigo');
+    sfx.win(); renderPanel(); save();
+  }
+  function dvOffer() {
+    const d = S.dv; d.buy = 'offered'; d.buyAmt = 3000 + 600 * d.atenc + 400 * d.publi + (d.nicho >= 0 ? 600 : 0);
+    const e = DV_EDU.buy;
+    modal({ locked: true, kick: e.kick, title: e.title, body: e.body + `<p>Te ofrece <b>${$$(d.buyAmt)}</b>.</p>`, actions: [
+      { label: `Vender por ${$$(d.buyAmt)}`, cls: 'ghost', fn: () => { d.buy = 'sold'; S.money += d.buyAmt; S.earned += d.buyAmt; d.cuota = 0.01; computeAll(); save(); finishGame(); } },
+      { label: 'Rechazar y seguir', cls: 'cta', fn: () => { d.buy = 'rejected'; d.war = Date.now() + 50000; d.warN = 1; d.pause = Date.now() + 90000; toast(`${GOL} responde con otra guerra de precios`); sfx.win(); renderPanel(); renderGoal(); save(); } },
+    ] });
+  }
+  function dvResolve() {
+    const d = S.dv, now = Date.now(); d.denUntil = 0; d.den++;
+    ['war', 'sup', 'copy'].forEach(k => { if (d[k]) dvEnd(k, true); });
+    d.pause = now + 100000; computeAll(); sfx.win(); confetti(); renderPanel(); renderGoal(); save();
+    setTimeout(() => dvInfo('scpm'), 300);
+  }
+  function dvTick(dt, quiet) {
+    const d = S.dv, now = Date.now();
+    if (S.money < 0) S.money = 0;
+    d.t += dt;
+    d.cuota = clamp(d.cuota + (dvTarget() - d.cuota) * Math.min(1, dt / 10), 0.01, 0.75);
+    ['war', 'sup', 'copy'].forEach(k => { if (d[k] && now > d[k]) dvEnd(k, false); });
+    if (d.denUntil && now > d.denUntil) dvResolve();
+    if (!quiet && S.intro && !d.over && now > d.pause && !document.querySelector('.overlay')) {
+      const idle = !d.war && !d.sup && !d.copy && !d.denUntil;
+      if (idle) {
+        if (!d.warN && actNow() >= 3 && d.cuota >= 0.11) dvAttack('war');
+        else if (d.warN && !d.supN && actNow() >= 4 && d.cuota >= 0.15) dvAttack('sup');
+        else if (d.supN && !d.copyN && actNow() >= 4 && d.cuota >= 0.19) dvAttack('copy');
+        else if (d.copyN && !d.buy && actNow() >= 4 && d.cuota >= 0.22) dvOffer();
+      }
+    }
+    dvSync();
+  }
+  economyTick = (o => function (dt, quiet) { o.apply(this, arguments); if (S.role === 'david' && S.dv) { S.nextRival = S.nextEvent = Date.now() + 1e9; dvTick(dt, quiet); } })(economyTick);
+  const noBuy = r => { if (S.role === 'david') { toast('Aquí creces ganando clientes, no comprando locales: mira Estrategia'); return false; } return undefined; };
+  build = (o => function () { return S.role === 'david' ? noBuy() : o.apply(this, arguments); })(build);
+  acquire = (o => function () { return S.role === 'david' ? noBuy() : o.apply(this, arguments); })(acquire);
+  upgrade = (o => function () { return S.role === 'david' ? noBuy() : o.apply(this, arguments); })(upgrade);
+  slotPopup = (o => function (i, j) {
+    if (S.role !== 'david') return o(i, j);
+    const v = S.mk[S.cur][i][j], mine = v === 0;
+    const body = i === 0 ? (mine ? `<p>Es tu tienda. Tienes <b>${pct(S.dv.cuota)}</b> del mercado del barrio; <b>${GOL}</b> tiene <b>${pct(1 - S.dv.cuota)}</b>.</p>` : `<p>Es una tienda de <b>${GOL}</b>. Para quitarle clientes necesitas nicho, buena atención y paciencia.</p>`) : `<p>Otro negocio del barrio. Tu historia sucede en el comercio: mira la pestaña <b>Mercado</b>.</p>`;
+    modal({ kick: IND[i].n, title: mine ? 'Tu tienda' : i === 0 ? GOL : 'Negocio del barrio', body, actions: [{ label: 'Cerrar', cls: 'cta' }] });
+  })(slotPopup);
+  frameHeader = (o => function () {
+    o();
+    if (S.role !== 'david' || !S.dv) return;
+    const c = S.dv.cuota; $('#ctrlBar').style.width = (c * 100) + '%';
+    $('#ctrlPct').textContent = (c * 100).toFixed(c < 0.1 ? 1 : 0).replace('.', ',') + ' %';
+    const l = document.querySelector('.ctrl span'); if (l && l.textContent !== 'Tu cuota') l.textContent = 'Tu cuota';
+  })(frameHeader);
+  function dvTabM() {
+    return `<div class="ph"><div><h2>${esc(coName())}</h2><p>Tu tienda contra ${esc(GOL)}</p></div><div class="pct"><b data-dvv="cuota"></b><span>cuota</span></div></div>
+      <div class="card2"><div class="lab"><span>Quién vende en el barrio</span></div><div data-dvv="bar"></div>
+        <div class="nrow"><span>Tú</span><span></span><em data-dvv="cuota2"></em></div>
+        <div class="nrow"><span>${esc(GOL)}</span><span></span><em data-dvv="gol"></em></div></div>
+      <div class="grid2"><div class="stat"><span>Tus ganancias</span><b data-dvv="inc"></b></div><div class="stat"><span>Precios del barrio</span><b data-dvv="price"></b></div></div>
+      <div data-dvv="atk"></div>
+      <div class="sech">Barreras de entrada que enfrentas</div>
+      <div class="card2"><p class="meta">• <b>Capital:</b> empiezas con muy poco dinero.<br>• <b>Escala:</b> ${esc(GOL)} compra en grandes cantidades y paga menos.<br>• <b>Marca:</b> todos la conocen.<br>• <b>Contratos:</b> puede firmar exclusividades con proveedores.</p></div>
+      <div class="sech">Las armas de Goliat</div><div class="card2"><div data-dvv="armas"></div></div>
+      <div class="card2"><button class="b soft full" data-dv="help">Cómo se juega</button><button class="b soft full" data-dv="cases">Archivo de casos reales</button></div>`;
+  }
+  function dvTabS() {
+    const d = S.dv;
+    const row = (t, dsc, k, lv, max, costs) => `<div class="up"><div><b>${t} · ${lv}/${max}</b><small>${esc(dsc)}</small></div>${lv >= max ? '<span class="done">Completa</span>' : `<button class="pill" data-dv="${k}" data-need="${costs[lv]}">${$$(costs[lv])}</button>`}</div>`;
+    let h = `<div class="ph"><div><h2>Estrategia</h2><p>Los pequeños se defienden con ingenio</p></div></div><div class="sech">Crecer</div><div class="card2">`;
+    h += row('Buena atención', 'Clientes que vuelven y recomiendan. Nivel 2 te protege de las copias.', 'atenc', d.atenc, 3, DV_COST.atenc);
+    h += row('Boca a boca y redes', 'Que el barrio hable de tu tienda.', 'publi', d.publi, 3, DV_COST.publi);
+    h += d.nicho >= 0 ? `<div class="up"><div><b>Tu nicho</b><small>${esc(DV_NICHOS[d.nicho].n)}</small></div><span class="done">Elegido</span></div>` : `<div class="up"><div><b>Elegir un nicho</b><small>Un grupo de clientes que el gigante atiende mal</small></div><button class="pill" data-dv="nicho" data-need="${DV_COST.nicho}">${$$(DV_COST.nicho)}</button></div>`;
+    h += d.coop ? `<div class="up"><div><b>Cooperativa de compras</b><small>Compras juntos: más barato y sin bloqueos</small></div><span class="done">Activa</span></div>` : `<div class="up"><div><b>Cooperativa de compras</b><small>Te asocias con otros tenderos: compras más barato y Goliat no puede bloquearte</small></div><button class="pill" data-dv="coop" data-need="${DV_COST.coop}">${$$(DV_COST.coop)}</button></div>`;
+    h += `</div><div class="sech">Defenderte</div><div class="card2">
+      <div class="up"><div><b>Guardar una prueba</b><small data-dvv="evtxt"></small></div><button class="pill" data-dv="ev" id="dvEv">Guardar</button></div>
+      <div class="up"><div><b>Denunciar ante la autoridad</b><small data-dvv="dentxt"></small></div><button class="pill" data-dv="den" id="dvDen">${$$(DV_COST.den)}</button></div></div>
+      <div class="card2"><button class="b soft full" data-dv="help">Cómo se juega</button><button class="b soft full" data-dv="cases">Archivo de casos reales</button><button class="b soft full" data-dv="swap">Jugar como Goliat, el monopolista</button><button class="b gold full" data-dv="finish">Terminar y ver mi nota</button></div>`;
+    return h;
+  }
+  renderPanel = (o => function () {
+    if (S.role !== 'david' || !S.dv) return o();
+    computeAll();
+    const sc = pbody.scrollTop;
+    pbody.innerHTML = tab === 'dvs' ? dvTabS() : dvTabM();
+    pbody.scrollTop = sc;
+    document.querySelectorAll('.ptabs [data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+    refreshPanel();
+  })(renderPanel);
+  refreshPanel = (o => function () {
+    o();
+    if (S.role !== 'david' || !S.dv) return;
+    const d = S.dv, now = Date.now(), V = {};
+    V.cuota = pct(d.cuota); V.cuota2 = pct(d.cuota); V.gol = pct(1 - d.cuota);
+    V.bar = bar([[d.cuota, '#ffc93c'], [1 - d.cuota, '#e4572e']]);
+    V.inc = (cache.inc < 0 ? '−' : '') + $$(Math.abs(cache.inc)) + '/s';
+    const pr = Math.round((dvPrice() - 1) * 100); V.price = '+' + pr + ' %';
+    const sec = t => Math.max(0, Math.ceil((t - now) / 1000)) + ' s';
+    let atk = '';
+    if (d.war) atk += `<div class="atk">💥 ${esc(GOL)} vende por debajo del costo · ${sec(d.war)}<small>Pierdes dinero cada segundo. Aguanta o denuncia.</small></div>`;
+    if (d.sup) atk += `<div class="atk">🚫 Proveedores bloqueados · ${sec(d.sup)}<small>${dvImmuneSup() ? 'Tu cooperativa o tus productos locales te protegen.' : 'Ganas menos por cada venta. Asóciate para protegerte.'}</small></div>`;
+    if (d.copy) atk += `<div class="atk">📋 Goliat copia tu idea · ${sec(d.copy)}<small>${dvImmuneCopy() ? 'Tu diferenciación te protege.' : 'Pierdes clientes. Sube tu atención al nivel 2 o elige el nicho digital.'}</small></div>`;
+    if (d.denUntil) atk += `<div class="atk" style="background:#e3f4e8;border-color:var(--mint)">⚖️ La autoridad investiga tu denuncia · ${sec(d.denUntil)}</div>`;
+    if (!atk && now < d.pause) atk = `<div class="atk" style="background:#e3f4e8;border-color:var(--mint)">🛡️ Goliat frena sus ataques por ahora</div>`;
+    V.atk = atk;
+    V.armas = [['💥 Precios por debajo del costo', d.warN], ['🚫 Exclusividad con proveedores', d.supN], ['📋 Copiar tu idea', d.copyN], ['💼 Oferta de compra', d.buy]].map(a => `<div class="nrow" style="grid-template-columns:1fr 70px"><span>${a[0]}</span><em>${a[1] ? 'usada' : 'por venir'}</em></div>`).join('');
+    const active = d.war || d.sup || d.copy;
+    V.evtxt = `${d.ev} guardada${d.ev === 1 ? '' : 's'}${d.warN ? '. Reúne pruebas de lo que hizo Goliat' : '. Solo hay pruebas cuando Goliat abusa'}`;
+    V.dentxt = d.denUntil ? 'Investigando…' : d.ev >= 3 ? `Con ${d.ev} pruebas tu denuncia es fuerte` : 'Necesitas 3 pruebas';
+    pbody.querySelectorAll('[data-dvv]').forEach(el => { const v = V[el.dataset.dvv]; if (v != null && el.innerHTML !== v) el.innerHTML = v; });
+    const eb = $('#dvEv'); if (eb) eb.disabled = !(d.warN && now > d.evNext && d.ev < 6);
+    const db = $('#dvDen'); if (db) db.disabled = !(d.ev >= 3 && !d.denUntil && S.money >= DV_COST.den);
+  })(refreshPanel);
+  function dvNicho() {
+    const e = DV_EDU.nicho;
+    modal({ kick: e.kick, title: e.title, body: e.body + '<p><b>Elige tu nicho:</b></p>' + DV_NICHOS.map(n => `<div class="ecase"><b>${esc(n.n)}</b><br>${esc(n.d)}</div>`).join(''), actions: DV_NICHOS.map((n, k) => ({ label: n.n, cls: k === 0 ? 'cta' : 'ghost', fn: () => { if (S.dv.nicho >= 0 || !spend(DV_COST.nicho)) return; S.dv.nicho = k; sfx.buy(); computeAll(); renderPanel(); renderGoal(); save(); } })).concat([{ label: 'Todavía no', cls: 'ghost' }]) });
+  }
+  function setRole(r) { try { localStorage.setItem('trust.role', r); } catch (e) {} location.reload(); }
+  function roleChooser() {
+    modal({ locked: true, kick: '3 BGU · Historia', title: 'TRUST: dos caras del monopolio', body: `<p>Elige desde dónde quieres vivir la historia. Puedes jugar los dos papeles: cada uno guarda su propia partida.</p>
+      <div class="ecase"><b>Goliat, el poderoso</b><br>Empiezas con una tienda y construyes un monopolio: crecer, salir a la bolsa y dominar mercados.</div>
+      <div class="ecase"><b>David, el emprendedor</b><br>Abres un negocio en un barrio dominado por una gran cadena y tratas de sobrevivir y competir.</div>`,
+      actions: [{ label: 'Jugar como Goliat', cls: 'cta', fn: () => setRole('goliat') }, { label: 'Jugar como David', cls: 'cta ink', fn: () => setRole('david') }] });
+  }
+  function swapRole() {
+    const to = S.role === 'david' ? 'goliat' : 'david';
+    modal({ title: to === 'david' ? 'Jugar como David' : 'Jugar como Goliat', body: '<p>Tu partida actual queda guardada. Podrás volver cuando quieras.</p>', actions: [{ label: 'Cambiar de papel', cls: 'cta', fn: () => { save(); setRole(to); } }, { label: 'Cancelar', cls: 'ghost' }] });
+  }
+  function introD(msg, v) {
+    v = v || {};
+    const m = modal({ locked: true, kick: '3 BGU · Historia · Papel: David', title: 'TRUST: el emprendedor',
+      body: `<p>Abres un negocio en un barrio donde <b>${esc(GOL)}</b> domina casi todo el mercado. Vivirás <b>4 actos</b>: formar tu negocio, encontrar tu nicho, resistir los ataques del gigante y competir con reglas justas. Cada paso se basa en casos reales de EE. UU., Europa y Ecuador.</p>
+        <label>Nombres y apellidos<input id="stN" type="text" autocomplete="name" value="${esc(v.n || '')}"></label>
+        <label>Curso (ej. 3BA)<input id="stC" type="text" value="${esc(v.c || '')}"></label>
+        <label>Nombre de tu negocio<input id="stE" type="text" value="${esc(v.e || '')}"></label>${msg ? `<p class="emsg">${esc(msg)}</p>` : ''}`,
+      actions: [{ label: 'Abrir mi negocio', cls: 'cta', fn: () => {
+        const q = x => (m.el.querySelector(x).value || '').trim(), n = q('#stN'), c = q('#stC'), e = q('#stE');
+        if (!n || !c || !e) { introD('Escribe tu nombre, tu curso y el nombre de tu negocio.', { n, c, e }); return; }
+        S.stu = { n, c, e }; try { localStorage.setItem('trust.stu', JSON.stringify({ n, c })); } catch (x) {}
+        S.intro = true; renderHeader(); renderPanel(); save(); actModal(1);
+      } }] });
+  }
+  const DQZ = [
+    ['Cuando una empresa gigante baja sus precios por debajo del costo para sacar del mercado a un competidor pequeño, hace…', ['Precios predatorios', 'Una donación', 'Un trueque', 'Una subvención']],
+    ['¿Qué hizo Dollar Shave Club para quitarle clientes a Gillette?', ['Vender por internet, con suscripción y precios menores', 'Copiar las cuchillas de Gillette', 'Comprar a Gillette', 'Pedir que el Estado cerrara a Gillette']],
+    ['En Ecuador, ¿ante qué institución se denuncia un abuso de poder de mercado?', ['Superintendencia de Control del Poder de Mercado', 'Banco Central', 'Asamblea Nacional', 'Servicio de Rentas Internas']],
+    ['¿Por qué ayuda a los pequeños negocios asociarse en una cooperativa de compras?', ['Compran en conjunto, consiguen mejor precio y no dependen de un solo proveedor', 'Dejan de pagar impuestos', 'Eliminan a la competencia', 'Pueden vender por debajo del costo sin límite']],
+    ['Una barrera de entrada es…', ['Algo que dificulta que un negocio nuevo entre al mercado, como el capital o las marcas conocidas', 'Un impuesto que solo pagan los grandes', 'Una ley que prohíbe los monopolios', 'Un descuento para clientes']],
+  ];
+  function finishDavid() {
+    if (document.getElementById('finOv')) return;
+    const d = S.dv; S.done = true; d.over = true; save(); computeAll();
+    const stu = S.stu || { n: '—', c: '—', e: coName() };
+    const g = Math.min(S.goal, GOALS.length), act = goalDone() ? 4 : actNow(), sold = d.buy === 'sold';
+    const p0 = Math.round(0.6 * 0.84 * 100), p1 = Math.round((dvPrice() - 1) * 100);
+    const res = sold ? 'Vendiste tu negocio a Goliat' : d.cuota >= 0.25 ? 'Quitaste a Goliat su monopolio' : 'Partida terminada antes de la meta final';
+    const hit = d.warDone + d.supDone + d.copyDone;
+    const w = document.createElement('div'); w.className = 'overlay'; w.id = 'finOv';
+    const ans = {};
+    w.innerHTML = `<div class="card" style="width:min(540px,100%)"><div class="kick">Fin de la partida · David</div><h2>Informe de ${esc(stu.e)}</h2>
+      <div class="ecase"><b>${res}</b><br>Acto alcanzado: <b>${act} de 4</b> · Metas: <b>${g} de ${GOALS.length}</b><br>Tu cuota de mercado: <b>${pct(d.cuota)}</b> · ${esc(GOL)}: <b>${pct(1 - d.cuota)}</b><br>Precios del barrio: <b>+${p0} %</b> al empezar y <b>+${p1} %</b> al terminar<br>Ataques de Goliat resistidos: <b>${hit}</b> · Pruebas guardadas: <b>${d.evTotal}</b> · Denuncias: <b>${d.den}</b><br>Cooperativa: <b>${d.coop ? 'sí' : 'no'}</b> · Nicho: <b>${d.nicho >= 0 ? esc(DV_NICHOS[d.nicho].n) : 'ninguno'}</b></div>
+      <div class="ecase"><b>Para pensar</b><br>1. Como Goliat, los precios subían cuando casi no había competencia. Como David, ¿qué pasó con los precios cuando tu tienda ganó clientes?<br>2. ¿Qué diferencia hay entre competir con una idea mejor y competir usando el poder económico para eliminar al rival?<br>3. ¿Qué papel debe tener el Estado para que los pequeños puedan competir?</div>
+      <h2>Mini quiz final</h2><div id="qzBox"></div><p class="emsg" id="qzMsg"></p>
+      <div class="actions"><button class="cta" id="qzGo">Calificar</button><button class="ghost" id="qzClose">Seguir jugando</button></div><div id="qzRes"></div></div>`;
+    modalSlot.appendChild(w);
+    const box = w.querySelector('#qzBox');
+    box.innerHTML = DQZ.map((q, qi) => `<div class="ecase"><b>${qi + 1}. ${esc(q[0])}</b>${q[1].map((t, i) => [t, i]).sort(() => Math.random() - 0.5).map(([t, i]) => `<button class="qopt" data-q="${qi}" data-i="${i}">${esc(t)}</button>`).join('')}</div>`).join('');
+    box.addEventListener('click', e => { const b = e.target.closest('.qopt'); if (!b || b.disabled) return; ans[b.dataset.q] = +b.dataset.i; box.querySelectorAll(`.qopt[data-q="${b.dataset.q}"]`).forEach(x => x.classList.toggle('sel', x === b)); });
+    w.querySelector('#qzClose').addEventListener('click', () => { d.over = false; w.remove(); });
+    w.querySelector('#qzGo').addEventListener('click', () => {
+      if (Object.keys(ans).length < DQZ.length) { w.querySelector('#qzMsg').textContent = 'Responde las 5 preguntas.'; return; }
+      let ok = 0;
+      box.querySelectorAll('.qopt').forEach(b => { b.disabled = true; const q = +b.dataset.q, i = +b.dataset.i; if (i === 0) b.classList.add('right'); else if (ans[q] === i) b.classList.add('wrong'); if (i === 0 && ans[q] === 0) ok++; });
+      w.querySelector('#qzMsg').textContent = ''; w.querySelector('#qzGo').remove();
+      const nota = (ok * 2).toFixed(2).replace('.', ',');
+      const f = new Date().toLocaleString('es-EC', { timeZone: 'America/Guayaquil', dateStyle: 'medium', timeStyle: 'short' });
+      w.querySelector('#qzRes').innerHTML = `<div class="rcard"><div class="kick">Tarjeta de resultados · TRUST · David</div><div class="rbig">${nota} / 10</div><div>Aciertos del quiz: ${ok} de 5</div>
+        <dl><dt>Estudiante</dt><dd>${esc(stu.n)}</dd><dt>Curso</dt><dd>${esc(stu.c)}</dd><dt>Negocio</dt><dd>${esc(stu.e)}</dd><dt>Papel</dt><dd>David, el emprendedor</dd><dt>Resultado</dt><dd>${esc(res)}</dd><dt>Acto alcanzado</dt><dd>${act} de 4 (${g}/${GOALS.length} metas)</dd><dt>Cuota final</dt><dd>${pct(d.cuota)}</dd><dt>Fecha y hora</dt><dd>${f}</dd></dl></div>
+        <p class="emsg" style="color:var(--ink-soft)">Toma una captura de pantalla de esta tarjeta y envíala.</p>`;
+      w.querySelector('#qzRes').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+  function dvHelp() {
+    modal({ kick: 'Cómo se juega', title: 'David contra Goliat', body: `<ul><li>Eres un negocio pequeño en un barrio dominado por <b>${esc(GOL)}</b>.</li><li>En <b>Estrategia</b> mejoras tu atención, tu publicidad, eliges un <b>nicho</b> y te asocias.</li><li>Cuando molestes, Goliat contraatacará. Guarda <b>pruebas</b> y <b>denuncia</b>.</li><li>Observa cómo los <b>precios del barrio</b> bajan cuando hay competencia.</li><li>Al final, <b>Terminar y ver mi nota</b>: informe y mini quiz.</li></ul>`, actions: [{ label: 'Entendido', cls: 'cta' }] });
+  }
+  pbody.addEventListener('click', e => {
+    const b = e.target.closest('[data-dv]'); if (!b || b.disabled) return;
+    const a = b.dataset.dv, d = S.dv, now = Date.now();
+    if (a === 'swap') { swapRole(); return; }
+    if (a === 'cases') { casesModal(); return; }
+    if (a === 'help') { S.role === 'david' ? dvHelp() : help(); return; }
+    if (S.role !== 'david' || !d) return;
+    if (a === 'atenc' || a === 'publi') { const lv = d[a]; if (lv >= 3 || !spend(DV_COST[a][lv])) return; d[a]++; sfx.buy(); pulse($('#money')); toast(a === 'atenc' ? 'Tus clientes lo notan: mejor atención' : 'El barrio habla de tu tienda'); computeAll(); renderPanel(); renderGoal(); save(); return; }
+    if (a === 'nicho') { dvNicho(); return; }
+    if (a === 'coop') { if (d.coop || !spend(DV_COST.coop)) return; d.coop = true; sfx.buy(); computeAll(); renderPanel(); renderGoal(); save(); dvInfo('coop'); return; }
+    if (a === 'ev') { if (!d.warN || now < d.evNext || d.ev >= 6) return; d.ev++; d.evTotal++; d.evNext = now + 8000; sfx.tap(); toast('Prueba guardada: ' + DV_PRUEBAS[(d.evTotal - 1) % DV_PRUEBAS.length]); renderPanel(); renderGoal(); save(); return; }
+    if (a === 'den') { if (d.ev < 3 || d.denUntil || !spend(DV_COST.den)) return; d.denUntil = now + 40000; d.ev = 0; sfx.buy(); toast('Denuncia presentada. La autoridad investiga'); renderPanel(); save(); return; }
+    if (a === 'finish') { finishGame(); return; }
+  });
+  document.body.classList.toggle('david', S.role === 'david');
+  Object.assign(EDU, {});
+  if (S.role === 'david' && S.dv) { GOALS.length = 0; GOALS.push(...GOALS_D); ACTS.length = 0; ACTS.push(...ACTS_D); }
+  CASES.push(['Dollar Shave Club contra Gillette', 'Gillette tenía cerca del 70 % del mercado de afeitado de EE. UU. en 2010 y 54 % en 2016 (datos de Fox Business citados por Motley Fool). Dollar Shave Club, creada en 2011, vendía por internet con suscripción y precios menores. Unilever la compró en 2016 por unos 1.000 millones de dólares.']);
+  CASES.push(['Tiendas de barrio de Ecuador', 'Hay unas 130.000. La Red de Tenderos del Ecuador calcula que entre 15.000 y 20.000 desaparecieron en diez años y que cada tienda de descuento que abre hace cerrar entre 15 y 20 cercanas (Vistazo, 2025).']);
+
   function dailyStreak() {
     return false;
     const t = today(); if (S.day === t) return false;
