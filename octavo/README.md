@@ -7,3 +7,4 @@ Quizzes y clases HTML de 8.º EGB (Estudios Sociales), numerados en orden.
 3. `03-el-sueno-de-bolivar.html`
 4. `04-guerra-revolucion-y-america-latina.html`
 5. `05-feudalismo-y-cruzadas-videos.html`
+6. `06-mision-edad-media-presentacion.html`

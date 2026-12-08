@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>6 · Misión Edad Media</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;
+ --bg:#FFF8EA;--paper:#FFFFFF;--ink:#23223A;--muted:#5A5873;--line:#E7DCC3;
+ --mc:#4B4BA8;--ms:#E8E8FA;
+ --ok:#1E8E4E;--okbg:#DDF5E7;--near:#D9700A;--nearbg:#FFE9CF;--cuad:#F58A24;--cuadbg:#FFEBD2;
+ --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#EADFC8;color:var(--ink);font-family:var(--body);padding:.5rem max(8px,env(safe-area-inset-right,0px)) .5rem max(8px,env(safe-area-inset-left,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--display);margin:0}
+#shell{display:grid;place-items:center;min-height:calc(100vh - 1rem)}
+#stage{width:min(100%,calc((100vh - 1rem)*16/9));aspect-ratio:16/9;container-type:inline-size;background:var(--bg);border:3px solid var(--ink);border-radius:.8rem;overflow:hidden}
+#shell:fullscreen{min-height:100vh;background:#EADFC8}
+#shell:fullscreen #stage{width:min(100vw,calc(100vh*16/9));border:0;border-radius:0}
+#frame{height:100%;display:flex;flex-direction:column;font-size:1.7cqw;line-height:1.32}
+/* barra superior */
+.top{flex:none;display:flex;align-items:center;gap:.6em;padding:.3em .9em;background:var(--mc);color:#fff;transition:background .3s}
+.brand{font:800 1.05em var(--display);white-space:nowrap}
+.mchip{background:#ffffff30;border-radius:999px;padding:.05em .75em;font-weight:700;font-size:.82em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sp{flex:1}
+.stars{font:800 .95em var(--display);background:#fff;color:var(--ink);border-radius:999px;padding:.05em .7em;white-space:nowrap}
+.tbtn{font:800 .8em var(--display);background:transparent;color:#fff;border:2px solid #fff;border-radius:.7em;padding:.1em .7em;white-space:nowrap}
+.tbtn:hover{background:#ffffff30}
+.ticks{flex:none;display:flex;gap:2px;padding:0 .9em .3em;background:var(--mc);transition:background .3s}
+.tk{flex:1;height:.5em;border:0;border-radius:3px;background:#ffffff44;padding:0}
+.tk.seen{background:#ffffffaa}.tk.on{background:#fff;transform:scaleY(1.5)}
+/* contenido */
+.pasos{flex:1;min-height:0;overflow:auto;padding:.6em 1.4em .5em;position:relative}
+.paso{display:none}.paso.on{display:block}
+@media(prefers-reduced-motion:no-preference){.paso.on{animation:in .25s ease-out}@keyframes in{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}}
+.sh{display:flex;align-items:center;gap:.8em;margin-bottom:.45em;flex-wrap:wrap}
+.tag{background:var(--mc);color:#fff;border-radius:999px;padding:.12em .8em;font:800 .8em var(--display);letter-spacing:.03em;white-space:nowrap}
+.sh h2{font:800 1.85em/1.05 var(--display);color:var(--mc);text-wrap:balance}
+.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1em;align-items:start}
+.split.wideart{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.pills{list-style:none;margin:0;padding:0;display:grid;gap:.4em}
+.pills li{display:flex;gap:.65em;align-items:flex-start;background:var(--paper);border:2px solid var(--line);border-left:.45em solid var(--mc);border-radius:.8em;padding:.38em .8em;font-size:1.07em}
+.pills .e{font-size:1.35em;line-height:1.1;flex:none}
+.art{margin:0;border:3px solid var(--ink);border-radius:1em;overflow:hidden;box-shadow:.3em .3em 0 var(--ink);background:#fff}
+.art svg{display:block;width:100%;height:auto}
+.art figcaption{font-size:.72em;background:var(--ink);color:#fff;padding:.2em .7em}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:.9em;padding:.5em .9em;margin-top:.5em;font-size:1.05em}
+.panel.dato{background:#FFF3C9;border-color:#E9C24A}
+.panel.warn{background:var(--nearbg);border-color:#F2B36B}
+.panel.mc{background:var(--ms);border-color:var(--mc)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.6em;align-items:stretch}
+.duo .arr{align-self:center;font:800 2em var(--display);color:var(--mc)}
+.card{background:var(--paper);border:3px solid var(--mc);border-radius:1em;padding:.5em .9em}
+.card h3{font:800 1.25em var(--display);color:var(--mc);margin-bottom:.15em}
+.card ul{margin:0;padding-left:0;list-style:none;display:grid;gap:.25em;font-size:1.05em}
+.card.alt{border-color:#2E7D32}.card.alt h3{color:#2E7D32}
+.card.wine{border-color:#8E2C48}.card.wine h3{color:#8E2C48}
+.card.red{border-color:#C0302B}.card.red h3{color:#C0302B}
+.card.blue{border-color:#2556A8}.card.blue h3{color:#2556A8}
+.card.gold{border-color:#D8A000}.card.gold h3{color:#A86A00}
+.card.purple{border-color:#6A2C91}.card.purple h3{color:#6A2C91}
+.kingdoms{display:grid;grid-template-columns:1fr 1fr;gap:.5em;padding:.6em;background:#E8F0FB}
+.kingdoms div{background:#fff;border:2px solid #2556A8;border-radius:.7em;padding:.35em .6em;font-size:.95em}
+.kingdoms b{display:block;color:#2556A8;font:800 1.05em var(--display)}
+.org{display:flex;flex-direction:column;align-items:center;gap:.1em;padding:.5em .6em;background:#E8F0FB}
+.org .n{width:100%;text-align:center;font:800 1.15em var(--display);color:#fff;border-radius:.7em;padding:.25em .5em}
+.org .n1{background:#2556A8;width:55%}.org .n2{background:#3F73C4;width:70%}.org .n3{background:#5C8AD0;width:85%}.org .n4{background:#7BA0DA;color:#10244A}
+.org .ar{font-size:.82em;color:#10244A;font-weight:700}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5em;margin:.2em 0 .5em}
+.tl div{background:#fff;border:3px solid #D8A000;border-radius:.9em;padding:.4em .6em;text-align:center;font-size:.98em}
+.tl b{display:block;font:800 1.7em/1 var(--display);color:#A86A00}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:.3em}
+.pyr .t{border-radius:.8em;padding:.35em .6em;text-align:center;font:800 1.1em/1.15 var(--display);color:#fff}
+.pyr .t small{display:block;font:700 .72em var(--body);opacity:.95}
+.pyr .t1{background:#D8A000;color:#3A2A00;width:36%}
+.pyr .r2{display:flex;gap:.3em;width:74%}.pyr .r2 .t{flex:1}
+.pyr .t2a{background:#8E6BB8}.pyr .t2b{background:#B5483A}
+.pyr .t3{background:#2E7D32;width:100%}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em}
+.grid4 .card h3{font-size:1.15em}
+/* botones */
+.btn{font:800 1em var(--display);background:var(--mc);color:#fff;border:0;border-radius:.8em;padding:.4em 1.2em;box-shadow:0 .16em 0 #0003;min-height:2.3em}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:#fff;color:var(--mc);border:2px solid var(--mc);box-shadow:none}
+.btn.org{background:var(--cuad);color:var(--ink)}
+.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
+.act{margin-top:.6em}
+.hint{margin:.1em 0 .4em;font-size:.95em;color:var(--muted)}
+.note{font-size:.9em;color:var(--muted)}
+.sc{font-weight:800;font-size:1.05em}
+/* juegos */
+.pool{display:flex;flex-wrap:wrap;gap:.45em;min-height:2.7em;padding:.45em;border:3px dashed var(--mc);border-radius:.9em;background:#ffffff90;align-items:center}
+.chip{font:800 1em var(--display);background:#FFE08A;border:2px solid var(--ink);border-radius:.7em;padding:.28em .8em;box-shadow:0 .14em 0 #0003;text-align:left;cursor:grab;max-width:100%}
+.chip.sel{outline:4px solid var(--mc);background:#FFF1BC}
+.chip.ok{background:var(--okbg);border-color:var(--ok);box-shadow:none}
+.chip.no{background:var(--nearbg);border-color:var(--near);box-shadow:none}
+.bks{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:.6em;margin-top:.55em}
+.bk{border:3px solid var(--bc,var(--mc));border-radius:.9em;background:#fff;padding:.35em .6em;min-height:5em;cursor:pointer}
+.bk h3{font:800 1.05em/1.1 var(--display);color:var(--bc,var(--mc));margin-bottom:.25em}
+.bk .in{display:flex;flex-wrap:wrap;gap:.35em}
+.bk.target{background:var(--ms)}
+.line{list-style:none;margin:.5em 0 0;padding:0;display:grid;gap:.3em}
+.line li{display:flex;gap:.8em;align-items:center;background:var(--okbg);border:2px solid var(--ok);border-radius:.7em;padding:.2em .8em}
+.line li b{min-width:4.6em;font:800 1.1em var(--display);color:var(--ok)}
+.chip.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mg.with{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:.8em;align-items:start}
+.mg.with .mr{font-size:.9em}
+.slots{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));gap:.4em;margin-top:.5em}
+.slot{display:flex;align-items:center;gap:.5em;background:#fff;border:3px solid var(--line);border-radius:.8em;padding:.25em .5em;min-height:2.6em;cursor:pointer}
+.slot .sn{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--mc);color:#fff;display:grid;place-items:center;font:800 .95em var(--display)}
+.slot .sl{font-weight:700;font-size:.95em;flex:1 1 40%}
+.slot .dr{flex:1 1 40%;min-height:1.9em;border:2px dashed var(--line);border-radius:.6em;padding:.1em;display:flex;align-items:center}
+.slot.target{border-color:var(--mc);background:var(--ms)}
+.slot.ok{border-color:var(--ok);background:var(--okbg)}.slot.no{border-color:var(--near);background:var(--nearbg)}
+.castle{position:relative}
+.pin,.pn{position:absolute;transform:translate(-50%,-50%);width:2.1em;height:2.1em;border-radius:50%;border:3px solid #fff;background:var(--mc);color:#fff;font:800 .95em var(--display);display:grid;place-items:center;padding:0;box-shadow:0 .15em .3em #0006}
+.pin{cursor:pointer;animation:pu 1.6s infinite}
+.pin.seen{background:var(--ok);animation:none}.pin.on{outline:4px solid var(--ink)}
+@keyframes pu{0%{box-shadow:0 0 0 0 #fffc,0 .15em .3em #0006}100%{box-shadow:0 0 0 .9em #fff0,0 .15em .3em #0006}}
+@media(prefers-reduced-motion:reduce){.pin{animation:none}}
+.info{background:#fff;border:3px solid var(--mc);border-radius:1em;padding:.6em 1em;min-height:9em}
+.info h3{font:800 1.4em var(--display);color:var(--mc);margin-bottom:.2em}
+.info p{margin:0;font-size:1.1em}
+.prog{margin-top:.5em;font-weight:800}
+/* quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:.6em;flex-wrap:wrap}
+.qn{font:800 .9em var(--display);background:var(--mc);color:#fff;border-radius:999px;padding:.05em .8em}
+.qt{font:800 1.45em/1.2 var(--display);margin:.35em 0 .5em;text-wrap:balance}
+.qo{display:grid;gap:.45em}
+.op{display:flex;gap:.7em;align-items:center;text-align:left;font:700 1.1em var(--body);background:#fff;border:3px solid var(--line);border-radius:.9em;padding:.4em .9em;min-height:2.5em}
+.op b{flex:none;width:1.8em;height:1.8em;border-radius:50%;background:var(--ms);display:grid;place-items:center;font:800 1em var(--display);color:var(--mc)}
+.op:hover{border-color:var(--mc)}
+.op.right{border-color:var(--ok);background:var(--okbg)}.op.right b{background:var(--ok);color:#fff}
+.op.wrong{border-color:var(--near);background:var(--nearbg)}.op.wrong b{background:var(--near);color:#fff}
+.op.x{opacity:.55}
+.qf{margin-top:.5em;border-radius:.9em;padding:.4em .9em;background:#fff;border-left:.5em solid var(--mc);font-size:1.05em}
+.qres{text-align:center;padding:.6em}
+.qres .big{font:800 3em var(--display);color:var(--mc)}
+/* cuaderno */
+.ncard{background:var(--cuadbg);border:3px solid var(--cuad);border-radius:1em;padding:.55em .9em}
+.nbadge{display:inline-block;background:var(--cuad);color:var(--ink);font:800 .95em var(--display);border-radius:999px;padding:.05em .8em;margin-bottom:.3em}
+.tasks{margin:.1em 0 .5em;padding:0;list-style:none;counter-reset:t;display:grid;gap:.4em}
+.tasks li{counter-increment:t;display:flex;gap:.7em;align-items:flex-start;font-size:1.12em;background:#fff;border-radius:.8em;padding:.35em .8em;border:2px solid #F5C99B;cursor:pointer}
+.tasks li:before{content:counter(t);flex:none;width:1.6em;height:1.6em;border-radius:50%;background:var(--cuad);color:var(--ink);display:grid;place-items:center;font:800 1em var(--display)}
+.tasks li.dn{background:var(--okbg);border-color:var(--ok)}.tasks li.dn:before{content:"✔";background:var(--ok);color:#fff}
+.mdl{margin-top:.5em;background:#fff;border:2px dashed var(--cuad);border-radius:.8em;padding:.4em .8em;font-size:1em}
+/* menu y portada */
+.menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55em}
+.mcard{border:0;border-radius:1em;padding:.5em .8em;text-align:left;color:#fff;background:var(--c);box-shadow:0 .2em 0 #0003;font:inherit;min-height:7.2em}
+.mcard .n{font:800 1.8em/1 var(--display)}
+.mcard h3{font:800 1.05em/1.1 var(--display);margin:.1em 0 .15em;color:inherit}
+.mcard p{margin:0;font-size:.82em;line-height:1.25}
+.mcard.cu{color:var(--ink)}
+.mcard:hover{filter:brightness(1.08)}
+.paso.cover{margin:-.6em -1.4em -.5em;padding:1.4em 2em;min-height:calc(100% + 1.1em);background:linear-gradient(135deg,#3B3B98,#6A2C91)}
+.paso.cover.on{display:flex;flex-direction:column;justify-content:center}
+.cover .sp2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.4em;align-items:center}
+.cover h1{font:800 3.3em/.92 var(--display);color:#fff;text-wrap:balance}
+.cover .sub{font:700 1.5em/1.2 var(--display);color:#FFE08A;margin:.4em 0}
+.cover .meta{color:#fff;font-size:1.05em;margin:.3em 0 .8em}
+.cover .em{font-size:2em;letter-spacing:.2em}
+.cover .btn{background:#FFE08A;color:var(--ink);font-size:1.3em}
+.fin{text-align:center}
+.fin .big{font-size:3.5em;line-height:1}
+.fin .score{font:800 2.2em var(--display);color:var(--mc)}
+.lvl{display:inline-block;font:800 1.5em var(--display);background:#FFF3C9;border:3px solid #E9C24A;border-radius:999px;padding:.1em 1em;margin:.3em 0}
+.map-ov{position:absolute;inset:0;background:#0009;z-index:9;display:grid;place-items:center;padding:1.2em}
+.map-ov .box{background:var(--bg);border:3px solid var(--ink);border-radius:1em;padding:.8em 1em;width:min(100%,60em);max-height:100%;overflow:auto}
+.nav{flex:none;background:#fff;border-top:3px solid var(--ink);padding:.35em 1em}
+.nav .in{display:flex;justify-content:space-between;gap:.6em;align-items:center}
+.nav .cnt{font-weight:800;color:var(--muted)}
+#stage{position:relative}
+@media(max-width:700px){
+ #stage{aspect-ratio:auto;container-type:normal;border:0;border-radius:0;overflow:visible}
+ #frame{height:auto;font-size:1rem;display:block}
+ .pasos{overflow:visible;padding:.6rem 0 5.5rem}
+ .top{flex-wrap:wrap;position:sticky;top:0;z-index:5}
+ .ticks{position:sticky;top:0;z-index:4}
+ .nav{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:.6rem max(16px,env(safe-area-inset-right,0px)) calc(.6rem + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+ .split,.split.wideart,.cover .sp2,.mg.with{grid-template-columns:1fr}
+ .split .art{order:-1}
+ .menu{grid-template-columns:1fr 1fr}
+ .tl{grid-template-columns:1fr 1fr}
+ .bks{grid-template-columns:1fr}
+ .duo{grid-template-columns:1fr}.duo .arr{display:none}
+ .slots{grid-template-columns:1fr}
+ .paso.cover{margin:0;padding:1rem}
+ .cover h1{font-size:2.4rem}
+ .sh h2{font-size:1.6rem}
+ .map-ov{position:fixed}
+}
+</style>
+</head><body>
+<div id="shell"><div id="stage"><div id="frame">
+ <div class="top"><span class="brand">🏰 Misión Edad Media</span><span class="mchip" id="mchip"></span><span class="sp"></span><span class="stars" id="stars">⭐ 0</span><button class="tbtn" id="mapb">🗺️ Mapa</button><button class="tbtn" id="fs">Pantalla completa</button></div>
+ <div class="ticks" id="ticks"></div>
+ <main class="pasos" id="pasos"></main>
+ <div class="nav"><div class="in"><button class="btn ghost" id="prev">← Anterior</button><span class="cnt" id="cnt"></span><button class="btn" id="next">Siguiente →</button></div></div>
+ <div class="map-ov" id="mapov" hidden><div class="box"><div class="row" style="justify-content:space-between;margin-bottom:.4em"><h2 style="font:800 1.6em var(--display)">🗺️ Mapa de misiones</h2><button class="btn ghost" id="mapx">Cerrar ✕</button></div><div class="menu" id="mapmenu"></div></div></div>
+</div></div></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.innerHTML=x;return e};
+let U=0,maxPts=0;const got={};
+const award=(id,n)=>{if(got[id]===undefined||n>got[id])got[id]=n;$('#stars').textContent='⭐ '+total()};
+const total=()=>Object.values(got).reduce((a,b)=>a+b,0);
+
+/* ===== misiones (psicología del color) ===== */
+const MS={
+ intro:{n:'Inicio',e:'🎒',c:'#4B4BA8',s:'#E8E8FA',col:'Índigo',why:'Calma y curiosidad para empezar a aprender.'},
+ m1:{n:'Misión 1 · Cae Roma, nace el siervo',t:'Cae Roma, nace el siervo',e:'🏛️',c:'#8E2C48',s:'#F8E1E8',col:'Vino',why:'Seriedad y fin de una época: algo grande se acaba.'},
+ m2:{n:'Misión 2 · Nacen los reinos',t:'Nacen los reinos',e:'🛡️',c:'#2556A8',s:'#E1ECFA',col:'Azul real',why:'Confianza y autoridad: el color de los reyes.'},
+ m3:{n:'Misión 3 · Carlomagno',t:'Carlomagno y su imperio',e:'👑',c:'#A86A00',s:'#FFF0C2',col:'Dorado',why:'Poder y éxito: brilla como una corona.'},
+ m4:{n:'Misión 4 · Sociedad feudal',t:'La sociedad feudal',e:'🌾',c:'#2E7D32',s:'#E0F2E1',col:'Verde',why:'Tierra, trabajo y equilibrio: el color del campo.'},
+ ra:{n:'Reto relámpago 1',e:'⚡',c:'#4B4BA8',s:'#E8E8FA',col:'Índigo',why:''},
+ m5:{n:'Misión 5 · Castillos y fortalezas',t:'Castillos y fortalezas',e:'🏰',c:'#46596B',s:'#E3EAF0',col:'Gris piedra',why:'Seguridad y fuerza: la piedra protege (el celeste es el agua del foso).'},
+ rb:{n:'Reto relámpago 2',e:'⚡',c:'#4B4BA8',s:'#E8E8FA',col:'Índigo',why:''},
+ m6:{n:'Misión 6 · Bizancio',t:'Bizancio, el imperio que sobrevivió',e:'🏙️',c:'#6A2C91',s:'#F0E3F8',col:'Púrpura',why:'Lujo y realeza: el tinte púrpura costaba una fortuna.'},
+ m7:{n:'Misión 7 · Las cruzadas',t:'Las cruzadas',e:'⚔️',c:'#C0302B',s:'#FBE3E1',col:'Rojo',why:'Energía y peligro: acción y batalla.'},
+ fin:{n:'Superquiz y cierre',e:'🏆',c:'#4B4BA8',s:'#E8E8FA',col:'Índigo',why:''}
+};
+const MENU=['m1','m2','m3','m4','m5','m6','m7'];
+
+/* ===== dibujos SVG ===== */
+function crenel(x,y,w,n,f){const mw=w/(2*n-1);let s='';for(let i=0;i<n;i++)s+=`<rect x="${(x+i*2*mw).toFixed(1)}" y="${y-14}" width="${mw.toFixed(1)}" height="16" fill="${f}"/>`;return s}
+const PARTS=[
+ {n:1,name:'Torre del homenaje',x:400,y:112,t:'La torre más alta y fuerte. Allí vivía el señor y era el último refugio si el enemigo entraba.'},
+ {n:2,name:'Almenas',x:300,y:204,t:'Los «dientes» del muro. Los soldados se escondían en los huecos y desde allí disparaban flechas.'},
+ {n:3,name:'Muralla',x:500,y:272,t:'Muro de piedra muy grueso que rodeaba el castillo. Trepar por él era casi imposible.'},
+ {n:4,name:'Torre de vigilancia',x:628,y:212,t:'Desde lo alto, los vigías veían venir al enemigo desde muy lejos y daban la alarma.'},
+ {n:5,name:'Rastrillo',x:400,y:268,t:'Una reja pesada de madera y hierro que bajaba en segundos para cerrar la puerta.'},
+ {n:6,name:'Puente levadizo',x:400,y:362,t:'Un puente que se subía con cadenas. Levantado, nadie podía cruzar el foso.'},
+ {n:7,name:'Foso',x:190,y:358,t:'Zanja ancha alrededor del muro, muchas veces llena de agua. Difícil de cruzar: no dejaba acercar torres de asedio ni cavar túneles.'},
+ {n:8,name:'Saetera',x:171,y:222,t:'Ranura estrecha en el muro: el arquero disparaba flechas y casi no recibía disparos.'}
+];
+function castleSVG(){const k='c'+(++U);let w='';for(let r=0;r<5;r++){let d='M50 '+(346+r*9);for(let i=0;i<24;i++)d+=` q15 -7 30 0`;w+=`<path d="${d}" fill="none" stroke="#fff" stroke-opacity="${r%2?.35:.55}" stroke-width="2.5"/>`}
+ let pl='';for(let i=1;i<6;i++){const y=330+i*9.6,d=(y-330)/58*12;pl+=`<line x1="${(365-d).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(435+d).toFixed(1)}" y2="${y.toFixed(1)}" stroke="#5B3A1A" stroke-width="2"/>`}
+ return `<svg viewBox="0 0 800 450" role="img" aria-label="Castillo medieval con foso de agua, puente levadizo, murallas y torres"><defs>
+<linearGradient id="${k}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ED0F2"/><stop offset="1" stop-color="#EAF7FF"/></linearGradient>
+<linearGradient id="${k}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BC0EE"/><stop offset="1" stop-color="#2B86C5"/></linearGradient>
+<pattern id="${k}b" width="22" height="14" patternUnits="userSpaceOnUse"><path d="M0 7H22M11 0V7M0 7V14M22 7V14" stroke="#00000022" stroke-width="1.5" fill="none"/></pattern></defs>
+<rect width="800" height="450" fill="url(#${k}s)"/>
+<g fill="#fff" opacity=".92"><ellipse cx="120" cy="62" rx="48" ry="16"/><ellipse cx="152" cy="50" rx="30" ry="14"/><ellipse cx="660" cy="92" rx="52" ry="16"/><ellipse cx="690" cy="80" rx="32" ry="13"/></g>
+<path d="M0 310 Q130 240 270 296 T540 285 T800 300 V345 H0Z" fill="#9CC78B"/>
+<rect y="330" width="800" height="120" fill="#6FAE4F"/>
+<rect x="345" y="80" width="110" height="150" fill="#A7B0B8"/><rect x="345" y="80" width="110" height="150" fill="url(#${k}b)"/>${crenel(345,80,110,5,'#A7B0B8')}
+<path d="M385 150V132a15 15 0 0 1 30 0V150Z" fill="#2B2B3A"/><rect x="396" y="170" width="8" height="26" fill="#2B2B3A"/>
+<line x1="400" y1="66" x2="400" y2="34" stroke="#3A2A20" stroke-width="3"/><path d="M400 34l34 11-34 11z" fill="#C0302B"/>
+<rect x="225" y="210" width="350" height="120" fill="#8E98A1"/><rect x="225" y="210" width="350" height="120" fill="url(#${k}b)"/>${crenel(225,210,350,15,'#8E98A1')}
+<rect x="115" y="150" width="115" height="180" fill="#A7B0B8"/><rect x="115" y="150" width="115" height="180" fill="url(#${k}b)"/>
+<path d="M102 152L172 70L244 152Z" fill="#B5483A" stroke="#7E2F25" stroke-width="3"/><line x1="172" y1="70" x2="172" y2="38" stroke="#3A2A20" stroke-width="3"/><path d="M172 38l30 10-30 10z" fill="#D8A000"/>
+<rect x="167" y="205" width="8" height="34" fill="#2B2B3A"/><rect x="567" y="150" width="121" height="180" fill="#A7B0B8" opacity="0"/>
+<rect x="570" y="150" width="115" height="180" fill="#A7B0B8"/><rect x="570" y="150" width="115" height="180" fill="url(#${k}b)"/>${crenel(570,150,115,5,'#A7B0B8')}
+<rect x="624" y="195" width="8" height="34" fill="#2B2B3A"/>
+<path d="M365 330V272A35 35 0 0 1 435 272V330Z" fill="#3A2A20" stroke="#5A5F66" stroke-width="6"/>
+<g stroke="#7A7A7A" stroke-width="3"><line x1="377" y1="248" x2="377" y2="285"/><line x1="389" y1="244" x2="389" y2="285"/><line x1="401" y1="242" x2="401" y2="285"/><line x1="413" y1="244" x2="413" y2="285"/><line x1="425" y1="248" x2="425" y2="285"/><line x1="372" y1="254" x2="428" y2="254"/><line x1="366" y1="268" x2="434" y2="268"/></g>
+<g fill="#7A7A7A"><path d="M374 285h6l-3 9z"/><path d="M386 285h6l-3 9z"/><path d="M398 285h6l-3 9z"/><path d="M410 285h6l-3 9z"/><path d="M422 285h6l-3 9z"/></g>
+<rect x="40" y="330" width="720" height="58" fill="url(#${k}w)"/>${w}
+<g fill="#F2A33A"><ellipse cx="600" cy="366" rx="14" ry="6"/><path d="M586 366l-10-7v14z"/></g><circle cx="610" cy="364" r="1.6" fill="#23223A"/>
+<rect y="388" width="800" height="62" fill="#5E9C42"/>
+<path d="M353 388H447L492 450H308Z" fill="#C9A66B"/>
+<path d="M365 330H435L447 388H353Z" fill="#8B5A2B"/>${pl}
+<g stroke="#444" stroke-width="3" stroke-dasharray="4 3"><line x1="358" y1="384" x2="368" y2="254"/><line x1="442" y1="384" x2="432" y2="254"/></g>
+</svg>`}
+function castleArt(mode){const pins=mode==='pins'?PARTS.map(p=>`<button class="pin" data-n="${p.n}" aria-label="${p.name}" style="left:${p.x/8}%;top:${p.y/4.5}%">${p.n}</button>`).join(''):mode==='nums'?PARTS.map(p=>`<span class="pn" style="left:${p.x/8}%;top:${p.y/4.5}%">${p.n}</span>`).join(''):'';
+ return `<div class="castle">${castleSVG()}${pins}</div>`}
+function fortressSVG(){const k='f'+(++U);
+ return `<svg viewBox="0 0 800 450" role="img" aria-label="Fortaleza militar sobre una colina con torre de vigilancia y fuego de alarma"><defs>
+<linearGradient id="${k}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD9EC"/><stop offset="1" stop-color="#FFEFD0"/></linearGradient>
+<pattern id="${k}b" width="22" height="14" patternUnits="userSpaceOnUse"><path d="M0 7H22M11 0V7M0 7V14M22 7V14" stroke="#00000022" stroke-width="1.5" fill="none"/></pattern></defs>
+<rect width="800" height="450" fill="url(#${k}s)"/>
+<path d="M0 270L120 170 220 250 330 150 450 262 560 180 680 255 800 190V340H0Z" fill="#9DB0C3" opacity=".85"/>
+<path d="M0 450V325Q150 305 260 255Q400 190 560 238Q700 272 800 302V450Z" fill="#6E8C4F"/>
+<path d="M120 450Q300 385 360 305Q390 275 400 268" fill="none" stroke="#C9A66B" stroke-width="20" stroke-linecap="round"/>
+<rect x="210" y="262" width="380" height="44" fill="#868C92"/><rect x="210" y="262" width="380" height="44" fill="url(#${k}b)"/>${crenel(210,262,380,17,'#868C92')}
+<path d="M372 306V286A28 28 0 0 1 428 286V306Z" fill="#2B2B3A"/>
+<rect x="270" y="170" width="260" height="92" fill="#959BA2"/><rect x="270" y="170" width="260" height="92" fill="url(#${k}b)"/>${crenel(270,170,260,13,'#959BA2')}
+<rect x="250" y="130" width="50" height="132" fill="#A3A9AF"/><rect x="250" y="130" width="50" height="132" fill="url(#${k}b)"/>${crenel(250,130,50,3,'#A3A9AF')}
+<rect x="500" y="130" width="50" height="132" fill="#A3A9AF"/><rect x="500" y="130" width="50" height="132" fill="url(#${k}b)"/>${crenel(500,130,50,3,'#A3A9AF')}
+<rect x="372" y="70" width="56" height="100" fill="#AEB4BA"/><rect x="372" y="70" width="56" height="100" fill="url(#${k}b)"/>${crenel(372,70,56,3,'#AEB4BA')}
+<path d="M386 54H414L408 70H392Z" fill="#444"/><path d="M400 20Q384 36 392 54H408Q416 36 400 20Z" fill="#F28C28"/><path d="M400 34Q392 44 396 54H404Q408 44 400 34Z" fill="#FFD54A"/>
+<rect x="272" y="110" width="3" height="22" fill="#3A2A20"/><path d="M275 110l22 7-22 7z" fill="#2556A8"/><rect x="525" y="110" width="3" height="22" fill="#3A2A20"/><path d="M528 110l22 7-22 7z" fill="#2556A8"/>
+<g fill="#2B2B3A"><rect x="271" y="170" width="7" height="30"/><rect x="522" y="170" width="7" height="30"/><rect x="396" y="100" width="8" height="30"/></g>
+<g><circle cx="262" cy="254" r="5" fill="#B0B7BE"/><rect x="258" y="259" width="8" height="12" fill="#B5483A"/><line x1="272" y1="248" x2="272" y2="272" stroke="#5A3A20" stroke-width="2"/>
+<circle cx="470" cy="254" r="5" fill="#B0B7BE"/><rect x="466" y="259" width="8" height="12" fill="#B5483A"/><line x1="480" y1="248" x2="480" y2="272" stroke="#5A3A20" stroke-width="2"/>
+<circle cx="548" cy="254" r="5" fill="#B0B7BE"/><rect x="544" y="259" width="8" height="12" fill="#B5483A"/><line x1="558" y1="248" x2="558" y2="272" stroke="#5A3A20" stroke-width="2"/></g>
+</svg>`}
+function hagiaSVG(){const k='h'+(++U);
+ return `<svg viewBox="0 0 400 260" role="img" aria-label="Gran iglesia bizantina con cúpula al atardecer"><defs>
+<linearGradient id="${k}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B1F78"/><stop offset=".65" stop-color="#B0629E"/><stop offset="1" stop-color="#F6C56E"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#${k}s)"/>
+<g fill="#fff" opacity=".8"><circle cx="40" cy="30" r="1.6"/><circle cx="90" cy="55" r="1.3"/><circle cx="330" cy="28" r="1.6"/><circle cx="370" cy="62" r="1.2"/><circle cx="250" cy="22" r="1.2"/></g>
+<circle cx="320" cy="60" r="16" fill="#FFF1C4"/>
+<path d="M60 160A45 40 0 0 1 150 160Z" fill="#8F96A3"/><path d="M250 160A45 40 0 0 1 340 160Z" fill="#8F96A3"/>
+<rect x="70" y="150" width="260" height="92" fill="#E8C9A0"/>
+<path d="M118 150A82 72 0 0 1 282 150Z" fill="#A9B0BC" stroke="#6D7480" stroke-width="2"/>
+<g fill="#3A2A55"><rect x="132" y="138" width="9" height="13" rx="4"/><rect x="152" y="130" width="9" height="20" rx="4"/><rect x="172" y="126" width="9" height="24" rx="4"/><rect x="192" y="124" width="9" height="26" rx="4"/><rect x="212" y="126" width="9" height="24" rx="4"/><rect x="232" y="130" width="9" height="20" rx="4"/><rect x="252" y="138" width="9" height="13" rx="4"/></g>
+<line x1="200" y1="78" x2="200" y2="54" stroke="#F6C56E" stroke-width="3"/><line x1="192" y1="62" x2="208" y2="62" stroke="#F6C56E" stroke-width="3"/>
+<rect x="60" y="150" width="22" height="92" fill="#D6B58A"/><rect x="318" y="150" width="22" height="92" fill="#D6B58A"/>
+<g fill="#5B3A2A"><path d="M95 242V205a12 12 0 0 1 24 0V242Z"/><path d="M135 242V205a12 12 0 0 1 24 0V242Z"/><path d="M241 242V205a12 12 0 0 1 24 0V242Z"/><path d="M281 242V205a12 12 0 0 1 24 0V242Z"/><path d="M178 242V196a22 22 0 0 1 44 0V242Z"/></g>
+<rect y="242" width="400" height="18" fill="#3A2A55"/></svg>`}
+function romaSVG(){const k='r'+(++U);
+ return `<svg viewBox="0 0 400 260" role="img" aria-label="Columnas rotas de Roma al atardecer"><defs>
+<linearGradient id="${k}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A1E33"/><stop offset=".6" stop-color="#E8744F"/><stop offset="1" stop-color="#F7C26B"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#${k}s)"/><circle cx="210" cy="190" r="36" fill="#FFE29A"/>
+<rect y="200" width="400" height="60" fill="#3B1F2B"/>
+<g fill="#E9D5B8"><rect x="42" y="104" width="26" height="100"/><rect x="36" y="94" width="38" height="11"/>
+<rect x="102" y="140" width="26" height="64"/><path d="M102 140l5-8 7 6 6-9 8 8v3Z"/>
+<rect x="282" y="110" width="26" height="94"/><rect x="276" y="100" width="38" height="11"/>
+<rect x="338" y="150" width="26" height="54"/><path d="M338 150l6-9 6 7 7-8 7 8v2Z"/>
+<rect x="150" y="190" width="100" height="16" rx="3" transform="rotate(-6 200 198)"/></g>
+<g fill="#23121C"><path d="M20 200l22-26 22 26z"/><path d="M330 200l18-22 18 22z"/></g></svg>`}
+
+/* ===== utilidades de contenido ===== */
+const pills=a=>`<ul class="pills">${a.map(x=>`<li><span class="e">${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul>`;
+const fig=(s,c)=>`<figure class="art">${s}${c?`<figcaption>${c}</figcaption>`:''}</figure>`;
+const split=(l,r,c)=>`<div class="split ${c||''}"><div>${l}</div><div>${r}</div></div>`;
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+
+/* ===== diapositivas ===== */
+const S=[];
+const add=o=>S.push(o);
+add({m:'intro',t:'cover'});
+add({m:'intro',t:'menu',title:'Tus 7 misiones (y sus colores)'});
+add({m:'intro',t:'learn',title:'Así se juega',html:split(pills([
+ ['👀','Mira la pantalla y escucha al docente. Cada misión tiene su propio color.'],
+ ['🎯','En los retos, <b>primero anota tu letra en el cuaderno</b> y luego toca la respuesta.'],
+ ['🧩','Un compañero pasa a mover las piezas; los demás anotan su respuesta en el cuaderno.'],
+ ['📓','Cuando veas el cuadro <b style="color:#B85A00">naranja</b>, saca el cuaderno: ¡a escribir!'],
+ ['⭐','Cada acierto suma una estrella. ¡Cuéntalas al final!']
+]),`<div class="panel mc"><h3 style="color:var(--mc)">🚦 Colores de respuesta</h3><p style="margin:.3em 0"><b style="color:var(--ok)">Verde</b> = ¡bien hecho!</p><p style="margin:.3em 0"><b style="color:var(--near)">Naranja suave</b> = «casi… ¡inténtalo otra vez!»</p><p class="note" style="margin-top:.4em">No usamos rojo para los errores: equivocarse es parte de aprender.</p></div>`)});
+add({m:'intro',t:'note',title:'El misterio del foso 🕵️',hook:true,art:fig(castleArt('none'),'¿Por qué tanta agua alrededor?'),
+ lead:'Casi todos los castillos tenían un <b>foso</b>: una zanja ancha alrededor del muro, ¡llena de agua!',
+ tasks:['Escribe en tu cuaderno: <b>¿para qué crees que servía el foso?</b> (2 ideas).','Guarda tu respuesta: la revisamos en la Misión 5.'],min:1,
+ model:'Pistas: ¿cómo llegaban los enemigos hasta el muro? ¿y si querían cavar un túnel?'});
+
+/* M1 */
+add({m:'m1',t:'learn',title:'Roma se tambalea',html:split(pills([
+ ['⛓️','Roma vivía del trabajo de <b>esclavos</b>, sobre todo prisioneros de guerra.'],
+ ['🛑','Cuando Roma dejó de ganar guerras, llegaron menos esclavos y salían caros.'],
+ ['💸','Los impuestos subieron y el ejército se debilitó.'],
+ ['🪓','Pueblos germanos (visigodos, vándalos, francos…) entraron al imperio.'],
+ ['📅','En el año <b>476</b> cae el último emperador de Occidente: empieza la <b>Edad Media</b> (476–1453).']
+]),fig(romaSVG(),'El sol se pone sobre el mundo romano'))});
+add({m:'m1',t:'learn',title:'Del esclavo al siervo',html:`<div class="duo"><div class="card wine"><h3>⛓️ Esclavo</h3>${ul(['Era <b>propiedad</b> de su amo.','Se podía comprar y vender.','No tenía derechos.'])}</div><div class="arr">➜</div><div class="card alt"><h3>🌾 Siervo</h3>${ul(['Vivía en las tierras de un <b>señor</b>.','No podía irse, pero no lo vendían como cosa.','Tenía casa y una parcela; pagaba con trabajo y cosecha.'])}</div></div><div class="panel dato">💡 <b>¿Por qué convenía al señor?</b> Mantener a una familia de siervos salía más barato que comprar esclavos. Y el siervo recibía <b>protección</b>.</div><div class="panel warn">⚠️ Ninguno de los dos era realmente libre.</div>`});
+add({m:'m1',t:'order',title:'Pon la historia en orden',
+ items:[['Roma conquista tierras y tiene muchos esclavos','Paso 1'],['Las conquistas se frenan y faltan esclavos','Paso 2'],['Pueblos germanos entran al imperio','Paso 3'],['En 476 cae Roma de Occidente','Paso 4'],['Los campesinos pasan a vivir como siervos de un señor','Paso 5']]});
+add({m:'m1',t:'note',title:'Cuaderno: esclavo vs siervo',
+ tasks:['Dibuja una tabla de 2 columnas: <b>Esclavo | Siervo</b>.','Escribe <b>2 diferencias</b> y <b>1 parecido</b>.','Termina la frase: «Los señores prefirieron siervos porque…»'],min:4,
+ model:'Diferencias: el esclavo era propiedad y se vendía; el siervo estaba atado a la tierra y tenía parcela. Parecido: ninguno era libre. «…porque salían más baratos de mantener y protegían la tierra trabajando».'});
+
+/* M2 */
+add({m:'m2',t:'learn',title:'Los reinos germanos',html:split(pills([
+ ['🗺️','Cuando Roma cayó, los pueblos germanos formaron <b>reinos</b> en sus tierras.'],
+ ['🛡️','El rey era sobre todo un <b>jefe de guerra</b>: protegía a su pueblo y repartía el botín.'],
+ ['✝️','Muchos reyes se hicieron cristianos para ser aceptados (Clodoveo, hacia el año 496).'],
+ ['⚖️','Mezclaron las leyes germanas con las romanas.']
+]),`<div class="art kingdoms"><div><b>Francos</b>Galia (hoy Francia)</div><div><b>Visigodos</b>Hispania (hoy España)</div><div><b>Ostrogodos</b>Italia</div><div><b>Anglosajones</b>Britania</div></div>`)});
+add({m:'m2',t:'learn',title:'Cómo se organizaba un reino',html:split(`<p style="font-size:1.1em;margin:.2em 0 .5em">El rey no podía gobernar todo solo. Entregaba <b>tierras (feudos)</b> a los nobles y ellos le daban <b>fidelidad y soldados</b>.</p><div class="panel warn">⚠️ Si los nobles se volvían más fuertes que el rey, ¡el reino se debilitaba!</div><div class="panel mc">⛪ <b>La Iglesia</b> también tenía poder: sus obispos aconsejaban al rey, escribían documentos y educaban.</div>`,`<div class="art org"><div class="n n1">👑 Rey</div><div class="ar">⬇ da tierras · recibe fidelidad</div><div class="n n2">🏰 Duques y condes</div><div class="ar">⬇ mandan soldados</div><div class="n n3">⚔️ Caballeros</div><div class="ar">⬇ protegen</div><div class="n n4">🌾 Pueblo</div></div>`)});
+add({m:'m2',t:'match',title:'¿Quién manda aquí?',
+ hint:'Pasa a la pantalla: toca un cargo y luego el lugar donde manda (o arrástralo).',
+ targets:[{n:1,label:'Reino (todo el país)'},{n:2,label:'Ducado (provincia grande)'},{n:3,label:'Condado (zona más pequeña)'},{n:4,label:'Marca (tierra de frontera)'},{n:5,label:'Diócesis (territorio de la Iglesia)'},{n:6,label:'Feudo (tierras de un noble)'}],
+ chips:['Rey','Duque','Conde','Marqués','Obispo','Señor feudal'],cols:2});
+add({m:'m2',t:'note',title:'Cuaderno: la escalera del poder',
+ tasks:['Dibuja la escalera del reino: <b>Rey → nobles → caballeros → pueblo</b>.','Con flechas, anota <b>qué da cada uno</b> (tierra, protección, soldados, trabajo).','Completa: «El rey necesitaba a los nobles porque…»'],min:4,
+ model:'El rey da tierra → el noble da soldados y fidelidad → el caballero protege → el pueblo trabaja. «…porque no podía defender ni gobernar todo el reino él solo».'});
+
+/* M3 */
+add({m:'m3',t:'learn',title:'El gran rey de los francos',html:`<div class="tl"><div><b>496</b>Clodoveo se bautiza</div><div><b>732</b>Carlos Martel frena en Poitiers a ejércitos musulmanes</div><div><b>768</b>Carlomagno se vuelve rey</div><div><b>800</b>El papa León III lo corona emperador</div><div><b>814</b>Muere en Aquisgrán</div></div>`+pills([
+ ['👑','<b>Carlomagno</b> («Carlos el Grande») unió gran parte de Europa occidental.'],
+ ['🗺️','Su imperio abarcaba casi lo que hoy es Francia, Alemania y el norte de Italia.'],
+ ['🏛️','Su capital fue <b>Aquisgrán</b>. Se creía heredero de los emperadores romanos.']])});
+add({m:'m3',t:'learn',title:'Cómo gobernaba Carlomagno',html:split(pills([
+ ['🏘️','Dividió el imperio en <b>condados</b>, cada uno con un conde.'],
+ ['🛡️','En las fronteras puso <b>marcas</b>, defendidas por marqueses.'],
+ ['🕵️','Los <b>missi dominici</b> eran inspectores que vigilaban a los condes.'],
+ ['📚','Creó escuelas en el palacio y copias de libros con una letra más clara.']
+]),`<div class="panel warn" style="margin-top:0"><h3 style="color:var(--near)">⚠️ ¡Ojo con lo que pasó después!</h3><p style="margin:.3em 0">En <b>843</b> (Tratado de Verdún) sus nietos dividieron el imperio en tres.</p><p style="margin:.3em 0">Con reyes más débiles, los <b>condes y señores locales</b> ganaron poder… y el <b>feudalismo</b> se hizo fuerte.</p></div>`)});
+add({m:'m3',t:'sort',title:'¿Carlomagno o después de él?',buckets:['👑 En tiempos de Carlomagno','🧩 Después de su muerte'],colors:['#A86A00','#46596B'],
+ items:[['Se coronó emperador en el año 800',0],['Creó escuelas en el palacio',0],['Envió inspectores (missi dominici)',0],['El imperio se dividió en tres (Verdún, 843)',1],['Los condes se volvieron muy poderosos',1],['Los campesinos buscaron protección en señores locales',1]]});
+add({m:'m3',t:'note',title:'Cuaderno: ficha de Carlomagno',
+ tasks:['Haz una ficha: <b>nombre, años, capital</b>.','Escribe <b>3 logros</b> de su gobierno.','Anota <b>1 problema</b> que quedó tras su muerte.'],min:4,
+ model:'Carlomagno (768–814), capital Aquisgrán. Logros: unió Europa occidental, creó condados y marcas, impulsó escuelas. Problema: el imperio se dividió en 843 y los señores locales ganaron poder.'});
+
+/* M4 */
+add({m:'m4',t:'learn',title:'El trato feudal',html:`<div class="duo"><div class="card alt"><h3>🏰 El señor da</h3>${ul(['🏞️ Un <b>feudo</b> (tierra)','🛡️ Protección','⚖️ Justicia'])}</div><div class="arr">⇄</div><div class="card alt"><h3>🤝 El vasallo da</h3>${ul(['🤝 <b>Fidelidad</b>','⚔️ Soldados para la guerra','💰 Ayuda y consejo'])}</div></div><div class="panel mc">🙏 <b>Ceremonia:</b> de rodillas, con las manos entre las del señor, el vasallo juraba ser fiel. ¡Era una promesa muy seria!</div><div class="panel dato">📌 <b>Feudalismo</b> = sistema basado en <b>feudos</b> y promesas de lealtad (sobre todo siglos IX–XIII).</div>`});
+add({m:'m4',t:'learn',title:'Tres grupos, un orden',html:split(`<div class="pyr"><div class="t t1">👑 Rey</div><div class="r2"><div class="t t2a">⛪ Clero<small>los que rezan</small></div><div class="t t2b">⚔️ Nobles y caballeros<small>los que luchan</small></div></div><div class="t t3">🌾 Campesinos y siervos<small>los que trabajan · la gran mayoría</small></div></div><p class="note" style="margin-top:.5em">Casi nadie cambiaba de grupo: se nacía en uno y ahí se quedaba.</p>`,pills([['📆','El siervo trabajaba varios días a la semana en las tierras del <b>señor</b> (corvea).'],['⛪','Daba a la Iglesia una décima parte de su cosecha: el <b>diezmo</b>.'],['🌾','Pagaba por usar el molino y el horno del señor.']]))});
+add({m:'m4',t:'sort',title:'¿A qué grupo pertenece?',buckets:['⛪ Los que rezan','⚔️ Los que luchan','🌾 Los que trabajan'],colors:['#8E6BB8','#B5483A','#2E7D32'],
+ items:[['Obispo',0],['Monje que copia libros',0],['Sacerdote que da misa',0],['Caballero entrenando',1],['Conde',1],['Señor del castillo',1],['Campesino sembrando trigo',2],['Siervo que entrega el diezmo',2],['Herrero de la aldea',2]]});
+add({m:'m4',t:'note',title:'Cuaderno: la pirámide feudal',
+ tasks:['Dibuja la pirámide con el <b>Rey</b> y los <b>3 grupos</b>.','Escribe <b>1 deber y 1 derecho</b> de cada grupo.','Responde: «¿Te habría gustado ser siervo? ¿Por qué?»'],min:5,
+ model:'Ej.: el siervo debía trabajar la tierra del señor (deber) y tenía derecho a su protección. El caballero debía luchar por su señor y recibía tierras. El clero debía rezar y enseñar y recibía el diezmo.'});
+add({m:'ra',t:'quiz',title:'Reto relámpago 1',Q:[
+ ['¿En qué año cae el último emperador romano de Occidente?',['476','800','1453'],0,'Ese año marca el inicio de la Edad Media.'],
+ ['¿Por qué los señores prefirieron siervos?',['Salían más baratos y trabajaban la tierra del señor','Eran dueños de todo el feudo y no pagaban nada','Ya no quedaba ningún esclavo en el mundo'],0,'Una familia de siervos costaba menos que comprar esclavos y, además, recibía protección.'],
+ ['En el trato feudal, ¿qué recibía el vasallo?',['Un feudo y protección','Un sueldo en oro','El título de emperador'],0,'El vasallo recibía tierra y protección; él daba fidelidad y soldados.'],
+ ['¿Quién fue coronado emperador por el papa León III en el año 800?',['Clodoveo','Carlomagno','Carlos Martel'],1,'Carlomagno fue coronado en Roma el día de Navidad del año 800.']]});
+
+/* M5 */
+add({m:'m5',t:'learn',title:'¿Por qué nacieron los castillos?',html:split(pills([
+ ['⚠️','En los siglos IX–X atacaban los <b>vikingos, magiares y sarracenos</b>.'],
+ ['⚔️','Además, los señores peleaban entre sí.'],
+ ['🏗️','Al inicio eran de <b>madera</b>, sobre una colina. Luego se hicieron de <b>piedra</b>.'],
+ ['🏰','Era la casa del señor, su defensa y el centro de su poder. La gente de la aldea se refugiaba adentro.']
+]),fig(castleArt('none'),'Un castillo con foso de agua'))});
+add({m:'m5',t:'hot',title:'Explora el castillo'});
+add({m:'m5',t:'match',title:'Rotula el castillo',art:true,hint:'Toca un nombre y luego el número de la parte (o arrástralo).',
+ targets:PARTS.map(p=>({n:p.n,label:''})),chips:PARTS.map(p=>p.name),cols:2});
+add({m:'m5',t:'learn',title:'Castillo o fortaleza',html:split(`<div class="duo"><div class="card"><h3>🏰 Castillo</h3>${ul(['Casa <b>fortificada</b> de un señor.','Con sala, cocina y capilla.','Vivían el señor, su familia y sus sirvientes.'])}</div><div class="arr" style="font-size:1.3em">vs</div><div class="card red"><h3>🛡️ Fortaleza</h3>${ul(['Obra <b>militar</b> para defender un lugar.','Murallas gruesas y torres de vigilancia.','Vivían soldados (la guarnición).'])}</div></div><div class="panel dato">🇪🇨 <b>Y en Ecuador:</b> en el norte hay fortalezas de piedra llamadas <b>pucarás</b> (Pambamarca, cerca de Cayambe), hechas para vigilar y defender el territorio.</div>`,fig(fortressSVG(),'Fortaleza con torre de vigilancia y fuego de alarma')+`<div class="panel warn" style="margin-top:.5em">⏳ <b>Asedio:</b> rodear el castillo y esperar a que se acabara la comida.</div>`,'')});
+add({m:'m5',t:'note',title:'Cuaderno: diseña tu castillo',
+ tasks:['Dibuja un castillo con <b>foso</b>.','Rotula <b>5 partes</b>: muralla, almenas, torre del homenaje, puente levadizo y foso.','Resuelve el misterio: «El foso con agua servía para…» (2 razones).'],min:6,
+ model:'El foso dificultaba acercar torres de asedio y arietes, impedía cavar túneles bajo el muro y obligaba a cruzar por el puente, un solo punto fácil de vigilar.'});
+add({m:'rb',t:'quiz',title:'Reto relámpago 2',Q:[
+ ['¿Para qué servía el foso con agua?',['Para que los soldados pescaran y se alimentaran','Para impedir que los atacantes se acercaran al muro o cavaran túneles','Para que el señor y su familia se bañaran'],1,'El foso protegía el muro: no dejaba acercar torres de asedio ni cavar túneles.'],
+ ['¿Qué es el rastrillo de un castillo?',['Una herramienta del campesino','Una reja pesada que bajaba para cerrar la puerta','Un tipo de flecha'],1,'El rastrillo bajaba en segundos y cerraba la entrada.'],
+ ['¿Cuál es la diferencia principal entre castillo y fortaleza?',['El castillo es casa fortificada de un señor; la fortaleza es obra militar','El castillo siempre es de madera y la fortaleza de piedra','La fortaleza es la casa del señor y el castillo es solo para soldados'],0,'En la fortaleza vivían soldados; en el castillo, el señor y su familia.']]});
+
+/* M6 */
+add({m:'m6',t:'learn',title:'Roma no cayó entera',html:split(pills([
+ ['🌅','En 395 el imperio romano se dividió en <b>Occidente</b> y <b>Oriente</b>.'],
+ ['🏙️','La capital de Oriente era <b>Constantinopla</b> (hoy Estambul), entre Europa y Asia: ¡punto clave para el comercio!'],
+ ['🗣️','Hablaban <b>griego</b> y eran cristianos ortodoxos.'],
+ ['📅','Occidente cayó en 476; Oriente resistió <b>hasta 1453</b>, cuando la tomaron los turcos otomanos.']
+]),fig(hagiaSVG(),'Santa Sofía, la gran iglesia de Constantinopla'))});
+add({m:'m6',t:'learn',title:'Justiniano, Teodora y un imperio fuerte',html:split(pills([
+ ['📜','<b>Justiniano</b> (527–565) reunió las leyes romanas en un código que inspiró leyes de muchos países.'],
+ ['⛪','Mandó construir <b>Santa Sofía</b>, con una cúpula gigante (537).'],
+ ['👸','La emperatriz <b>Teodora</b> tuvo gran influencia en el gobierno.'],
+ ['🧱','Enormes <b>murallas</b> protegieron la capital durante siglos.'],
+ ['🔥','El <b>fuego griego</b> era un arma que ardía incluso sobre el agua.']
+]),`<div class="panel mc" style="margin-top:0"><h3 style="color:var(--mc)">¿Qué lo hacía distinto?</h3><p style="margin:.3em 0">En Occidente mandaban reyes y señores. En Bizancio había <b>un emperador con mucho poder</b>, grandes ciudades y comercio por la Ruta de la Seda.</p></div>`)});
+add({m:'m6',t:'sort',title:'¿Occidente u Oriente?',buckets:['🌍 Occidente (reinos y feudos)','🌅 Oriente (Bizancio)'],colors:['#2556A8','#6A2C91'],
+ items:[['Se usaba el latín',0],['Se usaba el griego',1],['Poder repartido entre reyes y señores',0],['Un emperador con mucho poder',1],['Capital: Constantinopla',1],['Muchos castillos y feudos',0],['Código de Justiniano',1],['Carlomagno es coronado emperador',0]]});
+add({m:'m6',t:'note',title:'Cuaderno: postal desde Constantinopla',
+ tasks:['Escribe una <b>postal de 4 líneas</b> contando lo que ves: Santa Sofía, barcos, comercio.','Explica en 1 frase: <b>¿por qué Oriente duró más que Occidente?</b>'],min:4,
+ model:'Duró más porque tenía un emperador fuerte, ciudades ricas por el comercio y una capital muy bien defendida con murallas.'});
+
+/* M7 */
+add({m:'m7',t:'learn',title:'El llamado de 1095',html:split(pills([
+ ['🆘','El emperador bizantino Alejo I pidió ayuda: los <b>turcos selyúcidas</b> avanzaban.'],
+ ['📣','El papa <b>Urbano II</b> habló en Clermont (1095) e invitó a ir a Jerusalén.'],
+ ['✝️','Quienes iban llevaban una cruz en la ropa: los <b>cruzados</b>.'],
+ ['🕋','Jerusalén es ciudad sagrada para <b>cristianos, judíos y musulmanes</b>.']
+]),`<div class="panel dato" style="margin-top:0"><h3 style="color:#A86A00">📌 Cruzada</h3><p style="margin:.3em 0">Expedición militar y religiosa (siglos XI–XIII). Hubo unas <b>ocho</b> principales, entre 1096 y 1291.</p></div><div class="panel warn">🤝 Hubo sufrimiento en <b>todos</b> los bandos.</div>`)});
+add({m:'m7',t:'learn',title:'¿Por qué fue tanta gente?',html:`<div class="grid4"><div class="card red"><h3>✝️ Fe</h3><p style="margin:0">Viajar a los lugares santos y obtener el perdón prometido.</p></div><div class="card gold"><h3>🏞️ Tierras</h3><p style="margin:0">Los hijos menores de los nobles no heredaban y buscaban fortuna.</p></div><div class="card blue"><h3>💰 Comercio</h3><p style="margin:0">Venecia y Génova ganaron barcos y negocios llevando a los ejércitos.</p></div><div class="card alt"><h3>🧭 Otra vida</h3><p style="margin:0">Algunos campesinos esperaban escapar de la servidumbre.</p></div></div>`});
+add({m:'m7',t:'order',title:'Línea del tiempo de las cruzadas',
+ items:[['El papa Urbano II llama a la primera cruzada en Clermont','1095'],['Los cruzados conquistan Jerusalén','1099'],['Saladino recupera Jerusalén','1187'],['La 4.ª cruzada saquea Constantinopla','1204'],['Cae Acre, último bastión cruzado','1291']]});
+add({m:'m7',t:'sort',title:'¿Qué cambió después?',buckets:['📈 Creció o mejoró','📉 Se debilitó o empeoró'],colors:['#2E7D32','#C0302B'],
+ items:[['El comercio entre Europa y Oriente',0],['Las ciudades y los mercaderes',0],['Productos nuevos: especias, azúcar y telas',0],['Conocimientos de la ciencia árabe llegan a Europa',0],['El poder de los reyes',0],['El poder de los señores feudales',1],['La confianza entre cristianos, musulmanes y bizantinos',1],['El Imperio bizantino',1]]});
+add({m:'m7',t:'note',title:'Cuaderno: diario de un viajero',
+ tasks:['Elige: <b>campesino, caballero, mercader veneciano o peregrina</b>.','Escribe <b>4 líneas</b> de tu diario: ¿por qué viajas?, ¿qué peligro enfrentas?, ¿qué traerás a casa?','Anota 1 frase sobre cómo sufrieron las personas de <b>todos</b> los bandos.'],min:6,
+ model:'Soy un mercader veneciano: viajo para vender telas y comprar especias. Temo a las tormentas y a los asaltos. Traeré azúcar y noticias. Las guerras dejaron muertos, hambre y miedo en todos los pueblos.'});
+
+/* cierre */
+add({m:'fin',t:'quiz',title:'Superquiz final',Q:[
+ ['La Edad Media va, aproximadamente, de…',['476 a 1453','1453 a 1789','30 a. C. a 476'],0,'Desde la caída de Roma de Occidente hasta la caída de Constantinopla.'],
+ ['¿Por qué el rey repartía tierras (feudos) a los nobles?',['Para ganar su fidelidad y soldados','Porque no sabía usar la tierra','Para pagar a los esclavos'],0,'Tierra a cambio de fidelidad y ayuda militar.'],
+ ['¿Qué pasó tras la muerte de Carlomagno?',['El imperio se dividió y los señores locales ganaron poder','El imperio creció al doble con sus hijos','Los vikingos se convirtieron en emperadores'],0,'Verdún (843) dividió el imperio en tres.'],
+ ['«Los que rezan, los que luchan y los que trabajan» son…',['Los tres grupos de la sociedad feudal','Los tres reinos germanos','Las tres partes de un castillo'],0,'Clero, nobles y caballeros, y campesinos.'],
+ ['¿Qué parte del castillo era la última defensa y casa del señor?',['Torre del homenaje','Foso','Rastrillo'],0,'Era la torre más alta y fuerte.'],
+ ['¿Cuál era la capital del Imperio bizantino?',['Roma','Constantinopla','Aquisgrán'],1,'Constantinopla, hoy Estambul.'],
+ ['¿Qué hizo Justiniano con las leyes?',['Reunió y ordenó las leyes romanas','Las eliminó para mandar solo','Copió las leyes de los vikingos'],0,'Su código inspiró muchas leyes posteriores.'],
+ ['¿Qué llamado hizo el papa Urbano II en 1095?',['Ir a Jerusalén en una cruzada','Construir castillos de piedra','Terminar con los siervos'],0,'Fue en Clermont.'],
+ ['¿Qué consecuencia tuvieron las cruzadas en Europa?',['Revivió el comercio y crecieron las ciudades','Desaparecieron los reyes','Se acabó el cristianismo'],0,'El comercio por el Mediterráneo se reactivó.'],
+ ['¿Qué ciudad saqueó la 4.ª cruzada en 1204?',['Constantinopla','Aquisgrán','Poitiers'],0,'Cristianos atacaron una ciudad cristiana.']]});
+add({m:'fin',t:'note',title:'Ticket de salida (cuaderno)',
+ tasks:['Escribe <b>3 cosas</b> que aprendiste hoy.','Anota <b>1 duda</b> que te quedó.','Une con flechas: <b>caída de Roma → feudalismo → cruzadas → comercio</b> y explica cada flecha en 1 línea.'],min:5,
+ model:'Roma cae → faltan esclavos y nacen los siervos y señores (feudalismo) → los nobles y reyes van a las cruzadas → se reactiva el comercio y crecen las ciudades.'});
+add({m:'fin',t:'final'});
+
+/* ===== construcción ===== */
+const pasos=$('#pasos');
+S.forEach((d,i)=>{
+ const m=MS[d.m],sec=h('section','paso'+(d.t==='cover'?' cover':''));sec.id='p'+(i+1);
+ if(d.t==='cover'){
+  sec.innerHTML=`<div class="sp2"><div><div class="em">🏛️ 👑 🏰 ⚔️</div><h1>Misión<br>Edad Media</h1><div class="sub">De la caída de Roma a las cruzadas</div><p class="meta">8.º EGB · Estudios Sociales · Clase interactiva</p><button class="btn" id="go1">¡Comenzar la misión! →</button></div><div>${fig(castleArt('none'))}</div></div>`;
+  pasos.appendChild(sec);return}
+ const head=`<header class="sh"><span class="tag">${m.e} ${m.t?('Misión '+m.n.match(/\d/)[0]):m.n}</span><h2>${d.title||''}</h2></header>`;
+ sec.innerHTML=head+'<div class="sb"></div>';pasos.appendChild(sec);
+ const sb=$('.sb',sec),id='s'+i;
+ if(d.t==='learn')sb.innerHTML=d.html;
+ else if(d.t==='menu'){sb.innerHTML='<div class="menu">'+menuCards()+'</div><p class="note" style="margin-top:.5em">Toca una misión para ir directo. Cada color tiene un significado: ¡lo usaremos para recordar!</p>'}
+ else if(d.t==='order')orderW(sb,id,d.items);
+ else if(d.t==='sort')sortW(sb,id,d);
+ else if(d.t==='match')matchW(sb,id,d.art?Object.assign({},d,{art:fig(castleArt('nums'))}):d);
+ else if(d.t==='hot')hotW(sb);
+ else if(d.t==='quiz')quizW(sb,id,d.Q);
+ else if(d.t==='note')noteW(sb,d);
+ else if(d.t==='final')sb.innerHTML=`<div class="fin"><div class="big">🏆</div><h2 style="font-size:2.2em;color:var(--mc)">¡Misión cumplida!</h2><div class="score"><span id="fs1">0</span> ⭐ de <span id="fs2">0</span></div><div class="lvl" id="lvl"></div><p style="font-size:1.15em;margin:.4em 0">Siguiente misión: <b>Humanismo y Renacimiento</b>. ¿Por qué cambió la forma de pensar de Europa después de las cruzadas y del comercio?</p><div class="row" style="justify-content:center"><button class="btn" id="tomap">🗺️ Volver al mapa</button></div></div>`;
+});
+function menuCards(){return MENU.map((k,i)=>{const m=MS[k];return `<button class="mcard" data-m="${k}" style="--c:${m.c}"><div class="n">${m.e} ${i+1}</div><h3>${m.t}</h3><p><b>${m.col}:</b> ${m.why}</p></button>`}).join('')+`<div class="mcard cu" style="--c:#F58A24;cursor:default"><div class="n">📓</div><h3>Cuaderno</h3><p><b>Naranja:</b> creatividad y ganas de escribir. ¡Saca el cuaderno!</p></div>`}
+function noteW(sb,d){
+ const body=`<div class="ncard"><span class="nbadge">${d.hook?'🕵️ ANOTA TU IDEA':'📓 EN TU CUADERNO'}</span>${d.lead?`<p style="font-size:1.2em;margin:.2em 0 .4em">${d.lead}</p>`:''}<ol class="tasks">${d.tasks.map(t=>`<li><span>${t}</span></li>`).join('')}</ol><div class="row"><button class="btn org tm"></button><button class="btn ghost md">${d.hook?'Pista (docente)':'Ver ejemplo (docente)'}</button></div><div class="mdl" hidden><b>${d.hook?'Pista:':'Ejemplo:'}</b> ${d.model}</div></div>`;
+ sb.innerHTML=d.art?`<div class="split wideart"><div>${body}</div><div>${d.art}</div></div>`:body;
+ $$('.tasks li',sb).forEach(li=>li.onclick=()=>li.classList.toggle('dn'));
+ $('.md',sb).onclick=()=>{$('.mdl',sb).hidden=!$('.mdl',sb).hidden};
+ const btn=$('.tm',sb);let t=d.min*60,iv=null;const f=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');btn.textContent='⏱ '+f(t);
+ btn.onclick=()=>{if(iv){clearInterval(iv);iv=null;btn.textContent='⏱ '+f(t)+' · pausa';return}if(t<=0)t=d.min*60;btn.textContent='⏱ '+f(t);
+  iv=setInterval(()=>{t--;btn.textContent='⏱ '+f(t);if(t<=0){clearInterval(iv);iv=null;btn.textContent='⏰ ¡Tiempo! Termina tu frase'}},1000)};
+}
+function orderW(host,id,items){
+ maxPts+=items.length;let nxt=0,err=0;
+ host.innerHTML='<p class="hint">Toca los hechos en el orden correcto: del más antiguo al más reciente.</p><div class="pool"></div><ol class="line"></ol><div class="row act"><button class="btn ghost rst">Reiniciar</button><span class="sc"></span></div>';
+ const pool=$('.pool',host),line=$('.line',host),sc=$('.sc',host);
+ function start(){nxt=0;err=0;pool.innerHTML='';line.innerHTML='';sc.textContent='';
+  shuffle(items.map((_,i)=>i)).forEach(i=>{const b=h('button','chip',items[i][0]);
+   b.onclick=()=>{if(i===nxt){b.remove();line.appendChild(h('li','',`<b>${items[i][1]}</b><span>${items[i][0]}</span>`));nxt++;
+     if(nxt===items.length){const s=Math.max(0,items.length-err);award(id,s);sc.textContent=err?`⭐ ¡Línea completa! Errores: ${err}`:'⭐ ¡Línea perfecta!'}}
+    else{err++;b.classList.add('no','shake');setTimeout(()=>b.classList.remove('no','shake'),600)}};pool.appendChild(b)})}
+ $('.rst',host).onclick=start;start();
+}
+function sortW(host,id,o){
+ const I=o.items,B=o.buckets,n=I.length;maxPts+=n;
+ const place=Array(n).fill(-1);let sel=-1,drag=-1,marks=null;const order=shuffle(I.map((_,i)=>i));
+ host.innerHTML=`<p class="hint">${o.hint||'Pasa a la pantalla: toca una pieza y luego su grupo (o arrástrala). Los demás anotan en el cuaderno.'}</p><div class="pool"></div><div class="bks" style="--cols:${o.cols||B.length}"></div><div class="row act"><button class="btn chk">Revisar</button><button class="btn ghost rst">Reiniciar</button><span class="sc"></span></div>`;
+ const pool=$('.pool',host),bks=$('.bks',host),sc=$('.sc',host);
+ const bEls=B.map((t,j)=>{const d=h('div','bk',`<h3>${t}</h3><div class="in"></div>`);if(o.colors)d.style.setProperty('--bc',o.colors[j]);bks.appendChild(d);
+  d.onclick=()=>{if(sel>=0){place[sel]=j;sel=-1;marks=null;paint()}};
+  d.ondragover=e=>e.preventDefault();d.ondrop=e=>{e.preventDefault();if(drag>=0){place[drag]=j;drag=-1;sel=-1;marks=null;paint()}};return d});
+ pool.onclick=e=>{if(e.target===pool&&sel>=0){place[sel]=-1;sel=-1;marks=null;paint()}};
+ pool.ondragover=e=>e.preventDefault();pool.ondrop=e=>{e.preventDefault();if(drag>=0){place[drag]=-1;drag=-1;marks=null;paint()}};
+ function chip(i){const b=h('button','chip',I[i][0]);b.draggable=true;if(sel===i)b.classList.add('sel');if(marks&&marks[i]!==null)b.classList.add(marks[i]?'ok':'no');
+  b.onclick=e=>{e.stopPropagation();if(sel>=0&&sel!==i&&place[i]>=0){place[sel]=place[i];sel=-1;marks=null;paint();return}sel=(sel===i?-1:i);paint()};
+  b.ondragstart=e=>{drag=i;sel=i;try{e.dataTransfer.setData('text/plain',String(i))}catch(_){}};b.ondragend=()=>{drag=-1};return b}
+ function paint(){pool.innerHTML='';bEls.forEach(d=>{$('.in',d).innerHTML='';d.classList.toggle('target',sel>=0)});
+  order.forEach(i=>{if(place[i]<0)pool.appendChild(chip(i))});I.forEach((_,i)=>{if(place[i]>=0)$('.in',bEls[place[i]]).appendChild(chip(i))});
+  if(!pool.children.length)pool.innerHTML='<span class="note">¡Todas colocadas! Toca «Revisar».</span>'}
+ $('.chk',host).onclick=()=>{marks=I.map((x,i)=>place[i]<0?null:place[i]===x[1]);const c=marks.filter(m=>m===true).length,un=place.filter(p=>p<0).length;paint();
+  sc.textContent=un?`Faltan ${un} piezas por ubicar`:(c===n?`⭐ ¡Perfecto! ${c} de ${n}`:`⭐ ${c} de ${n}. Las naranjas pueden mejorar: muévelas y revisa de nuevo.`);if(!un)award(id,c)};
+ $('.rst',host).onclick=()=>{place.fill(-1);sel=-1;marks=null;sc.textContent='';paint()};
+ paint();
+}
+function matchW(host,id,o){
+ const T=o.targets,C=o.chips,n=T.length;maxPts+=n;const slot=Array(n).fill(-1);let sel=-1,drag=-1,marks=null;const order=shuffle(C.map((_,i)=>i));
+ host.innerHTML=`<div class="mg${o.art?' with':''}">${o.art||''}<div class="mr"><p class="hint">${o.hint||''}</p><div class="pool"></div><div class="slots" style="--cols:${o.cols||1}"></div><div class="row act"><button class="btn chk">Revisar</button><button class="btn ghost rst">Reiniciar</button></div><div class="sc" style="margin-top:.4em"></div></div></div>`;
+ const pool=$('.pool',host),slots=$('.slots',host),sc=$('.sc',host);
+ const put=(c,k)=>{for(let j=0;j<n;j++)if(slot[j]===c)slot[j]=-1;if(k>=0)slot[k]=c;sel=-1;drag=-1;marks=null;paint()};
+ const sEls=T.map((t,k)=>{const d=h('div','slot',`<span class="sn">${t.n}</span>${t.label?`<span class="sl">${t.label}</span>`:''}<span class="dr"></span>`);slots.appendChild(d);
+  d.onclick=()=>{if(sel>=0)put(sel,k);else if(slot[k]>=0){slot[k]=-1;marks=null;paint()}};
+  d.ondragover=e=>e.preventDefault();d.ondrop=e=>{e.preventDefault();if(drag>=0)put(drag,k)};return d});
+ pool.onclick=e=>{if(e.target===pool&&sel>=0)put(sel,-1)};pool.ondragover=e=>e.preventDefault();pool.ondrop=e=>{e.preventDefault();if(drag>=0)put(drag,-1)};
+ function chip(c){const b=h('button','chip',C[c]);b.draggable=true;if(sel===c)b.classList.add('sel');
+  b.onclick=e=>{e.stopPropagation();if(sel>=0&&sel!==c&&slot.includes(c)){put(sel,slot.indexOf(c));return}sel=(sel===c?-1:c);paint()};b.ondragstart=e=>{drag=c;sel=c;try{e.dataTransfer.setData('text/plain',String(c))}catch(_){}};b.ondragend=()=>{drag=-1};return b}
+ function paint(){pool.innerHTML='';sEls.forEach((d,k)=>{$('.dr',d).innerHTML='';d.classList.toggle('target',sel>=0&&slot[k]<0);d.classList.remove('ok','no');if(marks&&slot[k]>=0)d.classList.add(marks[k]?'ok':'no')});
+  order.forEach(c=>{if(!slot.includes(c))pool.appendChild(chip(c))});slot.forEach((c,k)=>{if(c>=0)$('.dr',sEls[k]).appendChild(chip(c))});
+  if(!pool.children.length)pool.innerHTML='<span class="note">¡Todo colocado! Toca «Revisar».</span>'}
+ $('.chk',host).onclick=()=>{marks=slot.map((c,k)=>c===k);const ok=marks.filter(Boolean).length,un=slot.filter(c=>c<0).length;paint();
+  sc.textContent=un?`Faltan ${un} por ubicar`:(ok===n?`⭐ ¡Perfecto! ${ok} de ${n}`:`⭐ ${ok} de ${n}. Las naranjas pueden mejorar: cámbialas y revisa otra vez.`);if(!un)award(id,ok)};
+ $('.rst',host).onclick=()=>{slot.fill(-1);sel=-1;marks=null;sc.textContent='';paint()};paint();
+}
+function hotW(host){
+ host.innerHTML=`<div class="split" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)"><figure class="art">${castleArt('pins')}</figure><div><div class="info"><h3>👆 Toca un número</h3><p>Descubre para qué servía cada parte. ¡Fíjate en el <b>foso</b>!</p></div><div class="prog">Partes descubiertas: <span class="pc">0</span> de ${PARTS.length}</div></div></div>`;
+ const seen=new Set();
+ $$('.pin',host).forEach(b=>b.onclick=()=>{const p=PARTS[b.dataset.n-1];seen.add(p.n);$$('.pin',host).forEach(x=>x.classList.remove('on'));b.classList.add('on','seen');
+  $('.info',host).innerHTML=`<h3>${p.n}. ${p.name}</h3><p>${p.t}</p>`;$('.pc',host).textContent=seen.size;if(seen.size===PARTS.length)$('.prog',host).innerHTML='🎉 <b>¡Explorador completo!</b> Vuelve a leer tu idea sobre el foso.'});
+}
+function quizW(host,id,Q){
+ maxPts+=Q.length;let i=0,ok=0,ans=false;
+ function base(){i=0;ok=0;host.innerHTML='<div class="qhead"><span class="qn"></span><span class="note">✏️ Primero anota tu letra en el cuaderno. Luego toca.</span></div><div class="qt"></div><div class="qo"></div><div class="qf" hidden></div><div class="row act"><button class="btn nx" hidden>Siguiente →</button></div>';$('.nx',host).onclick=next;load()}
+ function load(){const q=Q[i];ans=false;$('.qn',host).textContent=`Pregunta ${i+1} de ${Q.length}`;$('.qt',host).textContent=q[0];const o=$('.qo',host);o.innerHTML='';$('.qf',host).hidden=true;$('.nx',host).hidden=true;
+  shuffle(q[1].map((t,k)=>[t,k])).forEach(([t,k],pos)=>{const b=h('button','op',`<b>${'ABC'[pos]}</b><span>${t}</span>`);b.dataset.k=k;
+   b.onclick=()=>{if(ans)return;ans=true;const good=k===q[2];if(good){ok++;award(id,ok)}
+    $$('.op',o).forEach(x=>x.classList.add(+x.dataset.k===q[2]?'right':(x===b?'wrong':'x')));
+    const f=$('.qf',host);f.hidden=false;f.innerHTML=`<b>${good?'¡Muy bien! ⭐':'Casi… 💡'}</b> ${q[3]}`;const nx=$('.nx',host);nx.hidden=false;nx.textContent=i<Q.length-1?'Siguiente →':'Ver resultado'};o.appendChild(b)})}
+ function next(){if(i<Q.length-1){i++;load();return}
+  const r=ok===Q.length?'¡Perfecto! 🎉':ok>=Q.length*0.6?'¡Muy bien! Repasa lo que fallaste.':'Buen intento: repasa las misiones y vuelve a probar.';
+  host.innerHTML=`<div class="qres"><div class="big">⭐ ${ok} / ${Q.length}</div><p style="font-size:1.3em;margin:.3em 0 .6em">${r}</p><button class="btn ghost">Repetir el reto</button></div>`;$('button',host).onclick=base}
+ base();
+}
+
+/* ===== navegación ===== */
+const stage=$('#stage');let cur=0;const seenS=new Set();
+const ticks=$('#ticks');S.forEach((d,i)=>{const b=h('button','tk');b.setAttribute('aria-label','Diapositiva '+(i+1));b.onclick=()=>go(i);ticks.appendChild(b)});
+const first={};S.forEach((d,i)=>{if(first[d.m]===undefined)first[d.m]=i});
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));seenS.add(cur);const d=S[cur],m=MS[d.m];
+ $$('.paso').forEach((p,i)=>p.classList.toggle('on',i===cur));
+ stage.style.setProperty('--mc',m.c);stage.style.setProperty('--ms',m.s);$('#mchip').textContent=m.e+' '+m.n;
+ $$('.tk').forEach((t,i)=>{t.classList.toggle('on',i===cur);t.classList.toggle('seen',i!==cur&&seenS.has(i))});
+ $('#prev').disabled=cur===0;$('#next').disabled=cur===S.length-1;$('#cnt').textContent=(cur+1)+' / '+S.length;
+ if(d.t==='final')paintFinal();
+ pasos.scrollTop=0;window.scrollTo(0,0);try{history.replaceState(null,'','#p'+(cur+1))}catch(e){}}
+function paintFinal(){const t=total(),r=maxPts?t/maxPts:0;$('#fs1').textContent=t;$('#fs2').textContent=maxPts;
+ $('#lvl').textContent=r>=.9?'👑 Rey o Reina de la Edad Media':r>=.75?'🛡️ Caballero o Caballera':r>=.5?'🗡️ Escudero o Escudera':'🌱 Aprendiz: ¡repasa y vuelve a intentar!'}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('#shell').requestFullscreen()}catch(e){$('#fs').textContent='No disponible aquí'}};
+document.addEventListener('fullscreenchange',()=>{$('#fs').textContent=document.fullscreenElement?'Salir':'Pantalla completa'});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);if(e.key==='Escape')$('#mapov').hidden=true});
+$('#mapmenu').innerHTML=menuCards();
+$('#mapb').onclick=()=>{$('#mapov').hidden=false};$('#mapx').onclick=()=>{$('#mapov').hidden=true};
+document.addEventListener('click',e=>{const c=e.target.closest('.mcard[data-m]');if(c){$('#mapov').hidden=true;go(first[c.dataset.m])}});
+const g1=$('#go1');if(g1)g1.onclick=()=>go(1);const tm=$('#tomap');if(tm)tm.onclick=()=>{$('#mapov').hidden=false};
+const hh=parseInt((location.hash||'').replace('#p',''),10);go(hh>0&&hh<=S.length?hh-1:0);
+</script>
+</body></html>
