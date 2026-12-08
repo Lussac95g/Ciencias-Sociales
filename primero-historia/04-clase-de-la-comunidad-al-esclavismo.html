@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De la aldea que compartía al mundo con dueños</title>
+<style>
+:root{--ink:#1f1640;--mut:#5b5380;--v:#7c3aed;--pk:#ff4d8d;--or:#ff9f1c;--tl:#00bfa6;--bl:#2d9cff;--yl:#ffd23f;--gr:#22c55e;--rd:#ef4444;--bar:64px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#120c2b;color:var(--ink);font-family:"Trebuchet MS","Arial Rounded MT Bold",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+#wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,calc((100dvh - var(--bar)) * 16 / 9));aspect-ratio:16/9;container-type:inline-size;overflow:hidden;border-radius:1.2cqw;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.sl{position:absolute;inset:0;padding:2.2cqw 3.2cqw 3cqw;display:none;flex-direction:column;gap:1.3cqw;color:#fff}
+.sl.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(2.5cqw)}to{opacity:1;transform:none}}
+.th-a{background:linear-gradient(135deg,#0b7a6b,#0f9d8a 55%,#2fbf8f)}
+.th-b{background:linear-gradient(135deg,#b45309,#ea580c 55%,#c2410c)}
+.th-c{background:linear-gradient(135deg,#7f1d3a,#be123c 55%,#7e22ce)}
+.th-d{background:linear-gradient(135deg,#0f172a,#312e81 55%,#4338ca)}
+.th-e{background:linear-gradient(135deg,#0e5a73,#0891b2 55%,#155e75)}
+.th-0{background:linear-gradient(135deg,#0b7a6b,#d97706 50%,#9f1239)}
+.kick{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:1.55cqw;letter-spacing:.08em;text-transform:uppercase}
+.kick span.tag{background:rgba(255,255,255,.25);border-radius:5cqw;padding:.35cqw 1.4cqw}
+h1{font-size:5.6cqw;line-height:1.05;margin:0;text-shadow:0 .3cqw 0 rgba(0,0,0,.18)}
+h2{font-size:3.7cqw;line-height:1.1;margin:0;text-shadow:0 .2cqw 0 rgba(0,0,0,.18)}
+.lead{font-size:2.5cqw;font-weight:700;max-width:70cqw}
+.cols{display:grid;gap:1.6cqw;grid-template-columns:repeat(var(--n,2),1fr)}
+.card{background:#fff;color:var(--ink);border-radius:1.6cqw;padding:1.5cqw 1.8cqw;box-shadow:0 .5cqw 0 rgba(0,0,0,.18);border-top:.9cqw solid var(--c,var(--v));display:flex;flex-direction:column;gap:.6cqw;animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(1.5cqw)}to{opacity:1;transform:none}}
+.card h3{margin:0;font-size:2.6cqw;color:var(--c,var(--v))}
+.card .em{font-size:3.6cqw;line-height:1}
+.card p{margin:0;font-size:2.05cqw;line-height:1.3;font-weight:600}
+.quote{background:rgba(255,255,255,.93);color:var(--ink);border-radius:1.4cqw;border-left:.9cqw solid var(--yl);padding:1.1cqw 1.6cqw;font-size:2.1cqw;line-height:1.3;font-weight:700;box-shadow:0 .4cqw 0 rgba(0,0,0,.15)}
+.quote.dk{background:rgba(31,22,64,.88);color:#fff}
+.push{margin-top:auto}
+.mut{font-size:2.3cqw;font-weight:700}
+.steps{display:flex;gap:1.2cqw;align-items:stretch;margin-top:.6cqw}
+.step{flex:1;background:#fff;color:var(--ink);border-radius:1.6cqw;padding:1.4cqw;text-align:center;font-weight:800;font-size:2.2cqw;border-bottom:.8cqw solid var(--c);box-shadow:0 .5cqw 0 rgba(0,0,0,.18)}
+.step b{display:block;font-size:3.4cqw;margin-bottom:.3cqw}
+.arrow{align-self:center;font-size:3.4cqw;font-weight:900}
+.tip{position:absolute;right:2.4cqw;bottom:1.2cqw;display:flex;align-items:flex-end;gap:.7cqw;pointer-events:none}
+.tip .bub{background:#fff;color:var(--ink);font-weight:800;font-size:1.7cqw;padding:.7cqw 1.2cqw;border-radius:1.4cqw 1.4cqw .2cqw 1.4cqw;max-width:30cqw;box-shadow:0 .3cqw 0 rgba(0,0,0,.18)}
+.tip .mas{font-size:4.6cqw;line-height:1;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-.6cqw) rotate(-4deg)}}
+/* encuesta */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:1.3cqw}
+.opt{position:relative;display:flex;align-items:center;gap:1.3cqw;text-align:left;font:inherit;font-weight:800;font-size:2.25cqw;line-height:1.2;background:#fff;color:var(--ink);border:0;border-radius:1.6cqw;padding:1.3cqw 1.5cqw;box-shadow:0 .5cqw 0 rgba(0,0,0,.2);cursor:pointer;transition:transform .12s,background .2s;overflow:hidden;min-height:11cqw}
+.opt:active{transform:translateY(.4cqw);box-shadow:0 .1cqw 0 rgba(0,0,0,.2)}
+.opt .L{flex:none;width:4cqw;height:4cqw;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:2.2cqw}
+.opt .t{flex:1}
+.opt .v{flex:none;min-width:3.6cqw;text-align:center;font-size:2.2cqw;background:#efeaff;border-radius:5cqw;padding:.3cqw .9cqw;color:var(--v)}
+.opt .fill{position:absolute;left:0;bottom:0;height:.8cqw;background:var(--c);width:0;transition:width .35s}
+.opt.ok{background:#d9fbe5;outline:.5cqw solid var(--gr)}
+.opt.no{opacity:.45}
+.opt.ok::after{content:"✓";position:absolute;right:1.2cqw;top:.5cqw;font-size:3cqw;color:var(--gr);font-weight:900}
+.opt.pulse{animation:pulse .25s}
+@keyframes pulse{50%{transform:scale(1.03)}}
+.row{display:flex;gap:1.2cqw;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;font-weight:900;font-size:2cqw;border:0;border-radius:5cqw;padding:.9cqw 2.2cqw;background:#ffd23f;color:#3b2a00;box-shadow:0 .4cqw 0 rgba(0,0,0,.22);cursor:pointer}
+.btn:active{transform:translateY(.3cqw);box-shadow:0 .1cqw 0 rgba(0,0,0,.22)}
+.btn.alt{background:#fff;color:var(--v)}
+.btn.sm{font-size:1.7cqw;padding:.6cqw 1.6cqw}
+.hint{font-size:1.8cqw;font-weight:700;opacity:.95}
+.rev{background:#fff;color:var(--ink);border-radius:1.4cqw;border-left:.9cqw solid var(--gr);padding:1.1cqw 1.6cqw;font-size:2.05cqw;font-weight:700;animation:pop .4s both}
+.rev[hidden]{display:none}
+/* tabla */
+.tbl{width:100%;border-collapse:separate;border-spacing:0 .8cqw}
+.tbl th{font-size:1.6cqw;text-align:left;letter-spacing:.1em;text-transform:uppercase;padding:0 1.4cqw;color:#fff}
+.tbl td{background:#fff;color:var(--ink);font-size:2.05cqw;font-weight:700;padding:.9cqw 1.4cqw;vertical-align:middle}
+.tbl td:first-child{border-radius:1.2cqw 0 0 1.2cqw;border-left:.9cqw solid var(--c);color:var(--c);font-weight:900}
+.tbl td:last-child{border-radius:0 1.2cqw 1.2cqw 0}
+/* dnd */
+.dnd{display:grid;grid-template-columns:30% 1fr;gap:2cqw;flex:1;min-height:0}
+.bank{display:flex;flex-direction:column;gap:.8cqw;justify-content:flex-start}
+.chip{touch-action:none;user-select:none;cursor:grab;background:var(--c);color:#fff;font-weight:900;font-size:2.2cqw;text-align:center;padding:.8cqw 1cqw;border-radius:5cqw;box-shadow:0 .4cqw 0 rgba(0,0,0,.25)}
+.chip.sel{outline:.4cqw solid #fff;transform:scale(1.05)}
+.chip.ghost{position:fixed;z-index:50;pointer-events:none;opacity:.92;transform:scale(1.08) rotate(-3deg)}
+.slots{display:flex;flex-direction:column;gap:.8cqw}
+.slot{flex:1;display:flex;align-items:center;gap:1.2cqw;background:rgba(255,255,255,.92);color:var(--ink);border-radius:1.2cqw;padding:.5cqw 1.2cqw;font-size:1.95cqw;font-weight:700;border:.3cqw dashed #9b8bd6;min-height:5cqw}
+.slot .drop{flex:none;min-width:15cqw;min-height:4cqw;display:grid;place-items:center;border-radius:5cqw;background:#efeaff;color:var(--mut);font-size:1.6cqw}
+.slot.hot{border-color:var(--pk);background:#fff0f7}
+.slot.done{border:.3cqw solid var(--gr);background:#e5fbed}
+.slot.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-.8cqw)}50%{transform:translateX(.8cqw)}75%{transform:translateX(-.5cqw)}}
+/* cronómetro */
+.timer{font-size:6.5cqw;font-weight:900;text-align:center;line-height:1;text-shadow:0 .4cqw 0 rgba(0,0,0,.2)}
+.timer.sm{font-size:4.6cqw}
+.timer.end{animation:flash .5s infinite alternate}
+@keyframes flash{to{color:#ffd23f;transform:scale(1.06)}}
+ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.8cqw}
+ul.list li{background:rgba(255,255,255,.95);color:var(--ink);border-radius:1.3cqw;padding:.9cqw 1.5cqw;font-size:2.1cqw;font-weight:700;display:flex;gap:1.3cqw;align-items:center;box-shadow:0 .35cqw 0 rgba(0,0,0,.15)}
+ul.list li b{flex:none;width:3.4cqw;height:3.4cqw;border-radius:50%;background:var(--v);color:#fff;display:grid;place-items:center;font-size:1.9cqw}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center;gap:1.4cqw}
+.big{font-size:9cqw;line-height:1;animation:bob 2.4s ease-in-out infinite}
+/* barra de control */
+#bar{height:var(--bar);flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;background:#120c2b;color:#fff;font-weight:800}
+#bar button{font:inherit;font-weight:900;font-size:16px;border:0;border-radius:30px;padding:10px 16px;cursor:pointer;background:#2c2160;color:#fff;white-space:nowrap}
+#bar button:hover{background:#3b2d80}
+#bar button.go{background:#ffd23f;color:#3b2a00}
+#bar button:disabled{opacity:.35;cursor:default}
+#bar button.warn{background:#ff4d8d}
+#prog{flex:1;height:10px;background:#2c2160;border-radius:10px;overflow:hidden;min-width:60px}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00bfa6,#ffd23f,#ff4d8d);transition:width .3s}
+#cnt{font-size:15px;min-width:64px;text-align:center}
+/* menú */
+#menu{position:fixed;inset:0;background:rgba(18,12,43,.96);z-index:60;display:none;flex-direction:column;padding:18px 22px;color:#fff;overflow:auto}
+#menu.on{display:flex}
+#menu h3{margin:0 0 12px;font-size:24px;display:flex;justify-content:space-between;align-items:center}
+#menu .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+#menu button.t{font:inherit;text-align:left;border:0;border-radius:14px;padding:10px 12px;color:#fff;font-weight:800;font-size:15px;cursor:pointer;background:#2c2160;display:flex;gap:10px;align-items:center}
+#menu button.t b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff}
+#menu button.t.cur{outline:3px solid #ffd23f}
+#menu .x{font:inherit;font-weight:900;border:0;border-radius:30px;padding:8px 18px;background:#ffd23f;color:#3b2a00;cursor:pointer;font-size:16px}
+.cf{position:fixed;top:-40px;font-size:30px;pointer-events:none;z-index:70;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(420deg);opacity:.3}}
+
+.meter{display:flex;gap:.35cqw;align-items:center;font-size:1.25cqw;font-weight:900;letter-spacing:.08em}
+.meter i{width:2.4cqw;height:1.1cqw;border-radius:1cqw;background:rgba(255,255,255,.22)}
+.craft{display:grid;grid-template-columns:34cqw 1fr 22cqw;gap:1.6cqw;flex:1;min-height:0}
+.panel{background:rgba(0,0,0,.3);border-radius:1.4cqw;padding:1cqw 1.2cqw;display:flex;flex-direction:column;gap:.7cqw;min-height:0}
+.invh{font-weight:900;font-size:1.5cqw;letter-spacing:.1em;text-transform:uppercase}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.7cqw;align-content:start}
+.it{touch-action:none;user-select:none;cursor:grab;background:#fff;color:#1f1640;border-radius:1cqw;padding:.4cqw .1cqw .5cqw;text-align:center;font-weight:900;font-size:1.2cqw;line-height:1.05;box-shadow:0 .35cqw 0 rgba(0,0,0,.28);border-bottom:.45cqw solid var(--c,#7c3aed)}
+.it b{display:block;font-size:3cqw;line-height:1.15}
+.it.new{animation:pop .5s}
+.it.hint{animation:glow .5s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 0 .5cqw #ffd23f,0 0 2cqw #ffd23f}}
+.table{background:linear-gradient(#a9743a,#7b4f24);border:.5cqw solid #4a2f14;border-radius:1.4cqw;padding:1.2cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;box-shadow:inset 0 0 0 .3cqw rgba(255,255,255,.18)}
+.tw{display:flex;align-items:center;gap:.8cqw}
+.cs{width:7.6cqw;height:7.6cqw;background:#8b8b8b;border:.35cqw solid;border-color:#373737 #fff #fff #373737;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:#1f1640;font-size:1.05cqw;text-align:center;line-height:1.05}
+.cs b{font-size:3.4cqw;line-height:1.1}
+.cs.hot{outline:.4cqw solid #ffd23f}
+.cs.res{background:#b5b5b5}
+.cs.res.ok{animation:pop .5s;background:#e6ffe9}
+.cs.bad{animation:shake .4s}
+.op{font-size:3cqw;font-weight:900;color:#fff;text-shadow:0 .2cqw 0 rgba(0,0,0,.4)}
+.cmsg{font-size:1.7cqw;font-weight:800;min-height:2.4cqw;text-align:center;color:#fff}
+.goals ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6cqw}
+.goals li{background:rgba(255,255,255,.16);border-radius:1cqw;padding:.6cqw 1cqw;font-size:1.75cqw;font-weight:800;display:flex;gap:.8cqw;align-items:center}
+.goals li.ok{background:#fff;color:#1f1640}
+.goals li.bonus{border:.25cqw dashed rgba(255,255,255,.75)}
+#codex{position:fixed;inset:0;background:rgba(18,12,43,.96);z-index:61;display:none;flex-direction:column;padding:18px 22px;color:#fff;overflow:auto}
+#codex.on{display:flex}
+#codex h3{margin:0 0 12px;font-size:24px;display:flex;justify-content:space-between;align-items:center}
+#codex .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+#codex .c{background:#2c2160;border-radius:14px;padding:12px 14px;font-weight:700;font-size:15px;line-height:1.35}
+#codex .c h4{margin:0 0 4px;font-size:18px}
+#codex .c.lock{opacity:.45}
+#codex .x{font:inherit;font-weight:900;border:0;border-radius:30px;padding:8px 18px;background:#ffd23f;color:#3b2a00;cursor:pointer;font-size:16px}
+@media (max-width:700px){#bar button{padding:9px 11px;font-size:14px}#cnt{display:none}}
+#fsx{display:none}
+body.pfs #app{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:50;background:#0b0720}
+body.pfs #bar{position:fixed;left:0;right:0;bottom:0;z-index:60;opacity:0;transform:translateY(100%);transition:.25s}
+body.pfs #bar:hover,body.pfs #bar:focus-within{opacity:1;transform:none}
+body.pfs #fsx{display:block;position:fixed;right:10px;bottom:8px;z-index:70;border:0;border-radius:30px;padding:8px 14px;font:inherit;font-weight:900;background:#ffd23f;color:#3b2a00;cursor:pointer;opacity:.85}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="wrap"><div id="stage"></div></div>
+  <div id="bar">
+    <button id="home" title="Ir al inicio">⟲ Inicio</button>
+    <button id="prev">← Atrás</button>
+    <div id="prog"><i></i></div>
+    <span id="cnt">1 / 1</span>
+    <button id="cod">📖 Libro <span id="cn">0</span>/8</button><button id="menuB">☰ Ir a…</button>
+    <button id="next" class="go">Siguiente →</button>
+    <button id="fs">⛶ Pantalla completa</button>
+  </div>
+</div>
+<button id="fsx" onclick="fs()">Salir ✕</button>
+<div id="codex"><h3><span>📖 Libro de descubrimientos</span><button class="x" id="cx">Cerrar ✕</button></h3><div class="g" id="cg"></div></div>
+<div id="menu"><h3><span>Ir a una diapositiva</span><button class="x" id="mx">Cerrar ✕</button></h3><div class="g" id="mg"></div></div>
+<script>
+/* ============ CONTENIDO ============ */
+"use strict";
+const TH={a:"th-a",b:"th-b",c:"th-c",d:"th-d",e:"th-e",z:"th-0"};
+const COL=["#7c3aed","#ff4d8d","#ff9f1c","#00bfa6"];
+const S=[];
+const add=o=>S.push(o);
+
+/* ---- objetos y recetas de la mesa de crafteo ---- */
+const ITEMS={
+ agri:["🌾","Agricultura"],arado:["🐂","Arado y ganado"],fam:["👪","Familia"],guerra:["⚔️","Guerra"],trab:["🛠️","Trabajo"],interc:["🪙","Intercambio"],
+ exc:["📦","Excedente"],prop:["🔒","Propiedad privada"],her:["📜","Herencia"],pat:["👑","Patriarcado"],cap:["🪢","Cautivos"],escl:["⛓️","Esclavitud"],clases:["🏛️","Sociedad de clases"],merc:["🏷️","Mercancía"]};
+const REC=[["agri","arado","exc"],["exc","fam","prop"],["prop","fam","her"],["her","arado","pat"],["guerra","prop","cap"],["cap","trab","escl"],["escl","prop","clases"],["escl","interc","merc"]];
+const INFO={
+ exc:["Hecho histórico","Producción que sobra después de cubrir lo necesario. Con la agricultura y el arado tirado por animales, por primera vez se pudo guardar alimento para después."],
+ prop:["Proceso gradual","Bienes (tierra, rebaños, bodegas) que pertenecen a una persona o familia y no a todo el grupo. Aparece cuando alguien controla el excedente."],
+ her:["Hecho histórico","Bienes y derechos que pasan de padres a hijos. Quién hereda decide quién tendrá riqueza y poder en la siguiente generación."],
+ pat:["Hipótesis discutida","Sistema donde los varones concentran el poder, la propiedad y la herencia. Tesis clásica (Engels, 1884): ocurrió al contarse la herencia por línea del padre. Hoy se piensa en varias causas, no en una sola."],
+ cap:["Hipótesis frecuente","Personas capturadas en guerras por tierras y rebaños. Antes solían ser eliminadas o adoptadas; con tierras que trabajar, convenía hacerlas trabajar para los vencedores."],
+ escl:["Hecho histórico","Una persona es propiedad de otra y trabaja sin libertad ni salario. Aparece donde hay excedente que producir, propiedad privada y poder para obligar."],
+ clases:["Hecho histórico","Grupos según su relación con la propiedad: quienes poseen tierra, rebaños y personas esclavizadas, y quienes trabajan para otros."],
+ merc:["Adelanto de la próxima clase","Cuando una persona se compra y se vende, se convierte en mercancía. Lo analizaremos en la destreza CS.H.5.4.4."]
+};
+const DISC=new Set();
+const TOTAL=Object.keys(INFO).length;
+
+/* ============ DIAPOSITIVAS ============ */
+add({th:"z",type:"cover",emoji:"🏺",kick:"Historia · 1.º BGU · Segundo trimestre · tres períodos",title:"De la aldea que compartía<br>al mundo con dueños",lead:"Misión: descubrir cómo dejó de ser igual la comunidad primitiva. Craftea conceptos, resuelve casos y llena tu Libro de descubrimientos.",tip:"¡Abran los ojos, historiadores!"});
+
+add({th:"z",type:"steps",kick:"Hoja de ruta",title:"Cuatro mundos por desbloquear",steps:[["1","Mundo 1","La aldea que comparte","#0f9d8a"],["2","Mundo 2","Sobra comida","#ea580c"],["3","Mundo 3","Mío, tuyo… y poder","#be123c"],["4","Mundo 4","Del cautivo al esclavizado","#4338ca"]],
+ quotes:["<b>Destrezas:</b> CS.H.5.1.15 (causas de la crisis de la comunidad matriarcal y el dominio patriarcal) y CS.H.5.4.3 (paso de la comunidad primitiva a la sociedad de clases).","<b>Meta:</b> armar la cadena de causas y explicar cómo apareció la esclavitud, separando evidencia, hipótesis y prejuicio."]});
+
+add({th:"a",ineq:0,type:"poll",kick:"Período 1 · Mundo 1 · Anticipación",tag:"Reto 1",title:"Recordemos el Paleolítico",ask:"¿Cómo se repartía lo que se conseguía en una banda del Paleolítico?",
+ opts:["Quien más cazaba se quedaba con más","Se compartía entre el grupo según la necesidad","Se vendía en un mercado","Lo heredaba el jefe"],ok:1,
+ why:"Había pocos bienes y se sobrevivía en grupo: la tierra, las herramientas y la comida eran del grupo.",tip:"Levanten la mano por su opción."});
+
+add({th:"a",ineq:0,type:"poll",kick:"Período 1 · Mundo 1 · Anticipación",tag:"Reto 2",title:"Y llegó la agricultura",ask:"¿Qué cambió con el Neolítico (cultivo y pastoreo)?",
+ opts:["Dejaron de necesitar alimento","Se pudo producir más de lo que se comía cada día y vivir en un lugar fijo","Todos pasaron a ser nómadas","Desapareció el trabajo"],ok:1,
+ why:"Cultivar y criar animales permitió guardar alimento para después. De aquí parte nuestra misión."});
+
+add({th:"a",ineq:0,type:"cards",kick:"Período 1 · Mundo 1",tag:"La aldea que comparte",title:"La comunidad primitiva en tres reglas",n:3,
+ cards:[["🌳","Tierra y herramientas de todos","La propiedad era colectiva: el territorio y los instrumentos pertenecían al grupo.","#0f9d8a"],["🤝","Trabajo compartido","Se trabajaba en conjunto y las tareas se repartían según la edad y las capacidades.","#2d9cff"],["🍲","Reparto según la necesidad","Se compartía el alimento para que el grupo sobreviviera.","#ff9f1c"]],
+ quote:"<b>Ojo:</b> no era un paraíso. Había conflictos y diferencias, pero no clases sociales."});
+
+add({th:"a",ineq:1,type:"cards",kick:"Período 1 · Mundo 1",tag:"Observa",title:"Tres fotos de la misma aldea",n:3,
+ cards:[["🏘️","Foto 1 · Año 0","Casas parecidas, un granero común, todos trabajan y comen del mismo fondo.","#0f9d8a"],["🏠","Foto 2 · Año 100","Algunas casas tienen grandes bodegas y rebaños; otras apenas tienen lo del día.","#ea580c"],["🏰","Foto 3 · Año 300","Muralla, hombres armados y personas trabajando para otros bajo vigilancia.","#be123c"]],
+ quote:"<b>Misión:</b> descubrir qué pasó entre la foto 1 y la foto 3. Pista: no fue por un solo motivo ni de un día para otro.",tip:"¿Qué cambió primero?"});
+
+add({th:"a",ineq:1,type:"poll",kick:"Período 1 · Mundo 1",tag:"Tu hipótesis",title:"Primera hipótesis",ask:"Todavía no hay respuesta correcta. ¿Qué crees que fue lo primero que cambió?",
+ opts:["Alguien tomó el control de la comida que sobraba","Llegó un enemigo de afuera","Los dioses lo quisieron","La aldea creció y se organizó de otra forma"],ok:null,
+ quote:"Guarda tu hipótesis: al final del período 3 la comparamos con lo que descubriste.",tip:"Sin miedo a equivocarse."});
+
+add({th:"b",ineq:1,type:"craft",kick:"Período 1 · Mundo 2",tag:"Mesa de crafteo 1",title:"Sobra comida: craftea el cambio",
+ bases:["agri","arado","fam"],goals:["exc","prop","her"],grant:[],
+ text:"Arrastra dos objetos a la mesa (o tócalos). Antes de combinar, predice qué saldrá."});
+
+add({th:"b",ineq:2,type:"poll",kick:"Período 1 · Mundo 2 · Construcción",tag:"Nivel 2",title:"¿Por qué cambia todo con el excedente?",ask:"Elige la explicación más sólida.",
+ opts:["Porque los alimentos sobrantes se pudrían","Porque ya no todo se consumía el mismo día y alguien decide qué hacer con lo que sobra","Porque la gente dejó de trabajar","Porque se inventó el dinero"],ok:1,
+ why:"El excedente abre una pregunta nueva: ¿quién controla lo que sobra? De ahí nace la propiedad privada."});
+
+add({th:"b",ineq:2,type:"cards",kick:"Período 1 · Mundo 2",tag:"Evidencia, hipótesis o prejuicio",title:"La gran pregunta: ¿qué pasó con las mujeres?",n:3,
+ cards:[["🔎","Evidencia","Existen hoy sociedades matrilineales, donde se hereda por la madre (por ejemplo, los minangkabau de Indonesia y los khasi de la India).","#0f9d8a"],["💭","Hipótesis","En el siglo XIX, Bachofen, Morgan y Engels propusieron que en el pasado hubo grupos con descendencia por la madre y que cambió al aparecer la propiedad. Hoy se discute.","#ea580c"],["⚠️","Cuidado con las palabras","Matrilineal (se hereda por la madre) no es lo mismo que matriarcado (las mujeres mandan). No hay evidencia de un matriarcado universal.","#be123c"]],
+ quote:"En la clase pasada vimos que las mujeres tenían prestigio por su trabajo. Hoy preguntamos cómo se pudo perder peso social."});
+
+add({th:"b",ineq:2,type:"poll",kick:"Período 1 · Mundo 2",tag:"Reto: ¿hecho o hipótesis?",title:"Evidencia, hipótesis o prejuicio",ask:"«Siempre y en todo el mundo gobernaron las mujeres antes del patriarcado.»",
+ opts:["Es un hecho comprobado","No está demostrada: es una afirmación sin evidencia suficiente","Lo prueba la cultura Valdivia","Lo confirman todos los museos"],ok:1,
+ why:"Hay evidencia de sociedades con descendencia por la madre, pero no de un matriarcado universal. Distinguir esto es hacer historia."});
+
+add({th:"c",ineq:3,type:"steps",kick:"Período 1 · Mundo 3",tag:"Cadena de causas",title:"Del excedente al patriarcado (tesis)",
+ steps:[["📦","Excedente","Sobra producción","#ea580c"],["🔒","Propiedad privada","Alguien controla lo que sobra","#be123c"],["📜","Herencia","Los bienes pasan a los hijos","#9f1239"],["👑","Patriarcado","El poder se concentra en los varones","#581c87"]],
+ quotes:["<b>Según la tesis clásica:</b> los bienes empezaron a heredarse por la línea del padre y el trabajo con arado y ganado quedó en manos de los varones. Así la mujer perdió peso en las decisiones.","<b>Machismo:</b> idea de que lo masculino vale más. No es natural: se consolidó con costumbres y leyes."]});
+
+add({th:"c",ineq:3,type:"poll",kick:"Período 1 · Mundo 3",tag:"Reto",title:"Cuál NO es una causa propuesta",ask:"Elige la opción que no corresponde a las explicaciones históricas.",
+ opts:["El excedente de producción","La propiedad privada","La herencia por la línea del padre","Que las mujeres no querían trabajar"],ok:3,
+ why:"Es un prejuicio sin evidencia. Las mujeres trabajaban en tareas esenciales para la comunidad.",tip:"Detecta el prejuicio."});
+
+add({th:"c",ineq:3,type:"task",kick:"Período 1 · Cierre",tag:"Taller 1 · cuaderno",title:"Mi cadena de causas",
+ text:"Dibuja en tu cuaderno la cadena de cuatro eslabones: <b>excedente · propiedad privada · herencia · patriarcado</b>. Escribe una frase propia para cada uno. Trabajas solo.",secs:300,
+ quote:"<b>Qué se evalúa:</b> orden de la cadena y tus propias palabras. Si te queda tiempo, añade una duda."});
+
+/* ---- Período 2 ---- */
+add({th:"c",ineq:3,type:"cards",kick:"Período 2 · Mundo 3",tag:"Mío, tuyo… y poder",title:"Cuando sobra, hay quien decide",n:3,
+ cards:[["🏺","Bodegas y rebaños","Unas familias acumulan tierras, rebaños y bodegas. Otras dependen de ellas.","#be123c"],["🛡️","Jefaturas","Quien organiza, defiende o dirige ritos gana autoridad y controla parte del excedente.","#9f1239"],["⚖️","Desigualdad","Empieza a haber grupos con más riqueza y poder que otros.","#7c3aed"]],
+ quote:"<b>Ecuador:</b> en Real Alto (cultura Valdivia, Santa Elena) hay una aldea grande con plaza y montículos ceremoniales. Se discute si ya había diferencias de rango."});
+
+add({th:"c",ineq:3,type:"poll",kick:"Período 2 · Mundo 3",tag:"Simulación · El granero de la aldea",title:"Cosecha récord: sobran 200 costales",ask:"Tú decides por la aldea. ¿Qué haces con el excedente?",
+ opts:["Repartirlo en partes iguales entre las familias","Guardarlo en un granero común para años malos","Que lo administren unas familias «encargadas»","Que cada familia guarde lo que pueda"],ok:null,
+ quote:"No hay opción perfecta. Fíjate: ¿cuáles dejan a unas familias con más control que otras?",tip:"Voten con la mano."});
+
+add({th:"c",ineq:3,type:"poll",kick:"Período 2 · Mundo 3",tag:"Predice antes de craftear",title:"Guerra + propiedad: ¿qué pasa con los vencidos?",ask:"Predice: ¿qué se hace con los prisioneros?",
+ opts:["Siempre se los mata","Se los adopta","Se los hace trabajar para los vencedores","Se los deja ir sin más"],ok:null,
+ quote:"Antes se solía eliminar o adoptar a los vencidos. Con propiedad y excedente, empezó a «convenir» hacerlos trabajar. Vamos a craftearlo."});
+
+add({th:"c",ineq:4,type:"craft",kick:"Período 2 · Mundo 3",tag:"Mesa de crafteo 2",title:"La riqueza se defiende… y se disputa",
+ bases:["fam","arado","guerra"],goals:["pat","cap"],grant:["exc","prop","her"],
+ text:"Combina lo que ya descubriste con los nuevos objetos. Ojo con el orden histórico."});
+
+add({th:"d",ineq:4,type:"cards",kick:"Período 2 · Mundo 4",tag:"Vías de la esclavitud",title:"¿Cómo se llegaba a ser esclavizado?",n:2,
+ cards:[["⚔️","Guerra","Cautivos de guerra obligados a trabajar para los vencedores.","#ef4444"],["🧾","Deudas","Quien no podía pagar una deuda pasaba a trabajar como propiedad de su acreedor.","#f59e0b"],["👶","Nacimiento","Los hijos de personas esclavizadas nacían esclavizados.","#a78bfa"],["⚖️","Castigo","Algunos delitos se pagaban perdiendo la libertad.","#38bdf8"]],
+ quote:"<b>Idea clave:</b> hay esclavitud donde hay trabajo, propiedad y poder para obligar."});
+
+add({th:"d",ineq:4,type:"dnd",kick:"Período 2 · Mundo 4",tag:"Práctica 1",title:"Une cada concepto con su significado",
+ pairs:[["Excedente","Producción que sobra después de cubrir lo necesario."],["Propiedad privada","Bienes que pertenecen a una persona o familia y no a todos."],["Herencia","Bienes que pasan de padres a hijos."],["Patriarcado","Sistema donde los varones concentran poder y herencia."],["Esclavitud","Una persona es propiedad de otra y trabaja sin libertad."]]});
+
+add({th:"d",ineq:4,type:"craft",kick:"Período 2 · Mundo 4",tag:"Mesa de crafteo 3",title:"Del cautivo a la sociedad dividida en clases",
+ bases:["trab","interc","prop"],goals:["escl","clases","merc"],bonus:["merc"],grant:["prop","cap"],
+ text:"Último nivel: descubre la esclavitud y qué pasa con la sociedad. Hay un objeto bonus."});
+
+add({th:"d",ineq:4,type:"cards",kick:"Período 2 · Mundo 4",tag:"Clase y casta",title:"Dos formas de dividir a la sociedad",n:2,
+ cards:[["🏛️","Clase social","Grupo definido por su relación con la propiedad y el trabajo: quienes poseen y quienes trabajan para otros.","#6366f1"],["🚪","Casta","Grupo cerrado definido por el nacimiento. El lugar social se hereda y es casi imposible cambiarlo.","#ef4444"]],
+ quote:"<b>Ejemplo en Ecuador:</b> en la Colonia se esclavizó a población africana, sobre todo en el valle del Chota-Mira y en Esmeraldas. La esclavitud se abolió en 1851."});
+
+add({th:"d",ineq:4,type:"poll",kick:"Período 2 · Mundo 4",tag:"Reto",title:"¿Clase o casta?",ask:"Una persona nace en un grupo del que no puede salir, aunque trabaje o se enriquezca. ¿Qué es?",
+ opts:["Una clase social abierta","Una casta","Un mercado","Una tribu nómada"],ok:1,
+ why:"En la casta el lugar social se hereda por nacimiento y es cerrado. En la clase importa la relación con la propiedad y el trabajo."});
+
+add({th:"d",ineq:4,type:"task",kick:"Período 2 · Nivel 4 · aplicar",tag:"Taller 2 · cuaderno",title:"La aldea y el mundo de hoy",
+ text:"En tu cuaderno responde, solo, con ejemplos:",
+ list:["¿Qué se parece entre la aldea que cambió y alguna desigualdad de hoy (trabajo, vivienda, tierra)?","¿Qué cambió: ya no hay esclavitud legal, pero…?","¿Qué le diría un historiador a quien dice «siempre fue así, es natural»?"],secs:360});
+
+add({th:"e",ineq:4,type:"quotes",kick:"Período 2 · Cierre",tag:"Tarea",title:"Tarea para la casa (15 min)",
+ quotes:["<b>Con un adulto y un asistente de IA:</b> pregunta cómo funcionaba la esclavitud en la Colonia en Ecuador. Anota dos datos y verifica uno con otra fuente confiable.","<b>Pregunta de control:</b> ¿el asistente separó lo que se sabe de lo que se supone? Anótalo."]});
+
+/* ---- Período 3 ---- */
+add({th:"e",ineq:4,type:"center",kick:"Período 3 · Consolidación",tag:"Quiz",emoji:"🎯",title:"Quiz de retroalimentación",
+ lead:"Ocho preguntas con explicación inmediata. Las últimas son retadoras. Votamos con la mano y revisamos juntos.",
+ quote:"Después trabajarás en tu ficha individual: es la actividad que se califica."});
+
+const QS=[
+ ["¿Qué es el excedente?",["La producción que sobra después de cubrir las necesidades básicas","Un tipo de herramienta","Un castigo","El primer dinero"],0,"Es la producción que sobra. Controlarlo da poder."],
+ ["¿Qué relación hay entre excedente y propiedad privada?",["Ninguna","Quien controla lo que sobra puede apropiarse de ello","El excedente es de los dioses","La propiedad privada lo evita"],1,"El control del excedente abre el camino a la propiedad privada."],
+ ["Sobre el «matriarcado primitivo» se puede decir que:",["Está comprobado en todo el mundo","Es una tesis del siglo XIX muy discutida: hay sociedades matrilineales, pero no se prueba un matriarcado universal","Es un invento de la Colonia","Solo existió en Ecuador"],1,"Distingue matrilineal (herencia por la madre) de matriarcado (las mujeres mandan)."],
+ ["Según la tesis clásica, ¿qué cambió con la herencia por la línea paterna?",["Se acabó la propiedad","Los bienes y el poder pasaron a depender del padre y la mujer perdió peso social","Las mujeres empezaron a cazar","Desapareció la familia"],1,"Es una hipótesis explicativa, hoy matizada: se piensan varias causas."],
+ ["¿Cuál NO es una causa propuesta para el patriarcado?",["Excedente","Propiedad privada","Herencia por línea paterna","Que las mujeres no querían trabajar"],3,"Es un prejuicio: las mujeres hacían trabajos esenciales."],
+ ["¿Por qué «convino» esclavizar a los cautivos de guerra?",["Porque ya no había guerras","Porque con tierras y rebaños su trabajo producía riqueza para otros","Porque era una religión","Porque no sabían trabajar"],1,"La esclavitud es un sistema económico: trabajo forzado que enriquece al propietario."],
+ ["Un hijo de una persona esclavizada nace esclavizado y no puede cambiar su condición. Eso se parece más a:",["Una clase abierta","Una casta","Un contrato de trabajo","Un mercado"],1,"En la casta el lugar social se hereda por nacimiento."],
+ ["Reto: alguien escribe «siempre hubo machismo, es natural». ¿Qué argumento histórico lo cuestiona?",["Que siempre hubo reyes","Que la desigualdad entre sexos se consolidó con cambios sociales (propiedad, herencia, costumbres) y no es natural","Que antes no había hombres","Que el machismo lo inventó la tecnología"],1,"Las sociedades cambian sus reglas: lo que se construyó históricamente también puede cambiar."]
+];
+QS.forEach((q,k)=>add({th:"e",ineq:4,type:"poll",kick:"Período 3 · Quiz · pregunta "+(k+1)+" de "+QS.length,tag:k>=6?"Retadora":"Quiz",title:q[0],ask:"",opts:q[1],ok:q[2],why:q[3]}));
+
+add({th:"e",ineq:4,type:"list",kick:"Período 3 · Metacognición",tag:"Antes y ahora",title:"Mi hipótesis, antes y ahora",
+ list:["Recuerda tu primera hipótesis: ¿qué fue lo primero que cambió? ¿La mantienes o la cambias? ¿Qué evidencia influyó?","Semáforo de aprendizaje: verde (lo explico), amarillo (con dudas), rojo (necesito ayuda).","Abre tu Libro de descubrimientos: ¿cuántos conceptos lograste?"],
+ quote:"Pregunta para llevar: ¿qué te gustaría preguntarle a una persona que vivió en esa aldea?",tip:"¡Buen trabajo, equipo!"});
+
+add({th:"e",ineq:4,type:"task",kick:"Período 3 · Consolidación",tag:"Ficha individual · se califica",title:"«De la comunidad al esclavismo»",
+ list:["Cadena de causas: excedente, propiedad privada, herencia y patriarcado, con una frase propia en cada eslabón.","Una evidencia, una hipótesis y un prejuicio sobre el papel de la mujer en este proceso.","Dos vías de esclavización y por qué convenía a quienes poseían la tierra. Distingue clase y casta."],
+ quote:"<b>Se califica sobre 10:</b> cadena de causas · evidencia, hipótesis y prejuicio · vías de esclavización · clase y casta · claridad. Trabajas solo.",secs:1200});
+
+add({th:"z",ineq:4,type:"center",kick:"Cierre · Próxima misión",tag:"Mundo bloqueado 🔒",emoji:"🏷️",title:"Siguiente: ¿cómo una persona llegó a ser mercancía?",
+ lead:"Destreza CS.H.5.4.4: las circunstancias económicas por las que el ser humano se convierte en cosa o propiedad.",
+ quote:"Pista: ya la desbloqueaste en la mesa de crafteo 3. Falta entender por qué ocurrió."});
+
+/* ============ MOTOR ============ */
+const $=s=>document.querySelector(s);
+const stage=$("#stage");
+let cur=0,els=[];
+const esc=s=>s;
+const MC=["#3ddc97","#a7f35c","#ffd23f","#ff7a18","#ef4444"];
+const meter=s=>s.ineq==null?"":`<span class="meter">DESIGUALDAD ${[0,1,2,3].map(i=>`<i style="${i<s.ineq?"background:"+MC[i+1]:""}"></i>`).join("")}</span>`;
+const head=(s)=>`<div class="kick"><span>${s.kick||""}</span>${meter(s)}${s.tag?`<span class="tag">${s.tag}</span>`:""}</div>`;
+const fmt=n=>String(Math.floor(n/60)).padStart(1,"0")+":"+String(n%60).padStart(2,"0");
+
+function confetti(n=18,list=["🎉","⭐","✨","💎","⛏️","🦙"]){
+  for(let i=0;i<n;i++){const e=document.createElement("span");e.className="cf";e.textContent=list[i%list.length];
+    e.style.left=Math.random()*96+"vw";e.style.animationDelay=Math.random()*.4+"s";document.body.append(e);setTimeout(()=>e.remove(),2300)}}
+
+function build(s,idx){
+  const d=document.createElement("section");d.className="sl "+TH[s.th];d.dataset.i=idx;
+  let h="";
+  const tip=(s.tip&&!s.quote)?`<div class="tip"><div class="bub">${s.tip}</div><div class="mas">🦙</div></div>`:"";
+  const quote=s.quote?`<div class="quote push">${s.quote}</div>`:"";
+  switch(s.type){
+   case "cover":h=`<div class="kick"><span>${s.kick}</span></div><div class="center"><div class="big">${s.emoji}</div><h1>${s.title}</h1><div class="lead">${s.lead}</div></div>`;break;
+   case "steps":h=`${head(s)}<h2>${s.title}</h2><div class="steps">${s.steps.map((x,i)=>(i?`<div class="arrow">➜</div>`:"")+`<div class="step" style="--c:${x[3]}"><b>${x[0]}</b>${x[1]}<br><span style="font-weight:700">${x[2]}</span></div>`).join("")}</div>${s.quotes.map(q=>`<div class="quote ${s.quotes[0]===q?"push":""}">${q}</div>`).join("")}`;break;
+   case "cards":h=`${head(s)}<h2>${s.title}</h2><div class="cols" style="--n:${s.n}">${s.cards.map(c=>`<div class="card" style="--c:${c[3]}"><div class="em">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join("")}</div>${quote}`;break;
+   case "table":h=`${head(s)}<h2>${s.title}</h2><table class="tbl"><tr>${s.head.map(x=>`<th>${x}</th>`).join("")}</tr>${s.rows.map(r=>`<tr><td style="--c:${r[2]}">${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>${quote}`;break;
+   case "poll":h=`${head(s)}<h2>${s.title}</h2>${s.ask?`<div class="mut">${s.ask}</div>`:""}<div class="opts" data-poll>${s.opts.map((o,i)=>`<button class="opt" data-i="${i}" style="--c:${COL[i%4]}"><span class="L">${"ABCD"[i]}</span><span class="t">${o}</span><span class="v">0</span><span class="fill"></span></button>`).join("")}</div>
+     <div class="row"><button class="btn" data-act="rev">${s.ok==null?"Ver resultados":"Ver respuesta"}</button><button class="btn alt sm" data-act="clr">Borrar votos</button><span class="hint">Cada mano levantada = un toque en la opción.</span></div>
+     <div class="rev" hidden></div>${quote}`;break;
+   case "dnd":h=`${head(s)}<h2>${s.title}</h2><div class="dnd"><div class="bank"></div><div class="slots"></div></div><div class="row"><button class="btn alt sm" data-act="rst">Reiniciar actividad</button><span class="hint" data-msg>Arrastra cada concepto o tócalo y luego toca su significado.</span></div>`;break;
+   case "task":h=`${head(s)}<h2>${s.title}</h2>${s.text?`<div class="quote">${s.text}</div>`:""}${s.list?`<ul class="list">${s.list.map((x,i)=>`<li><b>${i+1}</b>${x}</li>`).join("")}</ul>`:""}${quote}<div class="timer${s.list?" sm":""}" data-t="${s.secs}">${fmt(s.secs)}</div><div class="row" style="justify-content:center"><button class="btn" data-act="go">Iniciar</button><button class="btn alt" data-act="rt">Reiniciar tiempo</button></div>`;break;
+   case "craft":h=`${head(s)}<h2>${s.title}</h2><div class="mut">${s.text}</div><div class="craft"><div class="panel"><div class="invh">Inventario</div><div class="grid4" data-inv></div></div><div class="table"><div class="tw"><div class="cs" data-s="0"></div><span class="op">+</span><div class="cs" data-s="1"></div><span class="op">➜</span><div class="cs res" data-r></div></div><div class="cmsg" data-msg>Arrastra dos objetos a la mesa.</div><div class="row" style="justify-content:center"><button class="btn sm" data-act="clr">Limpiar mesa</button><button class="btn alt sm" data-act="hint">💡 Pista</button></div></div><div class="panel goals"><div class="invh">Por descubrir</div><ul data-goals></ul></div></div><div class="rev" hidden></div>`;break;
+   case "quotes":h=`${head(s)}<h2>${s.title}</h2>${s.quotes.map(q=>`<div class="quote">${q}</div>`).join("")}`;break;
+   case "center":h=`${head(s)}<div class="center"><div class="big">${s.emoji}</div><h2>${s.title}</h2><div class="lead">${s.lead}</div></div>${quote}`;break;
+   case "list":h=`${head(s)}<h2>${s.title}</h2><ul class="list">${s.list.map((x,i)=>`<li><b>${i+1}</b>${x}</li>`).join("")}</ul>${quote}`;break;
+  }
+  d.innerHTML=h+tip;
+  initSlide(d,s);
+  return d;
+}
+
+function initSlide(d,s){
+  if(s.type==="poll"){
+    const opts=[...d.querySelectorAll(".opt")];const votes=opts.map(()=>0);let shown=false;
+    const paint=()=>{const tot=votes.reduce((a,b)=>a+b,0)||1;opts.forEach((o,i)=>{o.querySelector(".v").textContent=votes[i];o.querySelector(".fill").style.width=(100*votes[i]/tot)+"%"})};
+    opts.forEach((o,i)=>o.onclick=()=>{if(shown)return;votes[i]++;o.classList.remove("pulse");void o.offsetWidth;o.classList.add("pulse");paint()});
+    d.querySelector('[data-act="clr"]').onclick=()=>{votes.fill(0);shown=false;opts.forEach(o=>o.classList.remove("ok","no"));d.querySelector(".rev").hidden=true;paint()};
+    d.querySelector('[data-act="rev"]').onclick=()=>{
+      shown=true;const rv=d.querySelector(".rev");
+      if(s.ok==null){const tot=votes.reduce((a,b)=>a+b,0);rv.innerHTML=tot?"<b>Resultados de la clase:</b> "+opts.map((o,i)=>`${"ABCD"[i]}: ${Math.round(100*votes[i]/tot)} %`).join(" · ")+". No hay respuesta única: justifica tu opinión con evidencia.":"Aún no hay votos. Toca las opciones según las manos levantadas.";}
+      else{opts.forEach((o,i)=>{o.classList.toggle("ok",i===s.ok);o.classList.toggle("no",i!==s.ok)});rv.innerHTML="<b>Respuesta:</b> "+s.opts[s.ok]+". "+s.why;confetti(14)}
+      rv.hidden=false};
+  }
+  if(s.type==="dnd"){
+    const bank=d.querySelector(".bank"),slots=d.querySelector(".slots"),msg=d.querySelector("[data-msg]");
+    const order=s.pairs.map((_,i)=>i).sort(()=>Math.random()-.5);let done=0,sel=null;
+    const colors=["#7c3aed","#ff4d8d","#ff9f1c","#00bfa6","#2d9cff","#ef4444"];
+    const setup=()=>{bank.innerHTML="";slots.innerHTML="";done=0;sel=null;msg.textContent="Arrastra cada concepto o tócalo y luego toca su significado.";
+      s.pairs.forEach((p,i)=>{const sl=document.createElement("div");sl.className="slot";sl.dataset.i=i;sl.innerHTML=`<div class="drop">suelta aquí</div><div>${p[1]}</div>`;slots.append(sl);
+        sl.onclick=()=>{if(sel&&!sl.classList.contains("done"))tryDrop(sel,sl)}});
+      order.forEach(i=>{const c=document.createElement("div");c.className="chip";c.dataset.i=i;c.style.setProperty("--c",colors[i%6]);c.textContent=s.pairs[i][0];bank.append(c);drag(c)})};
+    function tryDrop(chip,sl){
+      if(+chip.dataset.i===+sl.dataset.i){sl.classList.add("done");const dr=sl.querySelector(".drop");dr.textContent=chip.textContent;dr.style.background=chip.style.getPropertyValue("--c");dr.style.color="#fff";dr.style.fontWeight="900";chip.remove();sel=null;done++;
+        if(done===s.pairs.length){msg.textContent="¡Completaste todos los conceptos!";confetti(24)}}
+      else{sl.classList.remove("bad");void sl.offsetWidth;sl.classList.add("bad");chip.classList.remove("sel");sel=null;msg.textContent="Casi: prueba con otro significado."}}
+    function drag(c){
+      let ghost=null,moved=false,sx=0,sy=0;
+      c.addEventListener("pointerdown",e=>{e.preventDefault();c.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;moved=false});
+      c.addEventListener("pointermove",e=>{if(!c.hasPointerCapture(e.pointerId))return;
+        if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)>8){moved=true;ghost=c.cloneNode(true);ghost.className="chip ghost";ghost.style.setProperty("--c",c.style.getPropertyValue("--c"));ghost.style.width=c.offsetWidth+"px";document.body.append(ghost);c.style.opacity=".35"}
+        if(ghost){ghost.style.left=e.clientX-ghost.offsetWidth/2+"px";ghost.style.top=e.clientY-ghost.offsetHeight/2+"px";
+          slots.querySelectorAll(".slot").forEach(x=>x.classList.remove("hot"));const t=document.elementFromPoint(e.clientX,e.clientY);const sl=t&&t.closest&&t.closest(".slot");if(sl&&!sl.classList.contains("done"))sl.classList.add("hot")}});
+      c.addEventListener("pointerup",e=>{
+        if(moved){const t=ghost?(ghost.style.display="none",document.elementFromPoint(e.clientX,e.clientY)):null;if(ghost)ghost.remove();ghost=null;c.style.opacity="";
+          slots.querySelectorAll(".slot").forEach(x=>x.classList.remove("hot"));const sl=t&&t.closest&&t.closest(".slot");if(sl&&!sl.classList.contains("done"))tryDrop(c,sl)}
+        else{bank.querySelectorAll(".chip").forEach(x=>x.classList.remove("sel"));if(sel===c){sel=null}else{sel=c;c.classList.add("sel")}}});
+      c.addEventListener("pointercancel",()=>{if(ghost)ghost.remove();ghost=null;c.style.opacity=""});
+    }
+    d.querySelector('[data-act="rst"]').onclick=setup;setup();
+  }
+
+  if(s.type==="craft"){
+    const inv=d.querySelector("[data-inv]"),goals=d.querySelector("[data-goals]"),msg=d.querySelector("[data-msg]"),rev=d.querySelector(".rev"),res=d.querySelector("[data-r]");
+    const slots=[...d.querySelectorAll(".cs[data-s]")];let put=[null,null],shown=false,tmr=null;
+    const paintSlot=(el,id)=>{el.innerHTML=id?`<b>${ITEMS[id][0]}</b>${ITEMS[id][1]}`:""};
+    const key=(a,b)=>[a,b].sort().join("+");
+    const REC2={};REC.forEach(r=>REC2[key(r[0],r[1])]=r[2]);
+    const clear=()=>{put=[null,null];slots.forEach(x=>paintSlot(x,null));res.innerHTML="";res.classList.remove("ok");shown=false;clearTimeout(tmr)};
+    const refresh=()=>{
+      const list=[...new Set([...s.bases,...DISC])];
+      inv.innerHTML="";
+      list.forEach(id=>{const c=document.createElement("div");c.className="it";c.dataset.id=id;c.style.setProperty("--c",COL[id.length%4]);c.innerHTML=`<b>${ITEMS[id][0]}</b>${ITEMS[id][1]}`;inv.append(c);drag(c)});
+      goals.innerHTML=s.goals.map(g=>DISC.has(g)?`<li class="ok"><span>${ITEMS[g][0]}</span>${ITEMS[g][1]}</li>`:`<li class="${(s.bonus||[]).includes(g)?"bonus":""}"><span>❓</span>${(s.bonus||[]).includes(g)?"Bonus por descubrir":"Por descubrir"}</li>`).join("");
+    };
+    const evalu=()=>{
+      if(!(put[0]&&put[1]))return;
+      const out=REC2[key(put[0],put[1])];
+      if(!out){res.innerHTML="<b>✖</b>nada";slots.forEach(x=>{x.classList.remove("bad");void x.offsetWidth;x.classList.add("bad")});msg.textContent="No ocurre nada con esta combinación. Prueba otra.";shown=true;tmr=setTimeout(clear,1400);return}
+      res.innerHTML=`<b>${ITEMS[out][0]}</b>${ITEMS[out][1]}`;res.classList.add("ok");shown=true;
+      if(!DISC.has(out)){DISC.add(out);hud();refresh();msg.textContent="¡Nuevo descubrimiento!";confetti(16)}else msg.textContent="Ya lo habías descubierto.";
+      rev.innerHTML=`<b>${ITEMS[out][0]} ${ITEMS[out][1]} · ${INFO[out][0]}.</b> ${INFO[out][1]}`;rev.hidden=false};
+    const place=(id,i)=>{if(shown)clear();put[i]=id;paintSlot(slots[i],id);evalu()};
+    function drag(c){
+      let ghost=null,moved=false,sx=0,sy=0;
+      c.addEventListener("pointerdown",e=>{e.preventDefault();c.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;moved=false});
+      c.addEventListener("pointermove",e=>{if(!c.hasPointerCapture(e.pointerId))return;
+        if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)>8){moved=true;ghost=c.cloneNode(true);ghost.classList.add("ghost");ghost.style.cssText="position:fixed;z-index:50;pointer-events:none;opacity:.92;width:"+c.offsetWidth+"px;font-size:"+getComputedStyle(c).fontSize;document.body.append(ghost)}
+        if(ghost){ghost.style.left=e.clientX-ghost.offsetWidth/2+"px";ghost.style.top=e.clientY-ghost.offsetHeight/2+"px";
+          slots.forEach(x=>x.classList.remove("hot"));const t=document.elementFromPoint(e.clientX,e.clientY);const sl=t&&t.closest&&t.closest(".cs[data-s]");if(sl)sl.classList.add("hot")}});
+      c.addEventListener("pointerup",e=>{
+        slots.forEach(x=>x.classList.remove("hot"));
+        if(moved){const t=ghost?(ghost.style.display="none",document.elementFromPoint(e.clientX,e.clientY)):null;if(ghost)ghost.remove();ghost=null;const sl=t&&t.closest&&t.closest(".cs[data-s]");if(sl)place(c.dataset.id,+sl.dataset.s)}
+        else{if(shown)clear();const i=put[0]?(put[1]?0:1):0;place(c.dataset.id,i)}});
+      c.addEventListener("pointercancel",()=>{if(ghost)ghost.remove();ghost=null});
+    }
+    d.querySelector('[data-act="clr"]').onclick=()=>{clear();msg.textContent="Mesa limpia."};
+    d.querySelector('[data-act="hint"]').onclick=()=>{
+      const g=s.goals.find(x=>!DISC.has(x)&&!(s.bonus||[]).includes(x))||s.goals.find(x=>!DISC.has(x));if(!g){msg.textContent="¡Ya descubriste todo en esta mesa!";return}
+      const r=REC.find(x=>x[2]===g);const ids=[r[0],r[1]];let n=0;
+      inv.querySelectorAll(".it").forEach(c=>{if(ids.includes(c.dataset.id)){c.classList.add("hint");n++;setTimeout(()=>c.classList.remove("hint"),3500)}});
+      msg.textContent=n?"Mira los objetos que brillan.":"Primero descubre los objetos anteriores."};
+    d._enter=()=>{(s.grant||[]).forEach(g=>DISC.add(g));hud();clear();rev.hidden=true;msg.textContent="Arrastra dos objetos a la mesa.";refresh()};
+    refresh();
+  }
+  if(s.type==="task"){
+    const t=d.querySelector(".timer");let left=s.secs,iv=null;const b=d.querySelector('[data-act="go"]');
+    const stop=()=>{clearInterval(iv);iv=null;b.textContent="Iniciar"};
+    b.onclick=()=>{if(iv){stop();b.textContent="Continuar";return}
+      if(left<=0){left=s.secs}t.classList.remove("end");iv=setInterval(()=>{left--;t.textContent=fmt(Math.max(0,left));if(left<=0){stop();t.classList.add("end");confetti(10,["⏰","⭐"])}},1000);b.textContent="Pausa"};
+    d.querySelector('[data-act="rt"]').onclick=()=>{stop();left=s.secs;t.textContent=fmt(left);t.classList.remove("end")};
+    d._stop=()=>{if(iv){clearInterval(iv);iv=null;b.textContent="Continuar"}};
+  }
+}
+
+
+function hud(){$("#cn").textContent=DISC.size}
+function buildCodex(){const g=$("#cg");g.innerHTML="";Object.keys(INFO).forEach(id=>{const has=DISC.has(id);const c=document.createElement("div");c.className="c"+(has?"":" lock");c.innerHTML=has?`<h4>${ITEMS[id][0]} ${ITEMS[id][1]}</h4><i>${INFO[id][0]}</i><br>${INFO[id][1]}`:`<h4>❓ Por descubrir</h4>Combina objetos en las mesas de crafteo.`;g.append(c)})}
+$("#cod").onclick=()=>{buildCodex();$("#codex").classList.add("on")};
+$("#cx").onclick=()=>$("#codex").classList.remove("on");
+function mount(){stage.innerHTML="";els=S.map((s,i)=>{const d=build(s,i);stage.append(d);return d})}
+function show(n){
+  const prev=els[cur];if(prev&&prev._stop)prev._stop();
+  cur=Math.max(0,Math.min(S.length-1,n));els.forEach((e,i)=>e.classList.toggle("on",i===cur));
+  if(els[cur]._enter)els[cur]._enter();
+  $("#cnt").textContent=(cur+1)+" / "+S.length;$("#prog i").style.width=((cur+1)/S.length*100)+"%";
+  $("#prev").disabled=cur===0;$("#next").disabled=cur===S.length-1;
+  try{history.replaceState(null,"","#"+(cur+1))}catch(e){}
+  document.querySelectorAll("#menu .t").forEach((b,i)=>b.classList.toggle("cur",i===cur));
+}
+$("#next").onclick=()=>show(cur+1);
+$("#prev").onclick=()=>show(cur-1);
+let hc=null;
+$("#home").onclick=()=>{const b=$("#home");
+  if(!hc){b.textContent="¿Reiniciar todo?";b.classList.add("warn");hc=setTimeout(()=>{hc=null;b.textContent="⟲ Inicio";b.classList.remove("warn")},3000);return}
+  clearTimeout(hc);hc=null;b.textContent="⟲ Inicio";b.classList.remove("warn");DISC.clear();hud();mount();show(0);buildMenu()};
+function buildMenu(){const g=$("#mg");g.innerHTML="";S.forEach((s,i)=>{const b=document.createElement("button");b.className="t";b.style.setProperty("--c",{a:"#00bfa6",b:"#7c3aed",c:"#ff7a18",d:"#ff4d8d",e:"#ffb703",z:"#2d6cff"}[s.th]);
+  const t=(s.title||"").replace(/<br>/g," ").replace(/<[^>]+>/g,"");b.innerHTML=`<b>${i+1}</b><span>${t}</span>`;b.onclick=()=>{$("#menu").classList.remove("on");show(i)};g.append(b)})}
+$("#menuB").onclick=()=>{$("#menu").classList.add("on");show(cur)};
+$("#mx").onclick=()=>$("#menu").classList.remove("on");
+let pfs=false;
+function setFsLabel(on){$("#fs").textContent=on?"⛶ Salir de pantalla completa":"⛶ Pantalla completa"}
+function pseudoFs(on){pfs=on;document.body.classList.toggle("pfs",on);setFsLabel(on)}
+async function fs(){
+  const de=document.documentElement,isFs=document.fullscreenElement||document.webkitFullscreenElement;
+  if(pfs){pseudoFs(false);return}
+  try{
+    if(isFs){await (document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+    const rq=de.requestFullscreen||de.webkitRequestFullscreen||de.msRequestFullscreen;
+    if(!rq)throw 0;
+    await rq.call(de);
+  }catch(e){pseudoFs(true)}
+}
+$("#fs").onclick=fs;
+const fsch=()=>setFsLabel(!!(document.fullscreenElement||document.webkitFullscreenElement)||pfs);document.addEventListener("fullscreenchange",fsch);document.addEventListener("webkitfullscreenchange",fsch);
+addEventListener("keydown",e=>{
+  if(e.target.closest&&e.target.closest("input,textarea"))return;
+  if($("#menu").classList.contains("on")){if(e.key==="Escape")$("#menu").classList.remove("on");return}
+  if($("#codex").classList.contains("on")){if(e.key==="Escape")$("#codex").classList.remove("on");return}
+  if(["ArrowRight","PageDown"].includes(e.key)){e.preventDefault();show(cur+1)}
+  else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();show(cur-1)}
+  else if(e.key==="Home")show(0);else if(e.key==="End")show(S.length-1);
+  else if(e.key==="f"||e.key==="F")fs();else if(e.key==="m"||e.key==="M")$("#menuB").click()});
+let tx=null;
+stage.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+stage.addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>80){dx<0?show(cur+1):show(cur-1)}},{passive:true});
+mount();buildMenu();
+const h0=parseInt((location.hash||"").slice(1));show(h0>0?h0-1:0);
+</script>
+</body>
+</html>

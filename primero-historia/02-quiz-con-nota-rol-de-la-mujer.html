@@ -1,0 +1,254 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="../js/registro.js"></script></head><body>
+<title>Quiz con nota · Historia 1.º BGU</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Concepto: recorrido por estaciones, una tarjeta por pregunta, nota grande al final */
+:root{--bg:#f1f5f2;--fg:#14241f;--mut:#52645d;--card:#ffffff;--line:#d3e0d9;--ac:#0b6b5d;--acfg:#fff;--ac2:#c46a14;--soft:#e0efe9;--ok:#157347;--okbg:#e2f4ea;--bad:#b3261e;--badbg:#fbe7e5;--warn:#8a5a00;--warnbg:#fff1d6;
+--fd:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--fb:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b17;--fg:#e6f3ee;--mut:#9bb5aa;--card:#172721;--line:#28413a;--ac:#5fd3bd;--acfg:#08201b;--ac2:#f0a24d;--soft:#1e362f;--ok:#6ed19a;--okbg:#10301f;--bad:#ff9d94;--badbg:#3a1714;--warn:#f1c36b;--warnbg:#33260a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1b17;--fg:#e6f3ee;--mut:#9bb5aa;--card:#172721;--line:#28413a;--ac:#5fd3bd;--acfg:#08201b;--ac2:#f0a24d;--soft:#1e362f;--ok:#6ed19a;--okbg:#10301f;--bad:#ff9d94;--badbg:#3a1714;--warn:#f1c36b;--warnbg:#33260a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 var(--fb);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:780px;margin:0 auto;padding-block:20px 56px;display:flex;flex-direction:column;gap:18px;min-width:0}
+h1,h2,h3{font-family:var(--fd);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,7vw,46px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(23px,5vw,30px);font-weight:800}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+.mut{color:var(--mut)}.sm{font-size:15px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.btn{font:600 18px var(--fb);min-height:54px;border-radius:14px;border:0;background:var(--ac);color:var(--acfg);padding:12px 22px;cursor:pointer;width:100%}
+.btn.alt{background:transparent;color:var(--ac);border:2px solid var(--ac)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,select:focus-visible,input:focus-visible,.seg button:focus-visible,.mv button:focus-visible,.st:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+.row2{display:flex;gap:12px;flex-wrap:wrap}.row2>*{flex:1 1 220px}
+label{font-weight:600;font-size:15px;display:flex;flex-direction:column;gap:6px}
+input,select{font:17px var(--fb);min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);padding:8px 12px;width:100%;min-width:0}
+.sts{display:grid;gap:12px}
+.st{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;font:inherit;color:inherit;width:100%}
+.st:hover{border-color:var(--ac)}
+.num{width:46px;height:46px;border-radius:50%;background:var(--soft);color:var(--ac);display:grid;place-items:center;font:800 21px var(--fd)}
+.st .t{display:flex;flex-direction:column;gap:2px;min-width:0}.st .t b{font:600 18px var(--fd)}
+.nota{font:800 26px var(--fd);color:var(--ac);white-space:nowrap}.nota small{font-size:14px;color:var(--mut);font-weight:600}
+.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--ac);white-space:nowrap}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:10px;z-index:5;display:flex;flex-direction:column;gap:8px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.tr{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut)}
+.pts{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--ac)}
+.q{font:600 20px/1.4 var(--fd)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{font:500 17px/1.4 var(--fb);text-align:left;min-height:54px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;width:100%}
+.opt.sel{border-color:var(--ac);background:var(--soft)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.miss{border-color:var(--ok);border-style:dashed}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-direction:column;gap:8px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.row.ok{border-color:var(--ok);background:var(--okbg)}.row.bad{border-color:var(--bad);background:var(--badbg)}
+.legend{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:12px;background:var(--soft);font-size:16px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{flex:1 1 130px;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);font:500 16px var(--fb);cursor:pointer;padding:8px}
+.seg button.sel{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
+.ordrow{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center}
+.mv{display:flex;gap:6px}.mv button{width:46px;height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);font-size:18px;cursor:pointer}.mv button:disabled{opacity:.3}
+.fillp{line-height:2.4}.fillp select{width:auto;min-width:150px;display:inline-block;min-height:44px;margin-inline:4px}.fillp select.ok{border-color:var(--ok);background:var(--okbg)}.fillp select.bad{border-color:var(--bad);background:var(--badbg)}
+.fb{padding:14px;border-radius:12px;display:flex;flex-direction:column;gap:6px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg)}.fb.part{background:var(--warnbg);color:var(--warn)}
+.fb.bad,.fb.ok,.fb.part{border:1px solid var(--line)}
+.fb b{font-family:var(--fd);font-size:18px}.fb p{color:var(--fg);font-size:16px}
+.know{padding:14px;border-radius:12px;background:var(--soft);font-size:16px}.know b{color:var(--ac)}
+.repaso ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.cert{border:2px solid var(--ac);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--card);align-items:center;text-align:center}
+.big{font:800 clamp(64px,22vw,110px)/1 var(--fd);color:var(--ac)}.big small{font-size:.32em;color:var(--mut)}
+.scale{font-weight:600;padding:6px 14px;border-radius:99px;background:var(--soft);color:var(--ac)}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;text-align:left;width:100%;max-width:420px}.meta dt{color:var(--mut)}.meta dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.shot{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:14px;background:var(--warnbg);border:2px dashed var(--warn);color:var(--fg)}
+.shot b{display:block;font-family:var(--fd);font-size:19px;margin-bottom:4px}.shot span.ico{font-size:30px;line-height:1}
+.rev{display:flex;flex-direction:column;gap:8px}.rev div{display:flex;gap:10px;font-size:15px;align-items:flex-start}.rev .d{width:12px;height:12px;border-radius:50%;margin-top:6px;flex:none}
+.d.ok{background:var(--ok)}.d.bad{background:var(--bad)}.d.part{background:var(--warn)}
+.tblw{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (min-width:700px){.card{padding:24px}.sts{grid-template-columns:1fr 1fr}.sts .st{grid-template-columns:auto 1fr}.sts .st .nota,.sts .st .pill{grid-column:2}}
+</style>
+<div class="wrap" id="app"></div>
+<script>
+const CFG={"key": "quiz-hist-1bgu-t2", "title": "Quiz con nota · Historia 1.º BGU", "eyebrow": "Historia · Primero BGU", "intro": "Quiz del segundo trimestre sobre el rol de la mujer en la sociedad primitiva. Tiene 10 preguntas y vale sobre 10.", "how": ["Escribe tu nombre completo y tu curso.", "Responde las 10 preguntas; cada una vale 1 punto.", "Al final verás tu nota sobre 10.", "Toma una captura de pantalla de tu nota y envíala por la plataforma."], "asig": "Historia"};
+/* constructores de preguntas */
+const mc=(q,o,a,e,w=1)=>({t:"mc",q,o,a,e,w});
+const multi=(q,o,a,e,w=1)=>({t:"multi",q,o,a,e,w});
+const match=(q,l,r,a,e,w=1)=>({t:"match",q,l,r,a,e,w});
+const classify=(q,cats,items,e,w=1)=>({t:"classify",q,cats,items,e,w});
+const order=(q,items,e,w=1)=>({t:"order",q,items,e,w});
+const fill=(q,_,a,bank,e,w=1)=>({t:"fill",q:"Completa el texto con las palabras de la lista.",text:q.replace(/^Completa:\s*/,""),a,bank,e,w});
+const ST=[
+{id:"hq",name:"El rol de la mujer en la sociedad primitiva",sub:"10 preguntas · vale sobre 10 · puedes repetirlo",
+repaso:[
+"Mujeres y recolección: en las sociedades cazadoras-recolectoras, la recolección de plantas, frutos y raíces aportaba gran parte de la dieta diaria del grupo.",
+"Evidencia: la historia se reconstruye con fuentes (restos arqueológicos, huellas, pinturas). Una hipótesis es una explicación que debe probarse con evidencia.",
+"Ecuador: la cultura Valdivia (Santa Elena) es famosa por las figurinas femeninas de cerámica, las «Venus de Valdivia».",
+"Hallazgo de Wilamaya Patjxa (Perú, Andes): una cazadora enterrada con un equipo de caza, que cuestionó la idea de que cazar era solo cosa de hombres."],
+qs:[
+mc("¿Qué aportaba la recolección, tarea en la que participaban muchas mujeres, al grupo?",["Gran parte de los alimentos de cada día","Solo adornos","Nada importante","Armas de metal"],0,"Plantas, frutos, raíces y semillas eran una base constante de la dieta, más segura que la caza.",1),
+mc("¿Qué es una hipótesis en Historia?",["Una explicación que se debe probar con evidencia","Un dato que nadie puede discutir","Una opinión sin fuentes","Un mito"],0,"Los historiadores plantean hipótesis y las contrastan con fuentes; pueden cambiar si aparece nueva evidencia.",1),
+mc("La idea «los hombres cazaban y las mujeres solo cuidaban el hogar» es…",["Una hipótesis que hoy se discute con nueva evidencia","Un hecho probado al 100 %","Una ley de la época","Un descubrimiento de Valdivia"],0,"Hallazgos como el de Wilamaya Patjxa muestran que las mujeres también pudieron cazar.",1),
+multi("¿Cuáles son fuentes para estudiar a las sociedades sin escritura?",["Restos arqueológicos","Figurinas de cerámica","Pinturas rupestres","Noticias de periódico actual","Huellas y huesos"],[0,1,2,4],"Sin escritura, la arqueología aporta las fuentes principales.",1),
+mc("¿Dónde se desarrolló la cultura Valdivia?",["Costa de Santa Elena, Ecuador","Amazonía de Pastaza","Páramo del Cotopaxi","Islas Galápagos"],0,"Valdivia (c. 3500 a. C.) es una de las culturas más antiguas de América.",1),
+mc("Las «Venus de Valdivia» son…",["Figurinas femeninas de cerámica o piedra","Herramientas de obsidiana","Pinturas en cuevas","Tumbas reales"],0,"Probablemente se relacionan con la fertilidad, la tierra o rituales de la comunidad.",1),
+mc("¿Qué cuestionó el hallazgo de la cazadora de Wilamaya Patjxa?",["Que cazar fuera una tarea solo masculina","Que existiera el fuego","Que hubiera cerámica","Que hubiera agricultura"],0,"Fue enterrada con un kit de caza: sugiere que las mujeres también cazaban.",1),
+match("Relaciona cada tarea con su aporte a la comunidad.",["Recolectar plantas","Cuidar y educar a los niños","Elaborar cerámica","Cazar"],["Transmitir saberes a la siguiente generación","Conseguir carne y pieles","Alimento constante para el grupo","Guardar y cocinar alimentos"],[2,0,3,1],"Todas las tareas eran necesarias: la comunidad sobrevivía por la cooperación.",1),
+classify("¿Qué corresponde a un hecho (evidencia) y qué a una opinión sin sustento?",["Evidencia","Opinión sin sustento"],[["Se hallaron figurinas femeninas en Valdivia.",0],["Las mujeres nunca hicieron nada importante.",1],["Una tumba andina contenía un equipo de caza junto a una mujer.",0],["Los hombres siempre fueron más fuertes en todo.",1]],"Un hecho se apoya en fuentes; una opinión sin sustento no.",1),
+mc("Para comprender mejor el pasado, el docente recomienda…",["Contrastar varias fuentes antes de concluir","Quedarse con la primera idea","Ignorar la evidencia nueva","Copiar sin leer"],0,"Contrastar fuentes evita conclusiones apresuradas.",1)
+]},
+];
+/* utilidades */
+const LET="abcdefgh";
+const app=document.getElementById("app");
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const fmt=n=>(Math.round(n*100)/100).toFixed(2).replace(".",",").replace(/,00$/,"").replace(/(,\d)0$/,"$1");
+const shuffle=a=>{const b=a.map((v,i)=>[v,i]);for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const scale=n=>n>=9?"Domina los aprendizajes (DAR)":n>=7?"Alcanza los aprendizajes (AAR)":n>4?"Está próximo a alcanzar (PAAR)":"No alcanza los aprendizajes (NAAR)";
+let U={name:"",curso:""},S={};
+try{const r=JSON.parse(localStorage.getItem(CFG.key)||"{}");U=r.U||U;S=r.S||S}catch(e){}
+const save=()=>{try{localStorage.setItem(CFG.key,JSON.stringify({U,S}))}catch(e){}};
+let run=null;
+/* pantalla de inicio */
+function home(){
+  app.replaceChildren();window.scrollTo(0,0);
+  const hd=el("div");hd.style.cssText="display:flex;flex-direction:column;gap:10px;padding-top:12px";
+  hd.append(el("span","eyebrow",CFG.eyebrow),el("h1",null,CFG.title),el("p","mut",CFG.intro));
+  const who=el("div","card");
+  who.append(el("h3",null,"Tus datos"));
+  const r=el("div","row2");
+  const l1=el("label",null,"Nombres y apellidos");const i1=el("input");i1.id="nm";i1.autocomplete="name";i1.value=U.name;i1.placeholder="Ej.: María Fernanda Andrade";l1.append(i1);
+  const l2=el("label",null,"Paralelo");const s2=el("select");s2.id="cs";[["","Elige tu paralelo"],["1 BGU A","Primero BGU A"],["1 BGU B","Primero BGU B"]].forEach(([v,t])=>{const o=el("option",null,t);o.value=v;s2.append(o)});s2.value=U.curso;l2.append(s2);
+  r.append(l1,l2);who.append(r);
+  const msg=el("p","sm mut","Escribe tu nombre completo. Aparecerá en la nota que enviarás.");who.append(msg);
+  const sync=()=>{U={name:i1.value.trim(),curso:s2.value};save();msg.style.color="";msg.textContent="Escribe tu nombre completo. Aparecerá en la nota que enviarás."};
+  i1.oninput=sync;s2.onchange=sync;
+  const list=el("div","sts");
+  ST.forEach((s,i)=>{
+    const b=el("button","st");b.type="button";
+    const n=el("span","num",String(i+1));
+    const t=el("span","t");t.append(el("b",null,s.name),el("span","sm mut",s.sub+" · "+s.qs.length+" preguntas"));
+    const d=S[s.id];
+    let right;
+    if(d){right=el("span","nota");right.append(document.createTextNode(fmt(d.nota)),Object.assign(el("small"),{textContent:" / 10"}))}else right=el("span","pill","Por hacer");
+    b.append(n,t,right);
+    b.onclick=()=>{sync();if(!U.name||U.name.length<5||!U.curso){msg.textContent="Antes de empezar, escribe tu nombre completo y elige tu paralelo.";msg.style.color="var(--bad)";(U.name.length<5?i1:s2).focus();return}intro(i)};
+    list.append(b);
+  });
+  const how=el("div","card");
+  how.append(el("h3",null,"Cómo funciona"));
+  const ul=el("ul");ul.style.cssText="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px";
+  CFG.how.forEach(x=>ul.append(el("li",null,x)));how.append(ul);
+  app.append(hd,who,list,how);
+}
+/* repaso de la estación */
+function intro(i){
+  app.replaceChildren();window.scrollTo(0,0);
+  const s=ST[i];
+  const h=el("div");h.style.cssText="display:flex;flex-direction:column;gap:8px;padding-top:12px";
+  h.append(el("span","eyebrow","Quiz con nota"),el("h2",null,s.name),el("p","mut",s.sub));
+  const c=el("div","card repaso");c.append(el("h3",null,"Repaso antes de empezar"));
+  const ul=el("ul");s.repaso.forEach(x=>{const li=el("li");const k=x.indexOf(":");if(k>0&&k<40){li.append(Object.assign(el("b"),{textContent:x.slice(0,k+1)}),document.createTextNode(x.slice(k+1)))}else li.textContent=x;ul.append(li)});c.append(ul);
+  const go=el("button","btn","Empezar el quiz");go.type="button";go.onclick=()=>start(i);
+  const bk=el("button","btn alt","Volver al inicio");bk.type="button";bk.onclick=home;
+  app.append(h,c,go,bk);
+}
+function start(i){
+  const s=ST[i];const tw=s.qs.reduce((a,q)=>a+q.w,0);
+  run={i,k:0,res:[],tw};render();
+}
+/* constructores de interfaz por tipo; devuelven {box,ready(),check(),lock()} */
+function build(q){
+  const box=el("div","rows");let done=false;
+  if(q.t==="mc"){
+    const op=shuffle(q.o);let sel=null;const ob=el("div","opts");const bs=[];
+    op.forEach(([txt],k)=>{const b=el("button","opt",txt);b.type="button";b.onclick=()=>{if(done)return;sel=k;bs.forEach(x=>x.classList.remove("sel"));b.classList.add("sel");ready()};bs.push(b);ob.append(b)});
+    box.append(ob);
+    return{box,get:()=>sel!==null,check:()=>{done=true;const ok=op[sel][1]===q.a;bs.forEach((b,k)=>{if(op[k][1]===q.a)b.classList.add("ok");else if(k===sel)b.classList.add("bad")});return{f:ok?1:0,note:ok?null:"Respuesta correcta: "+q.o[q.a]}}};
+  }
+  if(q.t==="multi"){
+    const op=shuffle(q.o);const on=op.map(()=>false);const bs=[];const ob=el("div","opts");
+    box.append(el("p","sm mut","Marca todas las que correspondan."));
+    op.forEach(([txt],k)=>{const b=el("button","opt",txt);b.type="button";b.onclick=()=>{if(done)return;on[k]=!on[k];b.classList.toggle("sel",on[k]);ready()};bs.push(b);ob.append(b)});
+    box.append(ob);
+    return{box,get:()=>on.some(Boolean),check:()=>{done=true;let right=0,wrong=0,miss=[];op.forEach(([txt,orig],k)=>{const ok=q.a.includes(orig);bs[k].classList.remove("sel");if(ok&&on[k]){right++;bs[k].classList.add("ok")}else if(ok){miss.push(txt);bs[k].classList.add("miss")}else if(on[k]){wrong++;bs[k].classList.add("bad")}});const f=Math.max(0,(right-wrong)/q.a.length);return{f,note:miss.length?"Faltó marcar: "+miss.join("; "):(wrong?"Marcaste opciones que no corresponden.":null)}}};
+  }
+  if(q.t==="match"){
+    const lg=el("div","legend");q.r.forEach((t,k)=>lg.append(el("span",null,LET[k]+") "+t)));box.append(lg);
+    const sels=[],rows=[];
+    q.l.forEach((t,k)=>{const r=el("div","row");r.append(el("span",null,(k+1)+". "+t));const s=el("select");s.id="m"+run.i+"_"+run.k+"_"+k;s.setAttribute("aria-label","Respuesta para "+t);const o0=el("option",null,"Elige");o0.value="";s.append(o0);q.r.forEach((_,j)=>{const o=el("option",null,LET[j]+")");o.value=j;s.append(o)});s.onchange=()=>ready();r.append(s);sels.push(s);rows.push(r);box.append(r)});
+    return{box,get:()=>sels.every(s=>s.value!==""),check:()=>{done=true;let n=0;sels.forEach((s,k)=>{s.disabled=true;const ok=+s.value===q.a[k];if(ok)n++;rows[k].classList.add(ok?"ok":"bad");if(!ok){const c=el("span","sm","Correcta: "+LET[q.a[k]]+") "+q.r[q.a[k]]);c.style.fontWeight="600";rows[k].append(c)}});return{f:n/q.l.length,note:null}}};
+  }
+  if(q.t==="classify"){
+    const pick=q.items.map(()=>null),rows=[];
+    q.items.forEach(([t,a],k)=>{const r=el("div","row");r.append(el("span",null,t));const sg=el("div","seg");q.cats.forEach((c,j)=>{const b=el("button",null,c);b.type="button";b.onclick=()=>{if(done)return;pick[k]=j;[...sg.children].forEach(x=>x.classList.remove("sel"));b.classList.add("sel");ready()};sg.append(b)});r.append(sg);rows.push(r);box.append(r)});
+    return{box,get:()=>pick.every(p=>p!==null),check:()=>{done=true;let n=0;q.items.forEach(([t,a],k)=>{const ok=pick[k]===a;if(ok)n++;rows[k].classList.add(ok?"ok":"bad");if(!ok){const c=el("span","sm","Correcta: "+q.cats[a]);c.style.fontWeight="600";rows[k].append(c)}});return{f:n/q.items.length,note:null}}};
+  }
+  if(q.t==="order"){
+    let ord=shuffle(q.items).map(x=>x[0]);const list=el("div","rows");box.append(el("p","sm mut","Usa las flechas para poner el orden correcto, del primero al último."));
+    const draw=()=>{list.replaceChildren();ord.forEach((v,pos)=>{const r=el("div","row ordrow");r.append(el("b",null,String(pos+1)),el("span",null,v));if(!done){const mv=el("div","mv"),u=el("button",null,"▲"),d=el("button",null,"▼");u.type=d.type="button";u.setAttribute("aria-label","Subir");d.setAttribute("aria-label","Bajar");u.disabled=pos===0;d.disabled=pos===ord.length-1;u.onclick=()=>{[ord[pos-1],ord[pos]]=[ord[pos],ord[pos-1]];draw()};d.onclick=()=>{[ord[pos+1],ord[pos]]=[ord[pos],ord[pos+1]];draw()};mv.append(u,d);r.append(mv)}list.append(r)})};
+    draw();box.append(list);
+    return{box,get:()=>true,check:()=>{done=true;let n=0;const rs=[...list.children];ord.forEach((v,pos)=>{const ok=v===q.items[pos];if(ok)n++;rs[pos].classList.add(ok?"ok":"bad")});draw();const rs2=[...list.children];ord.forEach((v,pos)=>rs2[pos].classList.add(v===q.items[pos]?"ok":"bad"));return{f:n/q.items.length,note:n<q.items.length?"Orden correcto: "+q.items.map((x,i)=>(i+1)+") "+x).join("  ·  "):null}}};
+  }
+  if(q.t==="fill"){
+    box.append(Object.assign(el("div","legend"),{textContent:"Palabras disponibles: "+q.bank.join(" · ")}));
+    const p=el("p","fillp");const sels=[];const parts=q.text.split("___");
+    parts.forEach((seg,k)=>{p.append(document.createTextNode(seg));if(k<parts.length-1){const s=el("select");s.id="f"+run.i+"_"+run.k+"_"+k;s.setAttribute("aria-label","Espacio "+(k+1));const o0=el("option",null,"Elige");o0.value="";s.append(o0);shuffle(q.bank).forEach(([b])=>{const o=el("option",null,b);o.value=b;s.append(o)});s.onchange=()=>ready();sels.push(s);p.append(s)}});
+    box.append(p);
+    return{box,get:()=>sels.every(s=>s.value),check:()=>{done=true;let n=0,bad=[];sels.forEach((s,k)=>{s.disabled=true;const ok=s.value===q.a[k];if(ok)n++;else bad.push(q.a[k]);s.classList.add(ok?"ok":"bad")});return{f:n/sels.length,note:bad.length?"Debía ir: "+q.a.join(" · "):null}}};
+  }
+}
+let ready=()=>{};
+/* pregunta */
+function render(){
+  app.replaceChildren();window.scrollTo(0,0);
+  const s=ST[run.i],q=s.qs[run.k];
+  const top=el("div","top"),tr=el("div","tr");tr.append(el("span",null,"Quiz · "+s.name),el("span",null,(run.k+1)+" de "+s.qs.length));
+  const bar=el("div","bar"),fill=el("i");bar.append(fill);fill.style.width=(run.k/s.qs.length*100)+"%";top.append(tr,bar);
+  const card=el("div","card");
+  const pv=10*q.w/run.tw;
+  card.append(el("span","pts","Vale "+fmt(pv)+" pts"),el("p","q",q.q));
+  const B=build(q);card.append(B.box);
+  const fbw=el("div");fbw.style.cssText="display:flex;flex-direction:column;gap:12px";
+  const btn=el("button","btn","Comprobar");btn.type="button";btn.disabled=!B.get();
+  ready=()=>{if(!btn.dataset.done)btn.disabled=!B.get()};
+  btn.onclick=()=>{
+    if(btn.dataset.done){if(run.k===s.qs.length-1)result();else{run.k++;render()}return}
+    const r=B.check();btn.dataset.done="1";run.res.push({f:r.f,w:q.w,q:q.q});
+    const cls=r.f>=0.999?"ok":r.f>0?"part":"bad";
+    const fb=el("div","fb "+cls);fb.append(el("b",null,cls==="ok"?"¡Correcto! +"+fmt(pv)+" pts":cls==="part"?"Casi. +"+fmt(pv*r.f)+" de "+fmt(pv)+" pts":"Todavía no. +0 pts"));
+    if(r.note)fb.append(el("p",null,r.note));
+    const kn=el("div","know");kn.append(Object.assign(el("b"),{textContent:"Para recordar: "}),document.createTextNode(q.e));
+    fbw.append(fb,kn);
+    btn.textContent=run.k===s.qs.length-1?"Ver mi nota":"Siguiente";btn.disabled=false;btn.scrollIntoView({block:"nearest",behavior:"smooth"});
+  };
+  app.append(top,card,fbw,btn);
+}
+/* resultado */
+function result(){
+  const s=ST[run.i];const earned=run.res.reduce((a,r)=>a+r.w*r.f,0);
+  const nota=Math.round(10*earned/run.tw*100)/100;
+  const prev=S[s.id];const intento=(prev?prev.intento:0)+1;
+  const now=new Date();const fecha=now.toLocaleString("es-EC",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  S[s.id]={nota,intento,fecha};save();
+  try{if(window.registrarNota)registrarNota({curso:"1.º BGU Historia",grupo:String(U.curso).replace(/^1 BGU\s*/,""),evaluacion:s.name,nombre:U.name,nota,intento})}catch(_e){}
+  app.replaceChildren();window.scrollTo(0,0);
+  const h=el("div");h.style.cssText="display:flex;flex-direction:column;gap:6px;padding-top:12px";
+  h.append(el("span","eyebrow","Quiz terminado"),el("h2",null,s.name));
+  const cert=el("div","cert");cert.append(el("span","eyebrow",CFG.asig+" · Primero BGU"));
+  const big=el("div","big");big.append(document.createTextNode(fmt(nota)),Object.assign(el("small"),{textContent:" / 10"}));
+  cert.append(big,el("span","scale",scale(nota)));
+  const dl=el("dl","meta");[["Estudiante",U.name],["Paralelo",U.curso],["Quiz",s.name],["Intento",String(intento)],["Fecha y hora",fecha]].forEach(([a,b])=>{dl.append(el("dt",null,a),el("dd",null,b))});cert.append(dl);
+  const shot=el("div","shot");const ico=el("span","ico","📸");const tx=el("div");tx.append(el("b",null,"Toma una captura de pantalla de esta nota"),el("span",null,"Envíala por la plataforma. Debe verse tu nombre, el quiz, la nota y la fecha."));shot.append(ico,tx);
+  const rv=el("div","card");rv.append(el("h3",null,"Cómo te fue en cada pregunta"));
+  const rl=el("div","rev");run.res.forEach((r,k)=>{const d=el("div");const c=r.f>=0.999?"ok":r.f>0?"part":"bad";d.append(Object.assign(el("span","d "+c)),el("span",null,(k+1)+". "+r.q));rl.append(d)});rv.append(rl);
+  rv.append(el("p","sm mut","Verde: bien. Amarillo: a medias. Rojo: para repasar. Puedes repetir el quiz para mejorar tu nota; vale el último intento."));
+  const again=el("button","btn alt","Repetir el quiz");again.type="button";again.onclick=()=>intro(run.i);
+  const back=el("button","btn","Volver al inicio");back.type="button";back.onclick=home;
+  app.append(h,cert,shot,rv,again,back);
+}
+home();
+</script>
+
+</body></html>

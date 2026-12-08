@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Quién hacía qué? La mujer en la comunidad primitiva</title>
+<style>
+:root{--ink:#1f1640;--mut:#5b5380;--v:#7c3aed;--pk:#ff4d8d;--or:#ff9f1c;--tl:#00bfa6;--bl:#2d9cff;--yl:#ffd23f;--gr:#22c55e;--rd:#ef4444;--bar:64px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#120c2b;color:var(--ink);font-family:"Trebuchet MS","Arial Rounded MT Bold",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+#wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,calc((100dvh - var(--bar)) * 16 / 9));aspect-ratio:16/9;container-type:inline-size;overflow:hidden;border-radius:1.2cqw;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.sl{position:absolute;inset:0;padding:2.2cqw 3.2cqw 3cqw;display:none;flex-direction:column;gap:1.3cqw;color:#fff}
+.sl.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(2.5cqw)}to{opacity:1;transform:none}}
+.th-a{background:linear-gradient(135deg,#00a896,#3ddc97 55%,#a7f3a0)}
+.th-b{background:linear-gradient(135deg,#2d6cff,#7c3aed 60%,#c026d3)}
+.th-c{background:linear-gradient(135deg,#ff7a18,#ff4d8d 60%,#c026d3)}
+.th-d{background:linear-gradient(135deg,#ff4d8d,#7c3aed 55%,#2d3bff)}
+.th-e{background:linear-gradient(135deg,#ffb703,#ff7a18 55%,#ff4d8d)}
+.th-0{background:linear-gradient(135deg,#7c3aed,#ff4d8d 55%,#ff9f1c)}
+.kick{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:1.55cqw;letter-spacing:.08em;text-transform:uppercase}
+.kick span.tag{background:rgba(255,255,255,.25);border-radius:5cqw;padding:.35cqw 1.4cqw}
+h1{font-size:5.6cqw;line-height:1.05;margin:0;text-shadow:0 .3cqw 0 rgba(0,0,0,.18)}
+h2{font-size:3.7cqw;line-height:1.1;margin:0;text-shadow:0 .2cqw 0 rgba(0,0,0,.18)}
+.lead{font-size:2.5cqw;font-weight:700;max-width:70cqw}
+.cols{display:grid;gap:1.6cqw;grid-template-columns:repeat(var(--n,2),1fr)}
+.card{background:#fff;color:var(--ink);border-radius:1.6cqw;padding:1.5cqw 1.8cqw;box-shadow:0 .5cqw 0 rgba(0,0,0,.18);border-top:.9cqw solid var(--c,var(--v));display:flex;flex-direction:column;gap:.6cqw;animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(1.5cqw)}to{opacity:1;transform:none}}
+.card h3{margin:0;font-size:2.6cqw;color:var(--c,var(--v))}
+.card .em{font-size:3.6cqw;line-height:1}
+.card p{margin:0;font-size:2.05cqw;line-height:1.3;font-weight:600}
+.quote{background:rgba(255,255,255,.93);color:var(--ink);border-radius:1.4cqw;border-left:.9cqw solid var(--yl);padding:1.1cqw 1.6cqw;font-size:2.1cqw;line-height:1.3;font-weight:700;box-shadow:0 .4cqw 0 rgba(0,0,0,.15)}
+.quote.dk{background:rgba(31,22,64,.88);color:#fff}
+.push{margin-top:auto}
+.mut{font-size:2.3cqw;font-weight:700}
+.steps{display:flex;gap:1.2cqw;align-items:stretch;margin-top:.6cqw}
+.step{flex:1;background:#fff;color:var(--ink);border-radius:1.6cqw;padding:1.4cqw;text-align:center;font-weight:800;font-size:2.2cqw;border-bottom:.8cqw solid var(--c);box-shadow:0 .5cqw 0 rgba(0,0,0,.18)}
+.step b{display:block;font-size:3.4cqw;margin-bottom:.3cqw}
+.arrow{align-self:center;font-size:3.4cqw;font-weight:900}
+.tip{position:absolute;right:2.4cqw;bottom:1.2cqw;display:flex;align-items:flex-end;gap:.7cqw;pointer-events:none}
+.tip .bub{background:#fff;color:var(--ink);font-weight:800;font-size:1.7cqw;padding:.7cqw 1.2cqw;border-radius:1.4cqw 1.4cqw .2cqw 1.4cqw;max-width:30cqw;box-shadow:0 .3cqw 0 rgba(0,0,0,.18)}
+.tip .mas{font-size:4.6cqw;line-height:1;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-.6cqw) rotate(-4deg)}}
+/* encuesta */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:1.3cqw}
+.opt{position:relative;display:flex;align-items:center;gap:1.3cqw;text-align:left;font:inherit;font-weight:800;font-size:2.25cqw;line-height:1.2;background:#fff;color:var(--ink);border:0;border-radius:1.6cqw;padding:1.3cqw 1.5cqw;box-shadow:0 .5cqw 0 rgba(0,0,0,.2);cursor:pointer;transition:transform .12s,background .2s;overflow:hidden;min-height:11cqw}
+.opt:active{transform:translateY(.4cqw);box-shadow:0 .1cqw 0 rgba(0,0,0,.2)}
+.opt .L{flex:none;width:4cqw;height:4cqw;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:2.2cqw}
+.opt .t{flex:1}
+.opt .v{flex:none;min-width:3.6cqw;text-align:center;font-size:2.2cqw;background:#efeaff;border-radius:5cqw;padding:.3cqw .9cqw;color:var(--v)}
+.opt .fill{position:absolute;left:0;bottom:0;height:.8cqw;background:var(--c);width:0;transition:width .35s}
+.opt.ok{background:#d9fbe5;outline:.5cqw solid var(--gr)}
+.opt.no{opacity:.45}
+.opt.ok::after{content:"✓";position:absolute;right:1.2cqw;top:.5cqw;font-size:3cqw;color:var(--gr);font-weight:900}
+.opt.pulse{animation:pulse .25s}
+@keyframes pulse{50%{transform:scale(1.03)}}
+.row{display:flex;gap:1.2cqw;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;font-weight:900;font-size:2cqw;border:0;border-radius:5cqw;padding:.9cqw 2.2cqw;background:#ffd23f;color:#3b2a00;box-shadow:0 .4cqw 0 rgba(0,0,0,.22);cursor:pointer}
+.btn:active{transform:translateY(.3cqw);box-shadow:0 .1cqw 0 rgba(0,0,0,.22)}
+.btn.alt{background:#fff;color:var(--v)}
+.btn.sm{font-size:1.7cqw;padding:.6cqw 1.6cqw}
+.hint{font-size:1.8cqw;font-weight:700;opacity:.95}
+.rev{background:#fff;color:var(--ink);border-radius:1.4cqw;border-left:.9cqw solid var(--gr);padding:1.1cqw 1.6cqw;font-size:2.05cqw;font-weight:700;animation:pop .4s both}
+.rev[hidden]{display:none}
+/* tabla */
+.tbl{width:100%;border-collapse:separate;border-spacing:0 .8cqw}
+.tbl th{font-size:1.6cqw;text-align:left;letter-spacing:.1em;text-transform:uppercase;padding:0 1.4cqw;color:#fff}
+.tbl td{background:#fff;color:var(--ink);font-size:2.05cqw;font-weight:700;padding:.9cqw 1.4cqw;vertical-align:middle}
+.tbl td:first-child{border-radius:1.2cqw 0 0 1.2cqw;border-left:.9cqw solid var(--c);color:var(--c);font-weight:900}
+.tbl td:last-child{border-radius:0 1.2cqw 1.2cqw 0}
+/* dnd */
+.dnd{display:grid;grid-template-columns:30% 1fr;gap:2cqw;flex:1;min-height:0}
+.bank{display:flex;flex-direction:column;gap:.8cqw;justify-content:flex-start}
+.chip{touch-action:none;user-select:none;cursor:grab;background:var(--c);color:#fff;font-weight:900;font-size:2.2cqw;text-align:center;padding:.8cqw 1cqw;border-radius:5cqw;box-shadow:0 .4cqw 0 rgba(0,0,0,.25)}
+.chip.sel{outline:.4cqw solid #fff;transform:scale(1.05)}
+.chip.ghost{position:fixed;z-index:50;pointer-events:none;opacity:.92;transform:scale(1.08) rotate(-3deg)}
+.slots{display:flex;flex-direction:column;gap:.8cqw}
+.slot{flex:1;display:flex;align-items:center;gap:1.2cqw;background:rgba(255,255,255,.92);color:var(--ink);border-radius:1.2cqw;padding:.5cqw 1.2cqw;font-size:1.95cqw;font-weight:700;border:.3cqw dashed #9b8bd6;min-height:5cqw}
+.slot .drop{flex:none;min-width:15cqw;min-height:4cqw;display:grid;place-items:center;border-radius:5cqw;background:#efeaff;color:var(--mut);font-size:1.6cqw}
+.slot.hot{border-color:var(--pk);background:#fff0f7}
+.slot.done{border:.3cqw solid var(--gr);background:#e5fbed}
+.slot.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-.8cqw)}50%{transform:translateX(.8cqw)}75%{transform:translateX(-.5cqw)}}
+/* cronómetro */
+.timer{font-size:6.5cqw;font-weight:900;text-align:center;line-height:1;text-shadow:0 .4cqw 0 rgba(0,0,0,.2)}
+.timer.sm{font-size:4.6cqw}
+.timer.end{animation:flash .5s infinite alternate}
+@keyframes flash{to{color:#ffd23f;transform:scale(1.06)}}
+ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.8cqw}
+ul.list li{background:rgba(255,255,255,.95);color:var(--ink);border-radius:1.3cqw;padding:.9cqw 1.5cqw;font-size:2.1cqw;font-weight:700;display:flex;gap:1.3cqw;align-items:center;box-shadow:0 .35cqw 0 rgba(0,0,0,.15)}
+ul.list li b{flex:none;width:3.4cqw;height:3.4cqw;border-radius:50%;background:var(--v);color:#fff;display:grid;place-items:center;font-size:1.9cqw}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center;gap:1.4cqw}
+.big{font-size:9cqw;line-height:1;animation:bob 2.4s ease-in-out infinite}
+/* barra de control */
+#bar{height:var(--bar);flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;background:#120c2b;color:#fff;font-weight:800}
+#bar button{font:inherit;font-weight:900;font-size:16px;border:0;border-radius:30px;padding:10px 16px;cursor:pointer;background:#2c2160;color:#fff;white-space:nowrap}
+#bar button:hover{background:#3b2d80}
+#bar button.go{background:#ffd23f;color:#3b2a00}
+#bar button:disabled{opacity:.35;cursor:default}
+#bar button.warn{background:#ff4d8d}
+#prog{flex:1;height:10px;background:#2c2160;border-radius:10px;overflow:hidden;min-width:60px}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00bfa6,#ffd23f,#ff4d8d);transition:width .3s}
+#cnt{font-size:15px;min-width:64px;text-align:center}
+/* menú */
+#menu{position:fixed;inset:0;background:rgba(18,12,43,.96);z-index:60;display:none;flex-direction:column;padding:18px 22px;color:#fff;overflow:auto}
+#menu.on{display:flex}
+#menu h3{margin:0 0 12px;font-size:24px;display:flex;justify-content:space-between;align-items:center}
+#menu .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+#menu button.t{font:inherit;text-align:left;border:0;border-radius:14px;padding:10px 12px;color:#fff;font-weight:800;font-size:15px;cursor:pointer;background:#2c2160;display:flex;gap:10px;align-items:center}
+#menu button.t b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff}
+#menu button.t.cur{outline:3px solid #ffd23f}
+#menu .x{font:inherit;font-weight:900;border:0;border-radius:30px;padding:8px 18px;background:#ffd23f;color:#3b2a00;cursor:pointer;font-size:16px}
+.cf{position:fixed;top:-40px;font-size:30px;pointer-events:none;z-index:70;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(420deg);opacity:.3}}
+@media (max-width:700px){#bar button{padding:9px 11px;font-size:14px}#cnt{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="wrap"><div id="stage"></div></div>
+  <div id="bar">
+    <button id="home" title="Ir al inicio">⟲ Inicio</button>
+    <button id="prev">← Atrás</button>
+    <div id="prog"><i></i></div>
+    <span id="cnt">1 / 1</span>
+    <button id="menuB">☰ Ir a…</button>
+    <button id="next" class="go">Siguiente →</button>
+    <button id="fs">⛶ Pantalla completa</button>
+  </div>
+</div>
+<div id="menu"><h3><span>Ir a una diapositiva</span><button class="x" id="mx">Cerrar ✕</button></h3><div class="g" id="mg"></div></div>
+<script>
+"use strict";
+/* ============ CONTENIDO ============ */
+const TH={a:"th-a",b:"th-b",c:"th-c",d:"th-d",e:"th-e",z:"th-0"};
+const COL=["#7c3aed","#ff4d8d","#ff9f1c","#00bfa6"];
+const QZ_COLOR="#ff4d8d";
+const S=[];
+const add=o=>S.push(o);
+
+add({th:"z",type:"cover",emoji:"🏺",kick:"Historia · 1.º BGU · tres períodos",title:"¿Quién hacía qué?<br>La mujer en la comunidad primitiva",lead:"Rol y prestigio de la mujer según lo que hacía y lo que el grupo le reconocía. Con casos de Perú y Ecuador.",tip:"¡Vamos a investigar como arqueólogos!"});
+
+add({th:"z",type:"steps",kick:"Hoja de ruta",title:"Tres períodos, un camino",steps:[["1","Período 1","Conocer las tres funciones","#00bfa6"],["2","Período 2","Analizar evidencias y casos","#2d9cff"],["3","Período 3","Quiz y ficha individual","#ff4d8d"]],
+ quotes:["<b>Destreza CS.H.5.1.14:</b> analizar y evaluar el rol y prestigio de la mujer en la comunidad primitiva a partir de su función productiva, social y cultural.","<b>Meta:</b> explicar qué hacían las mujeres en estos grupos y qué prestigio tenían, distinguiendo evidencia de hipótesis."]});
+
+add({th:"a",type:"poll",kick:"Período 1 · Anticipación",tag:"10 min",title:"Lo que ya vimos del Paleolítico",ask:"¿Cómo conseguían alimento los grupos del Paleolítico?",
+ opts:["Cultivando maíz en chacras","Cazando, pescando y recolectando, y compartiendo el alimento","Comprando en mercados","Criando ganado en haciendas"],ok:1,
+ why:"Eran bandas nómadas. La pregunta de hoy es quién hacía cada tarea y cuánto se valoraba.",tip:"Levanten la mano por su opción."});
+
+add({th:"a",type:"poll",kick:"Período 1 · Anticipación",tag:"Opinión",title:"¿Quién aportaba más alimento?",ask:"Todavía no hay respuesta correcta: opina con lo que sabes.",
+ opts:["Quienes cazaban animales grandes","Quienes recolectaban frutos, raíces y semillas","Más o menos por igual","Depende del lugar y de la época"],ok:null,
+ quote:"Guarda tu opinión: al final de la clase 3 veremos si cambió.",tip:"Sin miedo a equivocarse."});
+
+add({th:"b",type:"cards",kick:"Período 1 · Construcción",tag:"Nivel 2",title:"Tres funciones para analizar un rol",n:3,
+ cards:[["🌽","Productiva","Lo que aporta al sustento: alimento, herramientas, vasijas, tejidos.","#ff9f1c"],["🤝","Social","Cómo se organiza el grupo: cuidado de las crías, parentesco, decisiones.","#00bfa6"],["🔮","Cultural","Lo que se transmite: saberes de plantas, relatos, ritos, arte.","#7c3aed"]],
+ quote:"<b>Prestigio:</b> el valor y el respeto que un grupo da a una persona por lo que hace. Se puede analizar, pero es difícil de medir en sociedades sin escritura."});
+
+add({th:"b",type:"cards",kick:"Período 1 · Construcción",tag:"Función productiva",title:"Función productiva",n:2,
+ cards:[["🐚","Recolección y pesca","Recolectar frutos, raíces, semillas y mariscos exigía conocer el territorio y las estaciones. En muchos grupos cazadores-recolectores conocidos, la recolección aportaba una parte importante del alimento (varía según el lugar).","#ff9f1c"],["🧺","Herramientas y utensilios","Fabricar y usar raspadores, cestas, redes y recipientes era parte del trabajo diario. No sabemos con certeza quién hacía cada tarea en todos los grupos.","#00bfa6"]],
+ quote:"<b>Hipótesis muy discutida:</b> el conocimiento de las plantas que tenían quienes recolectaban pudo contribuir al origen de la agricultura."});
+
+add({th:"b",type:"cards",kick:"Período 1 · Construcción",tag:"Función social",title:"Función social y prestigio",n:2,
+ cards:[["👶","Cuidado y organización","Cuidar a las crías, mantener la unidad del grupo y compartir el alimento eran tareas esenciales para que la banda sobreviviera.","#00bfa6"],["🌳","Parentesco por línea materna","Una hipótesis plantea que en algunas comunidades la descendencia se contaba por la madre. Hoy se discute cuán general fue.","#ff4d8d"]],
+ quote:"Prestigio posible: quien da vida, asegura el alimento diario y enseña a los demás recibe respeto. Es una interpretación, no una prueba escrita."});
+
+add({th:"b",type:"cards",kick:"Período 1 · Construcción",tag:"Función cultural",title:"Función cultural",n:2,
+ cards:[["📖","Transmisión de saberes","Qué planta alimenta, cuál cura, dónde hay agua: se enseñaba hablando y haciendo. Esa memoria colectiva era una riqueza del grupo.","#7c3aed"],["🎨","Arte y símbolos","Las figurillas femeninas de muchas culturas antiguas muestran que la mujer ocupaba un lugar simbólico. Qué significaban exactamente se discute.","#ff9f1c"]],
+ quote:"Dos palabras clave de hoy: <b>evidencia</b> (lo que se encontró) e <b>hipótesis</b> (lo que se supone a partir de eso)."});
+
+add({th:"b",type:"table",kick:"Período 1 · Construcción",tag:"Ejemplos",title:"¿Qué función cumple? Ejemplos para analizar",
+ head:["Situación","Función"],
+ rows:[["Quienes vivían en la costa de Santa Elena recolectaban mariscos y raíces.","Productiva: aporta alimento diario.","#ff9f1c"],["Una mujer mayor cuida a las crías mientras el grupo busca comida.","Social: permite que el grupo se organice y sobreviva.","#00bfa6"],["Se enseña con el ejemplo qué planta cura y dónde hay agua.","Cultural: se transmite un saber a la siguiente generación.","#7c3aed"],["Hoy: una comunera de la sierra guarda semillas de papa para la próxima siembra.","Las tres a la vez: sustenta, organiza y transmite.","#2d9cff"]],
+ quote:"<b>Idea clave:</b> una misma tarea puede cumplir varias funciones. Por eso el rol de la mujer es difícil de reducir a una sola etiqueta."});
+
+add({th:"b",type:"cards",kick:"Período 1 · Construcción",tag:"Ejemplo de Ecuador",title:"Cultura Las Vegas (Santa Elena): ¿qué sabemos?",n:2,
+ cards:[["🔎","Evidencia","Cultura precerámica de la costa de Santa Elena, aprox. 8000-4600 a. C. Su sitio principal (OGSE-80) es uno de los mayores cementerios precerámicos de Sudamérica, con restos de al menos 192 personas. Se han hallado restos de plantas como calabaza y llerén, y huesos de venado, peces y mariscos.","#2d9cff"],["💭","Hipótesis","Que el conocimiento de plantas de quienes recolectaban ayudó a iniciar prácticas de cultivo. Es una explicación posible, no una prueba: no sabemos con certeza quién hacía cada tarea.","#ef4444"]],
+ quote:"Pregúntate: ¿qué evidencia nos dice qué comían? ¿Cuál nos diría quién lo conseguía?"});
+
+add({th:"b",type:"dnd",kick:"Período 1 · Construcción",tag:"Práctica 1",title:"Une cada concepto con su significado",
+ pairs:[["Productiva","Lo que la persona aporta al sustento del grupo."],["Social","Cómo se organiza y se cuida el grupo."],["Cultural","Saberes, relatos, ritos y arte que se transmiten."],["Prestigio","El respeto que el grupo da por lo que alguien hace."],["Evidencia","Lo que se encontró: un hueso, una tumba, una figurilla."],["Hipótesis","Una explicación que se propone, pero no está probada."]],
+});
+
+add({th:"b",type:"poll",kick:"Período 1 · Construcción",tag:"Práctica 2",title:"¿Qué función es?",ask:"Un grupo de la costa recolectaba mariscos y raíces, y una mujer mayor enseñaba a las jóvenes cuáles se podían comer.",
+ opts:["Solo productiva","Solo cultural","Productiva y cultural a la vez","Ninguna de las tres"],ok:2,
+ why:"Recolectar sustenta al grupo (productiva) y enseñar qué comer transmite un saber (cultural). Una misma tarea puede cumplir varias funciones."});
+
+add({th:"b",type:"task",kick:"Período 1 · Construcción",tag:"Taller 1 · cuaderno",title:"Cuadro de las tres funciones",
+ text:"Dibuja un cuadro de tres columnas: <b>productiva · social · cultural</b>. Escribe dos ejemplos en cada columna con lo visto hoy. Trabajas solo.",secs:300,
+ quote:"<b>Tarea para la casa 1 (20 min):</b> anota tres tareas de cuidado o de trabajo que hagan mujeres de tu familia y di a qué función corresponde cada una."});
+
+add({th:"c",type:"poll",kick:"Período 1 · Pregunta retadora 1",tag:"Reto",title:"Sin escritura, ¿cómo sabemos qué hacían las mujeres?",ask:"Elige la opción más sólida.",
+ opts:["Porque alguien lo escribió en esa época","Combinando evidencias: huesos, tumbas, herramientas y restos de plantas","Porque siempre fue así","Porque lo contaron los abuelos de los abuelos"],ok:1,
+ why:"No hay textos de esa época. Se reconstruye con evidencias materiales, y se compara con grupos actuales con cautela.",tip:"¡Reto para pensar!"});
+
+add({th:"c",type:"cards",kick:"Período 2 · Caso 1",tag:"Perú",title:"La tumba de Wilamaya Patjxa (Perú)",n:2,
+ cards:[["🔎","Evidencia","En Wilamaya Patjxa, en los Andes de Perú, se halló una tumba de hace unos 9 000 años con puntas de proyectil y herramientas para procesar animales. Se estimó que era una mujer y un análisis de proteínas dentales lo confirmó (estudio de Haas y colaboradores, Science Advances, 2020).","#2d9cff"],["💭","Hipótesis","Que algunas mujeres cazaban. Otros investigadores piden cautela: no se sabe si era común ni si las herramientas eran suyas para cazar o tenían otro sentido.","#ef4444"]],
+ quote:"La evidencia es un hallazgo concreto. La hipótesis es lo que decidimos concluir de él."});
+
+add({th:"c",type:"poll",kick:"Período 2 · Evidencia o hipótesis",tag:"Reto",title:"Evidencia o hipótesis",ask:"«Las mujeres de estos grupos cazaban siempre.»",
+ opts:["Es una evidencia comprobada","Es una hipótesis que va más allá de un solo hallazgo","Es un dato que no sirve","Es una opinión sin relación con la tumba"],ok:1,
+ why:"Una tumba permite pensar que algunas mujeres cazaron, pero no prueba que fuera lo habitual. Falta más evidencia."});
+
+add({th:"c",type:"cards",kick:"Período 2 · Caso 2",tag:"Ecuador",title:"Las figurillas de Valdivia (Ecuador)",n:2,
+ cards:[["🔎","Evidencia","En la costa de Santa Elena, la cultura Valdivia (aprox. 3500-1800 a. C.) dejó pequeñas figurillas, en su mayoría femeninas, de piedra y arcilla. Ya cultivaban y hacían cerámica.","#2d9cff"],["💭","Hipótesis","Que representan fertilidad, rituales o antepasadas, o que mujeres hacían las vasijas y figurillas. Ninguna está comprobada.","#ef4444"]],
+ quote:"¿Qué otra evidencia necesitaríamos para confirmar cuál hipótesis es más probable?"});
+
+add({th:"c",type:"cards",kick:"Período 2 · Caso 3",tag:"Datos",title:"¿Cuántas mujeres cazaban?",n:2,
+ cards:[["📊","Evidencia A · América antigua","En una revisión de 429 personas de 107 sitios de América, 27 tenían herramientas de caza mayor: 11 eran mujeres y 15 hombres (según el mismo estudio de 2020). Eso sugiere una participación femenina de entre 30 % y 50 %.","#2d9cff"],["🌍","Evidencia B · grupos actuales","Un estudio de 2023 revisó 63 sociedades cazadoras-recolectoras documentadas: en 50 había mujeres que cazaban, y en 36 de 41 con datos suficientes lo hacían a propósito. Ojo: son sociedades recientes, no del pasado.","#00bfa6"]],
+ quote:"<b>Pregunta retadora:</b> ¿qué cuidado debemos tener al comparar el pasado remoto con grupos actuales?"});
+
+add({th:"c",type:"poll",kick:"Período 2 · Pregunta retadora 2",tag:"Reto",title:"El museo del «hombre cazador»",ask:"Un museo muestra «el hombre cazador» y «la mujer cuidando», sin más información. ¿Cuál es el problema histórico?",
+ opts:["Ninguno: así lo muestran todos los museos","Que presenta como hecho lo que es una interpretación influida por ideas de hoy","Que no incluye animales","Que usa colores equivocados"],ok:1,
+ why:"Los museos y los libros interpretan. Sin evidencia que lo respalde, esa imagen es una hipótesis y puede reflejar prejuicios del presente."});
+
+add({th:"c",type:"task",kick:"Período 2 · Estudio de caso integrador",tag:"Caso didáctico",title:"El campamento de la costa",
+ text:"<b>Caso inventado para practicar:</b> en un campamento antiguo de la costa ecuatoriana se hallan conchas, espinas de pescado, semillas carbonizadas, dos punzones de hueso, fogones y una tumba con un adulto y un collar de conchas.",
+ list:["¿Qué se puede afirmar con seguridad (evidencia)?","¿Qué es solo hipótesis? ¿Quién era el adulto? ¿Quién usaba los punzones?","¿Qué hallazgo nuevo cambiaría tu conclusión?"],secs:300});
+
+add({th:"c",type:"poll",kick:"Período 2 · Debate individual",tag:"Reto",title:"¿Prestigio es lo mismo que poder?",ask:"Piensa y escribe dos líneas. Después, tu postura. Si aportaban gran parte del alimento y los saberes, ¿tenían igual poder de decisión?",
+ opts:["Sí: aportar mucho da prestigio y poder","No: aportar no garantiza decidir","Depende del grupo y de la evidencia","No se puede saber con lo que hay"],ok:null,
+ quote:"¿Qué evidencia mostraría quién decidía en un grupo sin escritura?"});
+
+add({th:"c",type:"task",kick:"Período 2 · Construcción",tag:"Taller 2 · cuaderno",title:"Evidencia, hipótesis y lo que falta",
+ text:"Haz una tabla de tres columnas con los casos de Perú y de Valdivia: <b>evidencia · hipótesis · qué faltaría para confirmarla</b>. Trabajas solo.",secs:300});
+
+add({th:"c",type:"task",kick:"Período 2 · Construcción",tag:"Nivel 4 · aplicar",title:"De ellas a mi comunidad",
+ text:"Piensa en una mujer de tu familia o de tu barrio. En tu cuaderno responde:",
+ list:["¿Qué función productiva, social y cultural cumple?","¿Se valora ese trabajo tanto como el de los demás? ¿Por qué sí o por qué no?","¿Qué se parece y qué cambió respecto a los grupos que estudiamos?"],secs:360});
+
+add({th:"e",type:"quotes",kick:"Período 2 · Cierre",tag:"Tarea",title:"Tarea para la casa 2",
+ quotes:["<b>20 min:</b> con un asistente de IA y la ayuda de un adulto, pregunta qué sabemos de la vida de las mujeres en la cultura Valdivia. Anota dos datos en el cuaderno y verifica uno con otra fuente confiable.","<b>Pregunta de control:</b> ¿el asistente separó lo que se encontró de lo que se supone? Si no lo hizo, hazlo tú en tu cuaderno."]});
+
+add({th:"d",type:"center",kick:"Período 3 · Consolidación",tag:"Quiz",emoji:"🎯",title:"Quiz de retroalimentación",
+ lead:"Diez preguntas con explicación inmediata. Las últimas son retadoras. Votamos por mano levantada y revisamos juntos.",
+ quote:"Después trabajarás en tu ficha individual: es la actividad que se califica."});
+
+const QS=[
+ ["Un grupo de recolectores de Santa Elena sacaba mariscos y raíces. Esa tarea cumple una función:",["Social únicamente","Productiva, porque aporta alimento al grupo","Cultural únicamente","Ninguna"],1,"Aporta al sustento. Además, enseñar a hacerlo cumple una función cultural."],
+ ["La tumba de Wilamaya Patjxa (Perú, 9 000 años) es:",["Una hipótesis sobre quién cazaba","Una evidencia que permite proponer una hipótesis","Una prueba de que todas las mujeres cazaban","Un mito sin fundamento"],1,"El hallazgo es la evidencia; que algunas mujeres cazaran es una hipótesis que otros discuten."],
+ ["Sobre las figurillas femeninas de Valdivia, ¿cuál afirmación es una evidencia?",["Representan a una diosa de la fertilidad","Existen figurillas, en su mayoría femeninas, de hace miles de años","Las hacían solo mujeres","Se usaban en un ritual anual"],1,"Que existan es el hallazgo. Lo demás son hipótesis."],
+ ["¿Qué pudo dar prestigio a las mujeres en estos grupos?",["Tener más tierras que los demás","Asegurar alimento diario, cuidar a las crías y transmitir saberes","Cobrar tributos","Comandar ejércitos"],1,"Son interpretaciones razonables: eran tareas esenciales para que el grupo sobreviviera."],
+ ["La idea de que la agricultura nació de quienes recolectaban plantas debe tratarse como:",["Un hecho comprobado","Una hipótesis discutida","Una leyenda sin valor","Un dato de la Colonia"],1,"No hay registros escritos de esa época: se propone a partir de evidencias indirectas."],
+ ["En muchas familias del campo, mujeres seleccionan y guardan las semillas para la siembra. Eso cumple funciones:",["Solo productiva","Productiva, social y cultural a la vez","Solo social","Solo cultural"],1,"Sustenta a la familia, organiza el trabajo y transmite un saber de generación en generación."],
+ ["Un arqueólogo afirma: «las mujeres eran las que inventaron la agricultura». ¿Cómo debe tratarse esa frase?",["Como un hecho probado","Como una hipótesis que necesita más evidencia","Como una mentira","Como una leyenda colonial"],1,"Es una explicación discutida. Hay restos de plantas, pero no sabemos quién las cultivaba."],
+ ["En una tumba se halla un collar de conchas junto a un esqueleto. ¿Qué se puede afirmar con seguridad?",["Que era una mujer de alto rango","Que a esa persona se le enterró con un collar de conchas","Que era una cazadora","Que el collar era mágico"],1,"Lo seguro es el hallazgo. Sexo, rango o significado serían hipótesis."],
+ ["Un estudio halló mujeres que cazaban en 50 de 63 sociedades cazadoras actuales. ¿Prueba que todas las mujeres del pasado cazaban?",["Sí, porque es la mayoría","No: son sociedades actuales y la comparación exige cautela","Sí, porque lo dice un estudio","No tiene ninguna relación"],1,"Sirve para cuestionar la idea de que «solo cazaban los hombres», pero no es una prueba del pasado."],
+ ["Un museo muestra solo «hombres cazadores». ¿Qué crítica histórica es válida?",["Que falta evidencia que respalde esa imagen única","Que no tiene fotografías","Que el museo es nuevo","Que no hay animales"],0,"Presentar una interpretación como si fuera un hecho puede reflejar prejuicios del presente."]
+];
+QS.forEach((q,k)=>add({th:"d",type:"poll",kick:"Período 3 · Quiz · pregunta "+(k+1)+" de "+QS.length,tag:k>=6?"Retadora":"Quiz",title:q[0],ask:"",opts:q[1],ok:q[2],why:q[3]}));
+
+add({th:"e",type:"task",kick:"Período 3 · Consolidación",tag:"Ficha individual · se califica",title:"«Mujeres en el origen: rol y prestigio»",
+ list:["Cuadro: función productiva, social y cultural de la mujer en un grupo primitivo, con un ejemplo de cada una.","Del caso de Perú o de Valdivia: una evidencia, una hipótesis y qué faltaría para confirmarla.","Una frase: el prestigio de la mujer en estos grupos y en qué te basas."],
+ quote:"<b>Se califica sobre 10:</b> tres funciones con ejemplos · evidencia frente a hipótesis · justificación del prestigio · ejemplo de Ecuador o tu comunidad · claridad. Trabajas solo.",secs:1200});
+
+add({th:"e",type:"list",kick:"Período 3 · Cierre",tag:"Metacognición",title:"Mi opinión, antes y ahora",
+ list:["¿Quién aportaba más alimento? Revisa tu opinión del período 1: ¿cambió o se mantiene? ¿Qué evidencia la cambió?","Semáforo de aprendizaje: verde (lo explico), amarillo (con dudas), rojo (necesito ayuda).","Próximo tema: la mujer griega (Safo, Aspasia, Hipatia)."],
+ quote:"Para salir de clase: escribe una pregunta que todavía tengas sobre las mujeres en las sociedades antiguas.",tip:"¡Buen trabajo, equipo!"});
+
+/* ============ MOTOR ============ */
+const $=s=>document.querySelector(s);
+const stage=$("#stage");
+let cur=0,els=[];
+const esc=s=>s;
+const head=(s)=>`<div class="kick"><span>${s.kick||""}</span>${s.tag?`<span class="tag">${s.tag}</span>`:""}</div>`;
+const fmt=n=>String(Math.floor(n/60)).padStart(1,"0")+":"+String(n%60).padStart(2,"0");
+
+function confetti(n=18,list=["🎉","⭐","✨","🔥","💥","🦙"]){
+  for(let i=0;i<n;i++){const e=document.createElement("span");e.className="cf";e.textContent=list[i%list.length];
+    e.style.left=Math.random()*96+"vw";e.style.animationDelay=Math.random()*.4+"s";document.body.append(e);setTimeout(()=>e.remove(),2300)}}
+
+function build(s,idx){
+  const d=document.createElement("section");d.className="sl "+TH[s.th];d.dataset.i=idx;
+  let h="";
+  const tip=s.tip?`<div class="tip"><div class="bub">${s.tip}</div><div class="mas">🦙</div></div>`:"";
+  const quote=s.quote?`<div class="quote push">${s.quote}</div>`:"";
+  switch(s.type){
+   case "cover":h=`<div class="kick"><span>${s.kick}</span></div><div class="center"><div class="big">${s.emoji}</div><h1>${s.title}</h1><div class="lead">${s.lead}</div></div>`;break;
+   case "steps":h=`${head(s)}<h2>${s.title}</h2><div class="steps">${s.steps.map((x,i)=>(i?`<div class="arrow">➜</div>`:"")+`<div class="step" style="--c:${x[3]}"><b>${x[0]}</b>${x[1]}<br><span style="font-weight:700">${x[2]}</span></div>`).join("")}</div>${s.quotes.map(q=>`<div class="quote ${s.quotes[0]===q?"push":""}">${q}</div>`).join("")}`;break;
+   case "cards":h=`${head(s)}<h2>${s.title}</h2><div class="cols" style="--n:${s.n}">${s.cards.map(c=>`<div class="card" style="--c:${c[3]}"><div class="em">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join("")}</div>${quote}`;break;
+   case "table":h=`${head(s)}<h2>${s.title}</h2><table class="tbl"><tr>${s.head.map(x=>`<th>${x}</th>`).join("")}</tr>${s.rows.map(r=>`<tr><td style="--c:${r[2]}">${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>${quote}`;break;
+   case "poll":h=`${head(s)}<h2>${s.title}</h2>${s.ask?`<div class="mut">${s.ask}</div>`:""}<div class="opts" data-poll>${s.opts.map((o,i)=>`<button class="opt" data-i="${i}" style="--c:${COL[i%4]}"><span class="L">${"ABCD"[i]}</span><span class="t">${o}</span><span class="v">0</span><span class="fill"></span></button>`).join("")}</div>
+     <div class="row"><button class="btn" data-act="rev">${s.ok==null?"Ver resultados":"Ver respuesta"}</button><button class="btn alt sm" data-act="clr">Borrar votos</button><span class="hint">Cada mano levantada = un toque en la opción.</span></div>
+     <div class="rev" hidden></div>${quote}`;break;
+   case "dnd":h=`${head(s)}<h2>${s.title}</h2><div class="dnd"><div class="bank"></div><div class="slots"></div></div><div class="row"><button class="btn alt sm" data-act="rst">Reiniciar actividad</button><span class="hint" data-msg>Arrastra cada concepto o tócalo y luego toca su significado.</span></div>`;break;
+   case "task":h=`${head(s)}<h2>${s.title}</h2>${s.text?`<div class="quote">${s.text}</div>`:""}${s.list?`<ul class="list">${s.list.map((x,i)=>`<li><b>${i+1}</b>${x}</li>`).join("")}</ul>`:""}${quote}<div class="timer${s.list?" sm":""}" data-t="${s.secs}">${fmt(s.secs)}</div><div class="row" style="justify-content:center"><button class="btn" data-act="go">Iniciar</button><button class="btn alt" data-act="rt">Reiniciar tiempo</button></div>`;break;
+   case "quotes":h=`${head(s)}<h2>${s.title}</h2>${s.quotes.map(q=>`<div class="quote">${q}</div>`).join("")}`;break;
+   case "center":h=`${head(s)}<div class="center"><div class="big">${s.emoji}</div><h2>${s.title}</h2><div class="lead">${s.lead}</div></div>${quote}`;break;
+   case "list":h=`${head(s)}<h2>${s.title}</h2><ul class="list">${s.list.map((x,i)=>`<li><b>${i+1}</b>${x}</li>`).join("")}</ul>${quote}`;break;
+  }
+  d.innerHTML=h+tip;
+  initSlide(d,s);
+  return d;
+}
+
+function initSlide(d,s){
+  if(s.type==="poll"){
+    const opts=[...d.querySelectorAll(".opt")];const votes=opts.map(()=>0);let shown=false;
+    const paint=()=>{const tot=votes.reduce((a,b)=>a+b,0)||1;opts.forEach((o,i)=>{o.querySelector(".v").textContent=votes[i];o.querySelector(".fill").style.width=(100*votes[i]/tot)+"%"})};
+    opts.forEach((o,i)=>o.onclick=()=>{if(shown)return;votes[i]++;o.classList.remove("pulse");void o.offsetWidth;o.classList.add("pulse");paint()});
+    d.querySelector('[data-act="clr"]').onclick=()=>{votes.fill(0);shown=false;opts.forEach(o=>o.classList.remove("ok","no"));d.querySelector(".rev").hidden=true;paint()};
+    d.querySelector('[data-act="rev"]').onclick=()=>{
+      shown=true;const rv=d.querySelector(".rev");
+      if(s.ok==null){const tot=votes.reduce((a,b)=>a+b,0);rv.innerHTML=tot?"<b>Resultados de la clase:</b> "+opts.map((o,i)=>`${"ABCD"[i]}: ${Math.round(100*votes[i]/tot)} %`).join(" · ")+". No hay respuesta única: justifica tu opinión con evidencia.":"Aún no hay votos. Toca las opciones según las manos levantadas.";}
+      else{opts.forEach((o,i)=>{o.classList.toggle("ok",i===s.ok);o.classList.toggle("no",i!==s.ok)});rv.innerHTML="<b>Respuesta:</b> "+s.opts[s.ok]+". "+s.why;confetti(14)}
+      rv.hidden=false};
+  }
+  if(s.type==="dnd"){
+    const bank=d.querySelector(".bank"),slots=d.querySelector(".slots"),msg=d.querySelector("[data-msg]");
+    const order=s.pairs.map((_,i)=>i).sort(()=>Math.random()-.5);let done=0,sel=null;
+    const colors=["#7c3aed","#ff4d8d","#ff9f1c","#00bfa6","#2d9cff","#ef4444"];
+    const setup=()=>{bank.innerHTML="";slots.innerHTML="";done=0;sel=null;msg.textContent="Arrastra cada concepto o tócalo y luego toca su significado.";
+      s.pairs.forEach((p,i)=>{const sl=document.createElement("div");sl.className="slot";sl.dataset.i=i;sl.innerHTML=`<div class="drop">suelta aquí</div><div>${p[1]}</div>`;slots.append(sl);
+        sl.onclick=()=>{if(sel&&!sl.classList.contains("done"))tryDrop(sel,sl)}});
+      order.forEach(i=>{const c=document.createElement("div");c.className="chip";c.dataset.i=i;c.style.setProperty("--c",colors[i%6]);c.textContent=s.pairs[i][0];bank.append(c);drag(c)})};
+    function tryDrop(chip,sl){
+      if(+chip.dataset.i===+sl.dataset.i){sl.classList.add("done");const dr=sl.querySelector(".drop");dr.textContent=chip.textContent;dr.style.background=chip.style.getPropertyValue("--c");dr.style.color="#fff";dr.style.fontWeight="900";chip.remove();sel=null;done++;
+        if(done===s.pairs.length){msg.textContent="¡Completaste todos los conceptos!";confetti(24)}}
+      else{sl.classList.remove("bad");void sl.offsetWidth;sl.classList.add("bad");chip.classList.remove("sel");sel=null;msg.textContent="Casi: prueba con otro significado."}}
+    function drag(c){
+      let ghost=null,moved=false,sx=0,sy=0;
+      c.addEventListener("pointerdown",e=>{e.preventDefault();c.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;moved=false});
+      c.addEventListener("pointermove",e=>{if(!c.hasPointerCapture(e.pointerId))return;
+        if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)>8){moved=true;ghost=c.cloneNode(true);ghost.className="chip ghost";ghost.style.setProperty("--c",c.style.getPropertyValue("--c"));ghost.style.width=c.offsetWidth+"px";document.body.append(ghost);c.style.opacity=".35"}
+        if(ghost){ghost.style.left=e.clientX-ghost.offsetWidth/2+"px";ghost.style.top=e.clientY-ghost.offsetHeight/2+"px";
+          slots.querySelectorAll(".slot").forEach(x=>x.classList.remove("hot"));const t=document.elementFromPoint(e.clientX,e.clientY);const sl=t&&t.closest&&t.closest(".slot");if(sl&&!sl.classList.contains("done"))sl.classList.add("hot")}});
+      c.addEventListener("pointerup",e=>{
+        if(moved){const t=ghost?(ghost.style.display="none",document.elementFromPoint(e.clientX,e.clientY)):null;if(ghost)ghost.remove();ghost=null;c.style.opacity="";
+          slots.querySelectorAll(".slot").forEach(x=>x.classList.remove("hot"));const sl=t&&t.closest&&t.closest(".slot");if(sl&&!sl.classList.contains("done"))tryDrop(c,sl)}
+        else{bank.querySelectorAll(".chip").forEach(x=>x.classList.remove("sel"));if(sel===c){sel=null}else{sel=c;c.classList.add("sel")}}});
+      c.addEventListener("pointercancel",()=>{if(ghost)ghost.remove();ghost=null;c.style.opacity=""});
+    }
+    d.querySelector('[data-act="rst"]').onclick=setup;setup();
+  }
+  if(s.type==="task"){
+    const t=d.querySelector(".timer");let left=s.secs,iv=null;const b=d.querySelector('[data-act="go"]');
+    const stop=()=>{clearInterval(iv);iv=null;b.textContent="Iniciar"};
+    b.onclick=()=>{if(iv){stop();b.textContent="Continuar";return}
+      if(left<=0){left=s.secs}t.classList.remove("end");iv=setInterval(()=>{left--;t.textContent=fmt(Math.max(0,left));if(left<=0){stop();t.classList.add("end");confetti(10,["⏰","⭐"])}},1000);b.textContent="Pausa"};
+    d.querySelector('[data-act="rt"]').onclick=()=>{stop();left=s.secs;t.textContent=fmt(left);t.classList.remove("end")};
+    d._stop=()=>{if(iv){clearInterval(iv);iv=null;b.textContent="Continuar"}};
+  }
+}
+
+function mount(){stage.innerHTML="";els=S.map((s,i)=>{const d=build(s,i);stage.append(d);return d})}
+function show(n){
+  const prev=els[cur];if(prev&&prev._stop)prev._stop();
+  cur=Math.max(0,Math.min(S.length-1,n));els.forEach((e,i)=>e.classList.toggle("on",i===cur));
+  $("#cnt").textContent=(cur+1)+" / "+S.length;$("#prog i").style.width=((cur+1)/S.length*100)+"%";
+  $("#prev").disabled=cur===0;$("#next").disabled=cur===S.length-1;
+  try{history.replaceState(null,"","#"+(cur+1))}catch(e){}
+  document.querySelectorAll("#menu .t").forEach((b,i)=>b.classList.toggle("cur",i===cur));
+}
+$("#next").onclick=()=>show(cur+1);
+$("#prev").onclick=()=>show(cur-1);
+let hc=null;
+$("#home").onclick=()=>{const b=$("#home");
+  if(!hc){b.textContent="¿Reiniciar todo?";b.classList.add("warn");hc=setTimeout(()=>{hc=null;b.textContent="⟲ Inicio";b.classList.remove("warn")},3000);return}
+  clearTimeout(hc);hc=null;b.textContent="⟲ Inicio";b.classList.remove("warn");mount();show(0);buildMenu()};
+function buildMenu(){const g=$("#mg");g.innerHTML="";S.forEach((s,i)=>{const b=document.createElement("button");b.className="t";b.style.setProperty("--c",{a:"#00bfa6",b:"#7c3aed",c:"#ff7a18",d:"#ff4d8d",e:"#ffb703",z:"#2d6cff"}[s.th]);
+  const t=(s.title||"").replace(/<br>/g," ").replace(/<[^>]+>/g,"");b.innerHTML=`<b>${i+1}</b><span>${t}</span>`;b.onclick=()=>{$("#menu").classList.remove("on");show(i)};g.append(b)})}
+$("#menuB").onclick=()=>{$("#menu").classList.add("on");show(cur)};
+$("#mx").onclick=()=>$("#menu").classList.remove("on");
+async function fs(){try{if(document.fullscreenElement){await document.exitFullscreen()}else{await document.documentElement.requestFullscreen()}}catch(e){$("#fs").textContent="Pantalla completa no disponible"}}
+$("#fs").onclick=fs;
+document.addEventListener("fullscreenchange",()=>{$("#fs").textContent=document.fullscreenElement?"⛶ Salir de pantalla completa":"⛶ Pantalla completa"});
+addEventListener("keydown",e=>{
+  if(e.target.closest&&e.target.closest("input,textarea"))return;
+  if($("#menu").classList.contains("on")){if(e.key==="Escape")$("#menu").classList.remove("on");return}
+  if(["ArrowRight","PageDown"].includes(e.key)){e.preventDefault();show(cur+1)}
+  else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();show(cur-1)}
+  else if(e.key==="Home")show(0);else if(e.key==="End")show(S.length-1);
+  else if(e.key==="f"||e.key==="F")fs();else if(e.key==="m"||e.key==="M")$("#menuB").click()});
+let tx=null;
+stage.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+stage.addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>80){dx<0?show(cur+1):show(cur-1)}},{passive:true});
+mount();buildMenu();
+const h0=parseInt((location.hash||"").slice(1));show(h0>0?h0-1:0);
+</script>
+</body>
+</html>
