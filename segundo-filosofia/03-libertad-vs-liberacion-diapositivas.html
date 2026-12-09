@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>Libertad vs. Liberación</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+:root{--bg:#FFF6E3;--surface:#FFFFFF;--ink:#1D1B3A;--muted:#55527A;--line:#E6D9BD;
+ --accent:#6B3FA0;--accent2:#E8590C;--accent-ink:#FFFFFF;--accent-soft:#EBDFFA;
+ --ochre:#9A5B00;--ochre-soft:#FFEAB8;--bad:#C2255C;--bad-soft:#FFE0EB;--ok:#168A4A;--ok-soft:#D7F5E3;
+ --c1:#E8590C;--c2:#1C7ED6;--c3:#9C36B5;--c4:#2B8A3E;
+ --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{font-size:clamp(18px,1.1vw + 12px,26px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.45;padding-block:.5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:2.4em;font-weight:800}h2{font-size:1.8em;font-weight:800;margin-bottom:.45em;color:var(--accent)}h3{font-size:1.12em;font-weight:800;margin-bottom:.25em}
+p{margin:.3em 0 .7em}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.top{display:flex;gap:.6em;padding:.5em 1em;align-items:center;flex:none;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff}
+.top .brand{white-space:nowrap;font:800 .8em var(--display);letter-spacing:.08em;text-transform:uppercase;margin-right:auto}
+.dots{display:flex;gap:.3em;flex-wrap:wrap}
+.dots button{border:2px solid #ffffffaa;background:transparent;color:#fff;border-radius:999px;min-width:1.9em;height:1.9em;font-weight:700;font-size:.78em;padding:0}
+.dots button.on{background:#fff;color:var(--accent);border-color:#fff}.dots button.done{background:#ffffff33}
+.top .btn.ghost{color:#fff;border-color:#fff}
+.paso{display:none}.paso.on{display:block}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.1em;align-items:start}
+.art{border-radius:1em;overflow:hidden;border:3px solid var(--ink);box-shadow:.35em .35em 0 var(--ink);background:#fff}
+.art svg{display:block;width:100%;height:auto}
+.art figcaption{font-size:.72em;background:var(--ink);color:#fff;padding:.25em .7em}
+figure{margin:0}
+.tag{display:inline-block;font:800 .78em var(--display);letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:#fff;padding:.25em .8em;border-radius:999px;margin-bottom:.5em}
+.lead{font-size:1.2em;color:var(--muted)}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:1em;padding:.9em 1.2em;margin-block:.65em}
+.panel.hl{border-left:.5em solid var(--accent)}
+.panel.warn{background:var(--ochre-soft);border-color:#F2C45A}
+.grid{display:grid;gap:.7em;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))}.grid>*{min-width:0}
+.cards{display:grid;gap:.7em;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));margin-block:.6em}
+.card{border-radius:1em;padding:.8em 1em;color:#fff;box-shadow:0 .2em 0 #0003}
+.card h3{color:#fff}.card p{margin:.2em 0 0;font-size:.95em}
+.card:nth-child(4n+1){background:var(--c1)}.card:nth-child(4n+2){background:var(--c2)}.card:nth-child(4n+3){background:var(--c3)}.card:nth-child(4n+4){background:var(--c4)}
+.card .em{font-size:1.8em;line-height:1}
+.note{font-size:.9em;color:var(--muted)}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:.7em;padding:.55em 1.1em;font-weight:800;box-shadow:0 .18em 0 #0003}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
+.sort .pool,.sort .buckets{display:flex;flex-wrap:wrap;gap:.6em}
+.sort .pool{min-height:3em;padding:.6em;border:3px dashed var(--accent2);border-radius:.9em;margin-bottom:.8em;background:#fff8}
+.item{border:2px solid var(--ink);background:#FFE066;border-radius:.7em;padding:.45em .8em;text-align:left;max-width:100%;touch-action:manipulation;box-shadow:0 .15em 0 #0003;font-weight:700}
+.item.sel{background:var(--accent-soft);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.item.ok{border-color:var(--ok);background:var(--ok-soft);box-shadow:none}.item.bad{border-color:var(--bad);background:var(--bad-soft);box-shadow:none}
+.bucket{flex:1 1 13em;min-width:0;border:3px solid var(--bc,var(--accent));background:#fff;border-radius:.9em;padding:.6em;min-height:6.5em;cursor:pointer}
+.bucket:nth-child(4n+1){--bc:var(--c1)}.bucket:nth-child(4n+2){--bc:var(--c2)}.bucket:nth-child(4n+3){--bc:var(--c3)}.bucket:nth-child(4n+4){--bc:var(--c4)}
+.bucket h3{margin:0 0 .4em;color:var(--bc)}
+.bucket.over,.bucket.target{background:var(--accent-soft)}
+.bucket .in{display:flex;flex-direction:column;gap:.4em}
+.bucket .why{display:block;font-size:.85em;color:var(--muted);margin-top:.2em;font-weight:400}
+.score{font-weight:800;margin-top:.6em}
+.opts{display:grid;gap:.5em;margin-block:.6em}
+.opt{border:3px solid var(--line);background:#fff;border-radius:.8em;padding:.6em .9em;text-align:left;font-weight:700}
+.opt:hover{border-color:var(--accent2)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}.opt.x{opacity:.55}
+.fb{display:none;margin-top:.6em}.fb.show{display:block}
+.chip{border:3px solid var(--line);background:#fff;border-radius:.8em;padding:.45em .9em;font-weight:800}
+.chip.v{border-color:var(--ok)}.chip.a{border-color:#E6A100}.chip.r{border-color:var(--bad)}
+.chip.sel{color:#fff}.chip.v.sel{background:var(--ok)}.chip.a.sel{background:#E6A100}.chip.r.sel{background:var(--bad)}
+.rv{display:flex;gap:.8em;align-items:center;justify-content:space-between;flex-wrap:wrap}.rv p{margin:0;flex:1 1 18em}
+.ans{display:none;margin-top:.5em;width:100%}.panel.show .ans{display:block}
+.ord .pool{display:flex;flex-wrap:wrap;gap:.6em;margin-bottom:.8em}
+.ord .done{display:flex;flex-direction:column;gap:.35em}
+.ord .done div{background:var(--ok-soft);border:2px solid var(--ok);border-radius:.7em;padding:.3em .8em;display:flex;gap:.8em}
+.ord .done b{min-width:4.2em;font-family:var(--display)}.ord .item.no{border-color:var(--bad);background:var(--bad-soft)}
+table{border-collapse:collapse;width:100%;min-width:34em}
+th,td{border:1px solid var(--line);padding:.45em .6em;text-align:left;vertical-align:top;font-size:.88em}
+th{background:var(--accent);color:#fff}tbody th{background:var(--accent-soft);color:var(--ink)}
+.scroll{overflow-x:auto}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr));gap:.6em;margin-block:.6em}
+.mini figure{border:3px solid var(--ink);border-radius:.8em;overflow:hidden;background:#fff}
+.mini svg{display:block;width:100%;height:auto}.mini figcaption{padding:.3em .5em;font-size:.78em;font-weight:800;text-align:center}
+.mini figcaption small{display:block;font-weight:400;color:var(--muted)}
+.nav{background:#fff;border-top:3px solid var(--ink);padding:.5em 1em;flex:none}
+.nav .in{display:flex;justify-content:space-between;gap:.6em;align-items:center}
+.nav .cnt{font-weight:800;color:var(--muted);font-size:.9em;text-align:center}
+.nav button:disabled{opacity:.4;cursor:default}
+@media (prefers-reduced-motion:no-preference){.paso.on{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
+#shell{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;min-height:calc(100vh - 1rem)}
+#stage{width:min(100%,calc((100vh - 1rem)*16/9));aspect-ratio:16/9;container-type:inline-size;background:var(--bg);border:3px solid var(--ink);border-radius:.8rem;overflow:hidden}
+#frame{height:100%;display:flex;flex-direction:column;font-size:1.5cqw}
+.pasos{flex:1;min-height:0;overflow:auto;padding:.9em 1.6em}
+#shell:fullscreen{min-height:100vh}#shell:fullscreen #stage{width:min(100vw,calc(100vh*16/9));border:0;border-radius:0}
+h1{font-size:2.2em}h2{font-size:1.65em}
+@media(max-width:700px){
+ .split{grid-template-columns:1fr}.split .art{order:-1}
+ #stage{aspect-ratio:auto;container-type:normal;border:0;border-radius:0;overflow:visible}
+ #frame{height:auto;font-size:1rem;display:block}.pasos{overflow:visible;padding:.5rem 0 5.5rem}
+ .top{flex-wrap:wrap}.top .brand{white-space:normal;flex:1 1 100%}
+ .nav{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:.6rem max(16px,env(safe-area-inset-right,0px)) calc(.6rem + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+ h1{font-size:1.9rem}h2{font-size:1.5rem}}
+
+.sort .item{font-size:.86em;padding:.3em .6em}.sort .pool{padding:.4em;margin-bottom:.5em;gap:.4em}.sort .bucket{min-height:4em;padding:.4em .6em}.sort .bucket h3{margin:0 0 .2em}.sort .buckets{gap:.5em}
+#arena .opt{padding:.4em .8em}#arena .panel{margin-block:.35em}.paso h2{margin-bottom:.3em}.score{margin-top:.3em}
+.hud{display:flex;gap:.8em;flex-wrap:wrap;align-items:center;margin:.3em 0}
+.hud .pill{background:#fff;border:3px solid var(--ink);border-radius:999px;padding:.15em .8em;font-weight:800}
+.tbar{height:.7em;background:#fff;border:2px solid var(--ink);border-radius:99px;overflow:hidden;margin:.3em 0 .5em}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent2),#FFD43B);transform-origin:left}
+.big{font-size:2.6em;font-weight:800;font-family:var(--display);color:var(--accent2)}
+.cite{border-left:.4em solid var(--accent2);padding:.2em .9em;background:#fff;border-radius:0 .8em .8em 0;font-style:italic}
+.who{display:grid;gap:.6em;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));margin-block:.5em}
+.who div{background:#fff;border:3px solid var(--ink);border-radius:.9em;padding:.5em .8em;box-shadow:.25em .25em 0 var(--ink)}
+.who b{display:block;font-family:var(--display);color:var(--accent)}
+.bag{display:flex;flex-wrap:wrap;gap:.5em;margin:.5em 0}
+.bag .chip{font-size:1em}.bag .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.vote .opt{display:flex;gap:.6em;align-items:center}.vote .opt b{background:var(--accent2);color:#fff;border-radius:50%;min-width:1.7em;height:1.7em;display:inline-flex;align-items:center;justify-content:center}
+.pulse{animation:pp 1.2s ease-in-out infinite}@keyframes pp{50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+</style>
+</head><body>
+<div id="shell"><div id="stage"><div id="frame">
+ <div class="top"><span class="brand">2 BGU · Filosofía · Libertad vs. Liberación</span><div class="dots" id="dots"></div><button class="btn ghost" id="fs" style="padding:.25em .7em;font-size:.8em">Pantalla completa</button></div>
+ <main class="pasos"><section class="paso" id="paso-1"><span class="tag">2 BGU · Filosofía · Clase 1 de 2</span><h2>Libertad vs. Liberación</h2><div class="split"><div><p class="lead">¿Ser libre es solo poder elegir… o también es salir de lo que nos oprime? Hoy lo descubrimos jugando. Trabajas de forma individual.</p><div class="panel hl"><h3>Tu misión de hoy</h3><p>Distinguir libertad de liberación en la filosofía latinoamericana y reconocer ejemplos en Ecuador. Destreza CS.F.5.3.5.</p></div><button class="btn pulse" onclick="go(1)">¡Empezamos!</button></div><figure class="art"><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Un ave libre y una cadena rota"><rect width="400" height="240" fill="#FFF1D6"/><circle cx="330" cy="50" r="28" fill="#FFD43B"/><path d="M0 205 Q100 180 200 205 T400 195 V240 H0Z" fill="#6B3FA0" opacity=".3"/><g fill="none" stroke="#1D1B3A" stroke-width="9"><rect x="40" y="150" width="62" height="34" rx="17"/><rect x="88" y="150" width="62" height="34" rx="17" stroke-dasharray="40 200"/></g><g fill="none" stroke="#1D1B3A" stroke-width="9"><rect x="160" y="165" width="50" height="30" rx="15" transform="rotate(25 185 180)"/></g><g transform="translate(210 40)"><ellipse cx="70" cy="62" rx="52" ry="30" fill="#E8590C" stroke="#1D1B3A" stroke-width="5"/><path d="M60 50 Q95 -5 135 15 Q108 30 92 55Z" fill="#FF922B" stroke="#1D1B3A" stroke-width="5"/><circle cx="34" cy="52" r="5" fill="#1D1B3A"/><path d="M20 60 L-4 66 L20 72Z" fill="#FFD43B" stroke="#1D1B3A" stroke-width="3"/><path d="M118 70 L160 88 L118 84Z" fill="#E8590C" stroke="#1D1B3A" stroke-width="5"/></g></svg><figcaption>Un ave libre y una cadena rota</figcaption></figure></div></section><section class="paso" id="paso-2"><span class="tag">Calentamiento · Levanta la mano</span><h2>¿Esta persona es libre?</h2><p>Una joven de una comunidad rural puede elegir cualquier colegio del país, pero el más cercano queda a cuatro horas caminando y no hay transporte. Vota con la mano o pulsa tu opción.</p><div id="v1"></div></section><section class="paso" id="paso-3"><span class="tag">Concepto 1</span><h2>Libertad: poder elegir</h2><div class="split"><div><p class="lead">En la tradición europea moderna, la libertad es la capacidad de cada persona de pensar, decidir y actuar sin ser obligada.</p><div class="panel hl"><h3>Ideas clave</h3><p>• El centro es el <b>individuo</b>.<br>• Pregunta: «¿qué quiero hacer yo?»<br>• Se protege con derechos: expresión, voto, conciencia.</p></div></div><div class="who"><div><b>Libre expresión</b>Decir lo que pienso</div><div><b>Libre elección</b>Estudiar lo que quiero</div><div><b>Libre voto</b>Elegir autoridades</div></div></div></section><section class="paso" id="paso-4"><span class="tag">Concepto 2</span><h2>Liberación: salir de la dominación</h2><div class="split"><div><p class="lead">En América Latina, la filosofía de la liberación parte de una realidad: pueblos con dependencia, pobreza y exclusión heredadas de la colonia.</p><div class="panel hl"><h3>Ideas clave</h3><p>• El centro son los <b>pueblos oprimidos</b>.<br>• Pregunta: «¿qué nos oprime y cómo salimos juntos?»<br>• Pide condiciones reales para que la libertad llegue a todos.</p></div></div><div class="cite">«No basta con poder elegir si las condiciones para elegir no existen.»<br><small>Idea central de la liberación latinoamericana</small></div></div></section><section class="paso" id="paso-5"><span class="tag">Voces de América Latina</span><h2>¿Quiénes la pensaron?</h2><div class="who"><div><b>Paulo Freire</b>Brasil · <i>Pedagogía del oprimido</i>: educarse para transformar el mundo.</div><div><b>Enrique Dussel</b>Argentina · <i>Filosofía de la liberación</i>: pensar desde los excluidos.</div><div><b>Leopoldo Zea</b>México · pensar América desde su propia historia.</div><div><b>Augusto Salazar Bondy</b>Perú · ¿Existe una filosofía de nuestra América?</div></div><p class="note">Pregunta para la clase: ¿por qué pensarían desde los oprimidos y no desde los palacios?</p></section><section class="paso" id="paso-6"><span class="tag">Comparar</span><h2>Libertad frente a liberación</h2><div class="scroll"><table><tr><th></th><th>Libertad</th><th>Liberación</th></tr><tr><th>Sujeto</th><td>La persona</td><td>Los pueblos y grupos oprimidos</td></tr><tr><th>Pregunta</th><td>¿Qué quiero hacer?</td><td>¿Qué nos oprime y cómo salimos?</td></tr><tr><th>Punto de partida</th><td>Derechos y elección individual</td><td>Realidad de dominación y desigualdad</td></tr><tr><th>Meta</th><td>Decidir sin coacción</td><td>Transformar las condiciones injustas</td></tr><tr><th>Ejemplo</th><td>Votar por quien prefiero</td><td>Defender un territorio entre todos</td></tr></table></div><div class="panel warn"><p><b>Ojo:</b> no son enemigas. La liberación busca que la libertad sea real para todos.</p></div></section><section class="paso" id="paso-7"><span class="tag">Juego 1 · Con el puntero</span><h2>Libertad o liberación</h2><p>Pasa al frente y arrastra cada frase a su caja. Luego pulsa Revisar.</p><div class="sort" id="g1"></div></section><section class="paso" id="paso-8"><span class="tag">Juego 2 · Línea del tiempo</span><h2>Liberación en Ecuador</h2><p>Pulsa los hechos del más antiguo al más reciente.</p><div class="ord" id="g2"></div></section><section class="paso" id="paso-9"><span class="tag">Votación · Levanta la mano</span><h2>La pregunta de la liberación</h2><div id="v2"></div></section><section class="paso" id="paso-10"><span class="tag">Pensamiento crítico · Individual</span><h2>Mi cuaderno</h2><div class="panel hl"><h3>Escribe cuatro líneas</h3><p>1) Una situación de tu barrio, colegio o Ecuador donde hay libertad pero falta liberación.<br>2) ¿Quién queda atrás?<br>3) ¿Qué hace falta para cambiarlo entre todos?<br>4) ¿Qué puedes hacer tú?</p></div><div class="panel warn"><p>Escribe en tu cuaderno. No hace falta entregar nada hoy.</p></div></section><section class="paso" id="paso-11"><span class="tag">Juego final · Individual</span><h2>Arena de la liberación</h2><p class="note">10 retos, 3 vidas, 22 segundos por reto. Responder rápido da más puntos y las rachas suman bonus.</p><div id="arena"></div></section><section class="paso" id="paso-12"><span class="tag">Cierre</span><h2>Semáforo final</h2><div class="panel"><h3>¿Cómo voy?</h3><div id="sem"></div></div><div class="panel hl"><h3>Pregunta guía</h3><p>¿Se puede ser libre sin liberación? Respóndela en tres líneas en tu cuaderno.</p></div></section></main>
+<div class="nav"><div class="in"><button class="btn ghost" id="prev">← Anterior</button><span class="cnt" id="cnt"></span><button class="btn" id="next">Siguiente →</button></div></div>
+</div></div></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pasos=$$('.paso');let cur=0;const seen=new Set();const dots=$('#dots');
+pasos.forEach((_,i)=>{const b=document.createElement('button');b.textContent=i+1;b.setAttribute('aria-label','Diapositiva '+(i+1));b.onclick=()=>go(i);dots.appendChild(b)});
+function go(n){cur=Math.max(0,Math.min(pasos.length-1,n));seen.add(cur);
+ pasos.forEach((p,i)=>p.classList.toggle('on',i===cur));
+ [...dots.children].forEach((d,i)=>{d.classList.toggle('on',i===cur);d.classList.toggle('done',i!==cur&&seen.has(i))});
+ $('#prev').disabled=cur===0;$('#next').disabled=cur===pasos.length-1;$('#cnt').textContent='Diapositiva '+(cur+1)+' de '+pasos.length;
+ try{history.replaceState(null,'','#paso-'+(cur+1))}catch(e){}
+ window.scrollTo(0,0);$('.pasos').scrollTop=0}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('#shell').requestFullscreen()}catch(e){$('#fs').textContent='No disponible aquí'}};
+document.addEventListener('fullscreenchange',()=>{$('#fs').textContent=document.fullscreenElement?'Salir':'Pantalla completa'});
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test((e.target||{}).tagName))return;if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
+(function(){const h=location.hash.match(/paso-(\d+)/);go(h?+h[1]-1:0)})();
+// ---- clasificar: arrastrar con el puntero o tocar y tocar ----
+function sortGame(host,buckets,items){
+  const H=$(host);let sel=null;const place={};
+  H.innerHTML='<div class="pool"></div><div class="buckets"></div><div class="row" style="margin-top:.8em"><button class="btn" data-a="chk">Revisar</button><button class="btn ghost" data-a="rst">Reiniciar</button></div><div class="score"></div>';
+  const pool=H.querySelector('.pool'),bk=H.querySelector('.buckets'),sc=H.querySelector('.score');
+  const els=items.map((it,i)=>{const b=document.createElement('button');b.className='item';b.textContent=it[0];b.draggable=true;
+    b.onclick=e=>{e.stopPropagation();sel=(sel===i?null:i);paint()};
+    b.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(i));sel=i;paint()};return b});
+  const bEls=buckets.map((t,j)=>{const d=document.createElement('div');d.className='bucket';d.innerHTML='<h3>'+t+'</h3><div class="in"></div>';
+    d.onclick=()=>{if(sel!==null){place[sel]=j;sel=null;sc.textContent='';paint()}};
+    d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');
+    d.ondrop=e=>{e.preventDefault();d.classList.remove('over');const i=+e.dataTransfer.getData('text/plain');place[i]=j;sel=null;sc.textContent='';paint()};
+    bk.appendChild(d);return d});
+  pool.onclick=()=>{if(sel!==null){delete place[sel];sel=null;paint()}};
+  pool.ondragover=e=>e.preventDefault();
+  pool.ondrop=e=>{e.preventDefault();delete place[+e.dataTransfer.getData('text/plain')];sel=null;paint()};
+  function paint(){
+    pool.innerHTML='';bEls.forEach(d=>{d.querySelector('.in').innerHTML='';d.classList.toggle('target',sel!==null)});
+    els.forEach((b,i)=>{b.classList.toggle('sel',sel===i);b.classList.remove('ok','bad');const old=b.querySelector('.why');if(old)old.remove();
+      (place[i]===undefined?pool:bEls[place[i]].querySelector('.in')).appendChild(b)});
+    if(!els.some((_,i)=>place[i]===undefined))pool.innerHTML='<span class="note">¡Todas ubicadas! Pulsa Revisar.</span>';}
+  H.querySelector('[data-a=chk]').onclick=()=>{let ok=0;
+    els.forEach((b,i)=>{const good=place[i]===items[i][1];if(good)ok++;b.classList.remove('ok','bad');b.classList.add(place[i]===undefined?'bad':(good?'ok':'bad'));
+      const old=b.querySelector('.why');if(old)old.remove();const w=document.createElement('span');w.className='why';w.textContent=(good?'Correcto. ':'Mira otra vez. ')+items[i][2];b.appendChild(w)});
+    sc.textContent='Aciertos: '+ok+' de '+items.length+(ok===items.length?' · ¡Misión cumplida!':'')};
+  H.querySelector('[data-a=rst]').onclick=()=>{Object.keys(place).forEach(k=>delete place[k]);sel=null;sc.textContent='';paint()};
+  paint();
+}
+// ---- ordenar ----
+function orderGame(host,items){const H0=$(host);H0.innerHTML='<div class="pool"></div><div class="done"></div><div class="score"></div><div class="row" style="margin-top:.6em"><button class="btn ghost">Reiniciar</button></div>';
+ const pool=H0.querySelector('.pool'),dn=H0.querySelector('.done'),sc=H0.querySelector('.score');let nxt=0,err=0;
+ function start(){nxt=0;err=0;pool.innerHTML='';dn.innerHTML='';sc.textContent='Ordenados: 0 de '+items.length;
+  shuffle(items.map((x,i)=>i)).forEach(i=>{const b=document.createElement('button');b.className='item';b.textContent=items[i][0];
+   b.onclick=()=>{if(i===nxt){b.remove();const d=document.createElement('div');d.innerHTML='<b>'+items[i][1]+'</b><span>'+items[i][0]+'. '+items[i][2]+'</span>';dn.appendChild(d);nxt++;
+    sc.textContent=nxt===items.length?'¡Línea completa! Errores: '+err+'.':'Ordenados: '+nxt+' de '+items.length}
+   else{err++;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),700)}};pool.appendChild(b)})}
+ H0.querySelector('button.ghost').onclick=start;start()}
+// ---- votación: el docente cuenta manos o cada estudiante pulsa ----
+function vote(host,q){const H=$(host);
+ H.innerHTML='<div class="panel hl"><h3>'+q.q+'</h3></div><div class="opts vote"></div><div class="panel fb"></div>';
+ const o=H.querySelector('.opts'),fb=H.querySelector('.fb');
+ q.o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<b>'+'ABCD'[i]+'</b><span>'+t+'</span>';
+  b.onclick=()=>{[...o.children].forEach((x,k)=>{x.classList.remove('right','wrong');x.classList.add(k===q.a?'right':(k===i?'wrong':'x'))});
+   fb.classList.add('show');fb.innerHTML=(i===q.a?'<b>¡Eso!</b> ':'<b>Casi.</b> ')+q.e};o.appendChild(b)})}
+// ---- semáforo ----
+function semaforo(host,arr){arr.forEach(t=>{const w=document.createElement('div');w.className='row';w.style.marginBlock='.3em';w.innerHTML='<b style="flex:1 1 14em">'+t+'</b>';
+ [['v','Lo entiendo'],['a','Dudas'],['r','Repasar']].forEach(([c,l])=>{const b=document.createElement('button');b.className='chip '+c;b.textContent=l;
+  b.onclick=()=>{[...w.querySelectorAll('.chip')].forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};w.appendChild(b)});$(host).appendChild(w)})}
+// ---- juego final: 3 vidas, racha y reloj ----
+function arena(host,Q,titles){const H=$(host);
+ H.innerHTML='<div class="hud"><span class="pill" id="aV"></span><span class="pill" id="aP"></span><span class="pill" id="aR"></span><span class="pill" id="aN"></span></div><div class="tbar"><i id="aT"></i></div><div class="panel hl"><h3 id="aQ"></h3></div><div class="opts" id="aO"></div><div class="panel fb" id="aE"></div><div class="row"><button class="btn" id="aS">Siguiente</button></div>';
+ let i=0,v=3,pts=0,rach=0,best=0,lock=false,tm=null,t0=0,order;const DUR=22000;
+ const hud=()=>{$('#aV').textContent='Vidas: '+'♥'.repeat(v)+'♡'.repeat(3-v);$('#aP').textContent='Puntos: '+pts;$('#aR').textContent='Racha: '+rach;$('#aN').textContent='Reto '+Math.min(i+1,Q.length)+' de '+Q.length};
+ function end(){clearInterval(tm);const ok=pts;let t=titles[0];titles.forEach(x=>{if(ok>=x[0])t=x});
+  $('#aQ').textContent='Fin del juego';$('#aO').innerHTML='';$('#aT').style.width='0';$('#aS').textContent='Jugar otra vez';$('#aS').onclick=()=>{i=0;v=3;pts=0;rach=0;best=0;load()};
+  $('#aE').className='panel fb show';$('#aE').innerHTML='<div class="big">'+pts+' puntos</div><p><b>Rango: '+t[1]+'</b></p><p>Mejor racha: '+best+'. '+t[2]+'</p>';hud()}
+ function resolve(k,timeout){if(lock)return;lock=true;clearInterval(tm);const q=Q[i];
+  [...$('#aO').children].forEach(x=>{const idx=+x.dataset.i;x.classList.add(idx===q[2]?'right':(idx===k?'wrong':'x'))});
+  const good=k===q[2];
+  if(good){rach++;best=Math.max(best,rach);const bonus=Math.round((1-(Date.now()-t0)/DUR)*50);pts+=100+Math.max(0,bonus)+(rach>=3?30:0)}else{rach=0;v--}
+  $('#aE').className='panel fb show';$('#aE').innerHTML=(good?'<b>¡Punto!</b> ':(timeout?'<b>Se acabó el tiempo.</b> ':'<b>Casi.</b> '))+q[3];
+  hud();$('#aS').textContent=(v<=0||i===Q.length-1)?'Ver resultado':'Siguiente';$('#aS').disabled=false}
+ function load(){if(i===0&&!order)order=Q;lock=false;const q=Q[i];hud();$('#aS').disabled=true;$('#aS').textContent='Siguiente';$('#aS').onclick=()=>{if(v<=0||i===Q.length-1)end();else{i++;load()}};
+  $('#aE').className='panel fb';$('#aE').innerHTML='';$('#aQ').textContent=q[0];const o=$('#aO');o.innerHTML='';
+  shuffle(q[1].map((t,k)=>[t,k])).forEach(([t,k],n)=>{const b=document.createElement('button');b.className='opt';b.dataset.i=k;b.textContent='ABCD'[n]+') '+t;b.onclick=()=>resolve(k,false);o.appendChild(b)});
+  t0=Date.now();clearInterval(tm);const bar=$('#aT');bar.style.width='100%';
+  tm=setInterval(()=>{const f=1-(Date.now()-t0)/DUR;bar.style.width=Math.max(0,f*100)+'%';if(f<=0)resolve(-1,true)},100)}
+ load()}
+
+
+vote('#v1',{q:'¿Qué diríamos de su situación?',o:['Tiene libertad total: puede elegir cualquier colegio','Tiene libertad en el papel, pero le falta liberarse de la desigualdad que le impide elegir','No existe ninguna libertad en Ecuador'],a:1,e:'La ley le permite elegir, pero las condiciones reales no. Esa distancia entre libertad formal y condiciones reales es lo que la liberación quiere cerrar.'});
+sortGame('#g1',['Libertad','Liberación'],[
+ ['Elijo yo mismo qué estudiar',0,'Decisión individual.'],
+ ['Un pueblo se organiza para terminar con la dominación que sufre',1,'Acción colectiva contra la opresión.'],
+ ['Nadie me obliga a pensar de una manera',0,'Libertad de conciencia.'],
+ ['Educarse para transformar el mundo (Freire)',1,'Pedagogía del oprimido.'],
+ ['Tengo libertad de expresión en mis redes',0,'Derecho individual.'],
+ ['Las comunidades se unen para defender sus derechos sobre el territorio',1,'Sujeto colectivo.'],
+ ['Puedo votar por quien yo quiera',0,'Libertad política individual.'],
+ ['Romper la dependencia económica y cultural de los países poderosos',1,'Meta de la liberación.']]);
+orderGame('#g2',[
+ ['Abolición de la esclavitud en Ecuador','1851','Se reconoce la libertad legal de las personas esclavizadas.'],
+ ['Revolución Liberal de Eloy Alfaro','1895','Reformas contra el poder de las élites y la Iglesia: educación laica y derechos civiles.'],
+ ['Dolores Cacuango y las escuelas indígenas bilingües','Década de 1940','Educación propia para los pueblos indígenas, en Cayambe.'],
+ ['Levantamiento indígena nacional','1990','Los pueblos indígenas exigen territorio, derechos y reconocimiento.'],
+ ['Constitución de Montecristi','2008','Ecuador se define intercultural y plurinacional y reconoce el sumak kawsay.']]);
+vote('#v2',{q:'Para la filosofía de la liberación, la pregunta central es…',o:['¿Qué quiero hacer yo?','¿Qué nos oprime a mí y a mi pueblo, y cómo salimos juntos?','¿Cómo gano más dinero?'],a:1,e:'La liberación parte del «nosotros» oprimido y busca transformar las condiciones, no solo elegir dentro de ellas.'});
+arena('#arena',[
+ ['¿Qué destaca la libertad en su sentido clásico europeo?',['La capacidad de la persona de elegir y decidir','La unión de todo un pueblo contra un opresor','Obedecer sin discutir','Cambiar de país'],0,'La libertad pone el centro en el individuo que decide.'],
+ ['La filosofía de la liberación nace…',['En América Latina, desde la experiencia de dominación y dependencia','En Atenas, en el siglo V a. C.','En los salones de París','En la Edad Media europea'],0,'Surge en los años 60 y 70 desde la realidad latinoamericana.'],
+ ['¿Quién escribió «Pedagogía del oprimido»?',['Paulo Freire','Enrique Dussel','Simón Bolívar','Platón'],0,'Freire, brasileño: educar para transformar la realidad.'],
+ ['Puedo elegir colegio, pero no tengo cómo llegar. Falta…',['Liberación de las condiciones que me lo impiden','Más tareas','Más feriados','Más redes sociales'],0,'La libertad formal no basta sin condiciones reales.'],
+ ['Para la liberación, el sujeto principal es…',['Los pueblos y grupos oprimidos, en colectivo','Solo el individuo aislado','Únicamente los gobernantes','Los turistas'],0,'Es un «nosotros» que se organiza.'],
+ ['¿Qué hecho ecuatoriano muestra un proceso de liberación colectiva?',['El levantamiento indígena de 1990','Una compra en el supermercado','Un partido de fútbol','Cambiar la foto de perfil'],0,'Los pueblos indígenas se organizaron para exigir derechos.'],
+ ['Augusto Salazar Bondy se preguntó…',['Si América Latina tiene una filosofía propia o solo copia la europea','Cómo calcular el PIB de un país','Si Dios existe','Cuál es la mejor forma de gobierno'],0,'Su obra: «¿Existe una filosofía de nuestra América?»'],
+ ['Libertad y liberación ¿se oponen del todo?',['No: la liberación busca condiciones reales para que la libertad de todos sea posible','Sí, son exactamente lo mismo','Sí, y nunca se relacionan','La liberación elimina toda libertad'],0,'Se complementan: la liberación hace real la libertad.'],
+ ['Dolores Cacuango impulsó…',['Escuelas indígenas bilingües en Cayambe','La Revolución Liberal de 1895','La abolición de la esclavitud de 1851','La Constitución de 2008'],0,'Defendió la educación propia de los pueblos indígenas.'],
+ ['¿Qué resume mejor a la liberación?',['Organizarse para transformar condiciones de dominación','Quedarse callado','Esperar que todo cambie solo','Copiar modelos extranjeros'],0,'Es acción colectiva para cambiar lo injusto.']],
+ [[0,'Aprendiz de la liberación','Repasa las diapositivas y vuelve a jugar.'],[700,'Voz de los pueblos','Muy bien, ya distingues los dos conceptos.'],[1100,'Filósofo o filósofa andina','Dominas la diferencia con ejemplos.'],[1400,'Maestro de la liberación','Resultado excelente.']]);
+semaforo('#sem',['Distingo libertad de liberación','Conozco voces latinoamericanas (Freire, Dussel, Zea, Salazar Bondy)','Reconozco ejemplos de liberación en Ecuador']);
+</script></body></html>
