@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>Imperio carolingio y feudalismo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+:root{--bg:#FFF6E3;--surface:#FFFFFF;--ink:#1D1B3A;--muted:#55527A;--line:#E6D9BD;
+ --accent:#8A4B12;--accent2:#E8590C;--accent-ink:#FFFFFF;--accent-soft:#F6E3C8;
+ --ochre:#9A5B00;--ochre-soft:#FFEAB8;--bad:#C2255C;--bad-soft:#FFE0EB;--ok:#168A4A;--ok-soft:#D7F5E3;
+ --c1:#E8590C;--c2:#1C7ED6;--c3:#9C36B5;--c4:#2B8A3E;
+ --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{font-size:clamp(18px,1.1vw + 12px,26px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.45;padding-block:.5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:2.4em;font-weight:800}h2{font-size:1.8em;font-weight:800;margin-bottom:.45em;color:var(--accent)}h3{font-size:1.12em;font-weight:800;margin-bottom:.25em}
+p{margin:.3em 0 .7em}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.top{display:flex;gap:.6em;padding:.5em 1em;align-items:center;flex:none;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff}
+.top .brand{white-space:nowrap;font:800 .8em var(--display);letter-spacing:.08em;text-transform:uppercase;margin-right:auto}
+.dots{display:flex;gap:.3em;flex-wrap:wrap}
+.dots button{border:2px solid #ffffffaa;background:transparent;color:#fff;border-radius:999px;min-width:1.9em;height:1.9em;font-weight:700;font-size:.78em;padding:0}
+.dots button.on{background:#fff;color:var(--accent);border-color:#fff}.dots button.done{background:#ffffff33}
+.top .btn.ghost{color:#fff;border-color:#fff}
+.paso{display:none}.paso.on{display:block}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.1em;align-items:start}
+.art{border-radius:1em;overflow:hidden;border:3px solid var(--ink);box-shadow:.35em .35em 0 var(--ink);background:#fff}
+.art svg{display:block;width:100%;height:auto}
+.art figcaption{font-size:.72em;background:var(--ink);color:#fff;padding:.25em .7em}
+figure{margin:0}
+.tag{display:inline-block;font:800 .78em var(--display);letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:#fff;padding:.25em .8em;border-radius:999px;margin-bottom:.5em}
+.lead{font-size:1.2em;color:var(--muted)}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:1em;padding:.9em 1.2em;margin-block:.65em}
+.panel.hl{border-left:.5em solid var(--accent)}
+.panel.warn{background:var(--ochre-soft);border-color:#F2C45A}
+.grid{display:grid;gap:.7em;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))}.grid>*{min-width:0}
+.cards{display:grid;gap:.7em;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));margin-block:.6em}
+.card{border-radius:1em;padding:.8em 1em;color:#fff;box-shadow:0 .2em 0 #0003}
+.card h3{color:#fff}.card p{margin:.2em 0 0;font-size:.95em}
+.card:nth-child(4n+1){background:var(--c1)}.card:nth-child(4n+2){background:var(--c2)}.card:nth-child(4n+3){background:var(--c3)}.card:nth-child(4n+4){background:var(--c4)}
+.card .em{font-size:1.8em;line-height:1}
+.note{font-size:.9em;color:var(--muted)}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:.7em;padding:.55em 1.1em;font-weight:800;box-shadow:0 .18em 0 #0003}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
+.sort .pool,.sort .buckets{display:flex;flex-wrap:wrap;gap:.6em}
+.sort .pool{min-height:3em;padding:.6em;border:3px dashed var(--accent2);border-radius:.9em;margin-bottom:.8em;background:#fff8}
+.item{border:2px solid var(--ink);background:#FFE066;border-radius:.7em;padding:.45em .8em;text-align:left;max-width:100%;touch-action:manipulation;box-shadow:0 .15em 0 #0003;font-weight:700}
+.item.sel{background:var(--accent-soft);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.item.ok{border-color:var(--ok);background:var(--ok-soft);box-shadow:none}.item.bad{border-color:var(--bad);background:var(--bad-soft);box-shadow:none}
+.bucket{flex:1 1 13em;min-width:0;border:3px solid var(--bc,var(--accent));background:#fff;border-radius:.9em;padding:.6em;min-height:6.5em;cursor:pointer}
+.bucket:nth-child(4n+1){--bc:var(--c1)}.bucket:nth-child(4n+2){--bc:var(--c2)}.bucket:nth-child(4n+3){--bc:var(--c3)}.bucket:nth-child(4n+4){--bc:var(--c4)}
+.bucket h3{margin:0 0 .4em;color:var(--bc)}
+.bucket.over,.bucket.target{background:var(--accent-soft)}
+.bucket .in{display:flex;flex-direction:column;gap:.4em}
+.bucket .why{display:block;font-size:.85em;color:var(--muted);margin-top:.2em;font-weight:400}
+.score{font-weight:800;margin-top:.6em}
+.opts{display:grid;gap:.5em;margin-block:.6em}
+.opt{border:3px solid var(--line);background:#fff;border-radius:.8em;padding:.6em .9em;text-align:left;font-weight:700}
+.opt:hover{border-color:var(--accent2)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}.opt.x{opacity:.55}
+.fb{display:none;margin-top:.6em}.fb.show{display:block}
+.chip{border:3px solid var(--line);background:#fff;border-radius:.8em;padding:.45em .9em;font-weight:800}
+.chip.v{border-color:var(--ok)}.chip.a{border-color:#E6A100}.chip.r{border-color:var(--bad)}
+.chip.sel{color:#fff}.chip.v.sel{background:var(--ok)}.chip.a.sel{background:#E6A100}.chip.r.sel{background:var(--bad)}
+.rv{display:flex;gap:.8em;align-items:center;justify-content:space-between;flex-wrap:wrap}.rv p{margin:0;flex:1 1 18em}
+.ans{display:none;margin-top:.5em;width:100%}.panel.show .ans{display:block}
+.ord .pool{display:flex;flex-wrap:wrap;gap:.6em;margin-bottom:.8em}
+.ord .done{display:flex;flex-direction:column;gap:.35em}
+.ord .done div{background:var(--ok-soft);border:2px solid var(--ok);border-radius:.7em;padding:.3em .8em;display:flex;gap:.8em}
+.ord .done b{min-width:4.2em;font-family:var(--display)}.ord .item.no{border-color:var(--bad);background:var(--bad-soft)}
+table{border-collapse:collapse;width:100%;min-width:34em}
+th,td{border:1px solid var(--line);padding:.45em .6em;text-align:left;vertical-align:top;font-size:.88em}
+th{background:var(--accent);color:#fff}tbody th{background:var(--accent-soft);color:var(--ink)}
+.scroll{overflow-x:auto}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr));gap:.6em;margin-block:.6em}
+.mini figure{border:3px solid var(--ink);border-radius:.8em;overflow:hidden;background:#fff}
+.mini svg{display:block;width:100%;height:auto}.mini figcaption{padding:.3em .5em;font-size:.78em;font-weight:800;text-align:center}
+.mini figcaption small{display:block;font-weight:400;color:var(--muted)}
+.nav{background:#fff;border-top:3px solid var(--ink);padding:.5em 1em;flex:none}
+.nav .in{display:flex;justify-content:space-between;gap:.6em;align-items:center}
+.nav .cnt{font-weight:800;color:var(--muted);font-size:.9em;text-align:center}
+.nav button:disabled{opacity:.4;cursor:default}
+@media (prefers-reduced-motion:no-preference){.paso.on{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
+#shell{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;min-height:calc(100vh - 1rem)}
+#stage{width:min(100%,calc((100vh - 1rem)*16/9));aspect-ratio:16/9;container-type:inline-size;background:var(--bg);border:3px solid var(--ink);border-radius:.8rem;overflow:hidden}
+#frame{height:100%;display:flex;flex-direction:column;font-size:1.5cqw}
+.pasos{flex:1;min-height:0;overflow:auto;padding:.9em 1.6em}
+#shell:fullscreen{min-height:100vh}#shell:fullscreen #stage{width:min(100vw,calc(100vh*16/9));border:0;border-radius:0}
+h1{font-size:2.2em}h2{font-size:1.65em}
+@media(max-width:700px){
+ .split{grid-template-columns:1fr}.split .art{order:-1}
+ #stage{aspect-ratio:auto;container-type:normal;border:0;border-radius:0;overflow:visible}
+ #frame{height:auto;font-size:1rem;display:block}.pasos{overflow:visible;padding:.5rem 0 5.5rem}
+ .top{flex-wrap:wrap}.top .brand{white-space:normal;flex:1 1 100%}
+ .nav{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:.6rem max(16px,env(safe-area-inset-right,0px)) calc(.6rem + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+ h1{font-size:1.9rem}h2{font-size:1.5rem}}
+
+.sort .item{font-size:.86em;padding:.3em .6em}.sort .pool{padding:.4em;margin-bottom:.5em;gap:.4em}.sort .bucket{min-height:4em;padding:.4em .6em}.sort .bucket h3{margin:0 0 .2em}.sort .buckets{gap:.5em}
+#arena .opt{padding:.4em .8em}#arena .panel{margin-block:.35em}.paso h2{margin-bottom:.3em}.score{margin-top:.3em}
+.hud{display:flex;gap:.8em;flex-wrap:wrap;align-items:center;margin:.3em 0}
+.hud .pill{background:#fff;border:3px solid var(--ink);border-radius:999px;padding:.15em .8em;font-weight:800}
+.tbar{height:.7em;background:#fff;border:2px solid var(--ink);border-radius:99px;overflow:hidden;margin:.3em 0 .5em}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent2),#FFD43B);transform-origin:left}
+.big{font-size:2.6em;font-weight:800;font-family:var(--display);color:var(--accent2)}
+.cite{border-left:.4em solid var(--accent2);padding:.2em .9em;background:#fff;border-radius:0 .8em .8em 0;font-style:italic}
+.who{display:grid;gap:.6em;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));margin-block:.5em}
+.who div{background:#fff;border:3px solid var(--ink);border-radius:.9em;padding:.5em .8em;box-shadow:.25em .25em 0 var(--ink)}
+.who b{display:block;font-family:var(--display);color:var(--accent)}
+.bag{display:flex;flex-wrap:wrap;gap:.5em;margin:.5em 0}
+.bag .chip{font-size:1em}.bag .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.vote .opt{display:flex;gap:.6em;align-items:center}.vote .opt b{background:var(--accent2);color:#fff;border-radius:50%;min-width:1.7em;height:1.7em;display:inline-flex;align-items:center;justify-content:center}
+.pulse{animation:pp 1.2s ease-in-out infinite}@keyframes pp{50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+
+.top .dots button{min-width:auto;padding:0 .9em;height:2em;font-size:.82em}
+.casa{border:4px dashed var(--accent2);background:#fff;border-radius:1em;padding:.4em 1em;margin-block:.5em}
+.puente{background:var(--ink);color:#fff;border-radius:.9em;padding:.6em 1em;margin-top:.6em}.puente b{color:#FFD43B}
+.chk label{display:flex;gap:.6em;align-items:center;margin:.35em 0;font-weight:700}.chk input{width:1.3em;height:1.3em}
+.pyr{display:block;margin:0 auto}
+</style>
+</head><body>
+<div id="shell"><div id="stage"><div id="frame">
+ <div class="top"><span class="brand">2 BGU · Historia · Carolingio y feudalismo</span><div class="dots" id="dots"></div><button class="btn ghost" id="fs" style="padding:.25em .7em;font-size:.8em">Pantalla completa</button></div>
+ <main class="pasos"><section class="paso" id="paso-1" data-p="1"><span class="tag">2 BGU · Historia · Período 1 de 3</span><h2>Del Imperio romano a los reinos de Occidente</h2><div class="split"><div><p class="lead">Roma cae… y ¿qué viene después? Hoy descubrimos cómo nacieron los reinos de Europa. Trabajas de forma individual y juegas con el docente.</p><div class="panel hl"><h3>Ruta de 3 períodos</h3><p><b>1.</b> Caída de Roma y reinos germánicos<br><b>2.</b> Carlomagno y el Imperio carolingio<br><b>3.</b> Nace el feudalismo</p></div><button class="btn pulse" onclick="go(1)">¡Empezamos!</button></div><figure class="art"><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="La pirámide feudal"><rect width="400" height="240" fill="#FFF1D6"/><path d="M200 20 L330 200 L70 200Z" fill="#E8590C" stroke="#1D1B3A" stroke-width="5"/><path d="M158 80 H242" stroke="#1D1B3A" stroke-width="4"/><path d="M122 130 H278" stroke="#1D1B3A" stroke-width="4"/><g font-family="Arial Black,Arial" font-size="15" font-weight="800" fill="#fff" text-anchor="middle"><text x="200" y="68">REY</text><text x="200" y="112" font-size="13">SEÑORES</text><text x="200" y="165" font-size="13">CABALLEROS</text><text x="200" y="192" font-size="12">SIERVOS</text></g></svg><figcaption>La pirámide feudal</figcaption></figure></div></section><section class="paso" id="paso-2" data-p="1"><span class="tag">Calentamiento · Levanta la mano</span><h2>Cae el poder central…</h2><p>Imagina que desaparece el gobierno que mantenía los caminos, el ejército y las leyes de todo un continente. ¿Qué es lo más probable?</p><div id="v1"></div></section><section class="paso" id="paso-3" data-p="1"><span class="tag">Concepto 1</span><h2>476 d. C.: cae Roma de Occidente</h2><div class="split"><div><p class="lead">En el año 476, el jefe germano <b>Odoacro</b> depuso al último emperador de Occidente, Rómulo Augústulo.</p><div class="panel hl"><h3>Ideas clave</h3><p>• Antes hubo crisis, invasiones y ciudades que perdían población.<br>• El Imperio de <b>Oriente</b> siguió: será el Imperio bizantino hasta 1453.<br>• Occidente quedó dividido en reinos.</p></div></div><div class="cite">«Roma no cayó en un día: se fue debilitando durante siglos.»<br><small>Idea central de la clase</small></div></div></section><section class="paso" id="paso-4" data-p="1"><span class="tag">Concepto 2</span><h2>Los pueblos germanos</h2><div class="who"><div><b>Visigodos</b>Se asentaron en Hispania y el sur de la Galia.</div><div><b>Ostrogodos</b>Gobernaron Italia con Teodorico.</div><div><b>Francos</b>Ocuparon la Galia: de ellos viene «Francia».</div><div><b>Anglos y sajones</b>Se instalaron en Britania.</div><div><b>Vándalos</b>Formaron un reino en el norte de África.</div><div><b>Lombardos</b>Llegaron a Italia hacia el año 568.</div></div></section><section class="paso" id="paso-5" data-p="1"><span class="tag">Juego 1 · Con el puntero</span><h2>¿Dónde se asentó cada pueblo?</h2><p>Pasa al frente y arrastra cada pueblo a su territorio. Luego pulsa Revisar.</p><div class="sort" id="g1"></div></section><section class="paso" id="paso-6" data-p="1"><span class="tag">Concepto 3</span><h2>Reinos romano-germánicos e Iglesia</h2><div class="split"><div><p class="lead">Los reyes germanos mezclaron sus costumbres con la herencia romana. Para gobernar, se acercaron a la <b>Iglesia</b>.</p><div class="panel hl"><h3>Ideas clave</h3><p>• Clodoveo, rey de los francos, se bautizó como católico hacia el año 500.<br>• Los monasterios conservaron libros y escritura.<br>• Las ciudades se debilitaron y la vida se volvió más rural.</p></div></div><div class="panel warn"><h3>Pregunta rápida</h3><p>Si el comercio y las ciudades decaen, ¿dónde se concentra la riqueza? <b>En la tierra.</b></p></div></div></section><section class="paso" id="paso-7" data-p="1"><span class="tag">Juego 2 · Línea del tiempo</span><h2>De Odoacro a los francos</h2><p>Pulsa los hechos del más antiguo al más reciente.</p><div class="ord" id="g2"></div></section><section class="paso" id="paso-8" data-p="1"><span class="tag">Votación · Levanta la mano</span><h2>¿Por qué buscar a la Iglesia?</h2><div id="v2"></div></section><section class="paso" id="paso-9" data-p="1"><span class="tag">Juego final del período</span><h2>Arena: reinos de Occidente</h2><p class="note">6 retos, 3 vidas, 22 segundos por reto.</p><div id="ar1"></div></section><section class="paso" id="paso-10" data-p="1"><span class="tag">Para la casa · Reto 1 (5 minutos)</span><h2>Quiz de la casa 1</h2><div class="casa"><p><b>Hazlo hoy, solo tú, en el celular.</b> Son 5 preguntas.</p><div id="hq1"></div></div></section><section class="paso" id="paso-11" data-p="2"><span class="tag">2 BGU · Historia · Período 2 de 3</span><h2>Carlomagno y el Imperio carolingio</h2><div class="split"><div><p class="lead">Del reino franco a un nuevo imperio en Occidente. Hoy conoces al rey que quiso reunir Europa.</p><div class="panel hl"><h3>Venimos de…</h3><p>Los reinos germánicos y la alianza de los francos con la Iglesia. Hoy veremos cómo esa alianza produjo un imperio.</p></div><button class="btn pulse" onclick="go(11)">¡Seguimos!</button></div><figure class="art"><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Corona imperial"><rect width="400" height="240" fill="#FFF1D6"/><path d="M110 170 L90 90 L150 125 L200 70 L250 125 L310 90 L290 170Z" fill="#FFD43B" stroke="#1D1B3A" stroke-width="6" stroke-linejoin="round"/><rect x="105" y="170" width="190" height="26" rx="6" fill="#F59F00" stroke="#1D1B3A" stroke-width="6"/><circle cx="90" cy="90" r="9" fill="#C2255C" stroke="#1D1B3A" stroke-width="4"/><circle cx="200" cy="70" r="9" fill="#1C7ED6" stroke="#1D1B3A" stroke-width="4"/><circle cx="310" cy="90" r="9" fill="#C2255C" stroke="#1D1B3A" stroke-width="4"/></svg><figcaption>Corona imperial</figcaption></figure></div></section><section class="paso" id="paso-12" data-p="2"><span class="tag">Calentamiento · Levanta la mano</span><h2>Repaso relámpago</h2><div id="v3"></div></section><section class="paso" id="paso-13" data-p="2"><span class="tag">Concepto 1</span><h2>Carlomagno (768-814)</h2><div class="split"><div><p class="lead">Rey de los francos, conquistó Lombardía (774), Sajonia y creó la Marca Hispánica. Hizo de Aquisgrán su capital.</p><div class="panel hl"><h3>Ideas clave</h3><p>• Gobernó un territorio que abarcaba gran parte de Europa occidental.<br>• Apoyó al papa y fue apoyado por él.<br>• Impulsó la cristianización de los pueblos conquistados.</p></div></div><div class="who"><div><b>Año 800</b>Navidad: el papa León III lo corona emperador en Roma.</div></div></div></section><section class="paso" id="paso-14" data-p="2"><span class="tag">Concepto 2</span><h2>Cómo se gobernaba un imperio tan grande</h2><div class="who"><div><b>Condados</b>Gobernados por condes que administraban justicia y cobraban impuestos.</div><div><b>Marcas</b>Zonas fronterizas fortificadas, dirigidas por marqueses.</div><div><b>Missi dominici</b>Enviados del emperador (uno laico y otro eclesiástico) que inspeccionaban.</div><div><b>Capitulares</b>Las leyes y órdenes del emperador, escritas por capítulos.</div></div></section><section class="paso" id="paso-15" data-p="2"><span class="tag">Juego 1 · Con el puntero</span><h2>¿Quién hacía qué?</h2><p>Arrastra cada función a su cargo o institución. Luego pulsa Revisar.</p><div class="sort" id="g3"></div></section><section class="paso" id="paso-16" data-p="2"><span class="tag">Concepto 3</span><h2>El renacimiento carolingio</h2><div class="split"><div><p class="lead">Carlomagno quiso un imperio culto: fundó la <b>Escuela palatina</b> y llamó a sabios como Alcuino de York.</p><div class="panel hl"><h3>Ideas clave</h3><p>• Los monasterios copiaban manuscritos.<br>• Se difundió la letra <b>minúscula carolina</b>, clara y fácil de leer.<br>• La escritura sirvió para gobernar y para conservar el saber clásico.</p></div></div><div class="cite">«Sin escritura no hay imperio: las órdenes viajaban en cartas.»<br><small>Idea central</small></div></div></section><section class="paso" id="paso-17" data-p="2"><span class="tag">Juego 2 · Línea del tiempo</span><h2>De rey a división del imperio</h2><p>Pulsa los hechos del más antiguo al más reciente.</p><div class="ord" id="g4"></div></section><section class="paso" id="paso-18" data-p="2"><span class="tag">Concepto 4</span><h2>Verdún (843): el imperio se parte</h2><div class="split"><div><p class="lead">Tras la muerte de Carlomagno, sus nietos se repartieron el imperio en el Tratado de Verdún.</p><div class="panel hl"><h3>¿Por qué se debilitó?</h3><p>• Lo dividieron entre herederos.<br>• Llegaron nuevas amenazas: vikingos, magiares y sarracenos.<br>• Los condes ganaron poder en sus tierras.</p></div></div><div class="panel warn"><h3>Pista para mañana</h3><p>Si el emperador no puede proteger a todos, ¿a quién pide ayuda la gente?</p></div></div></section><section class="paso" id="paso-19" data-p="2"><span class="tag">Votación · Levanta la mano</span><h2>Una alianza que convenía a ambos</h2><div id="v4"></div></section><section class="paso" id="paso-20" data-p="2"><span class="tag">Juego final del período</span><h2>Arena: Carlomagno y su imperio</h2><p class="note">6 retos, 3 vidas, 22 segundos por reto.</p><div id="ar2"></div></section><section class="paso" id="paso-21" data-p="2"><span class="tag">Para la casa · Reto 2 (10 minutos)</span><h2>Tarea de la casa 2: carta de un campesino</h2><div class="casa"><h3>En tu cuaderno, solo tú</h3><p>Escribe en cinco líneas una <b>carta de un campesino franco del año 843</b>. Cuenta: 1) qué amenaza teme (vikingos, magiares o sarracenos), 2) quién lo puede proteger y 3) qué estaría dispuesto a dar a cambio.</p><div id="ck2"></div></div><div class="puente"><b>Conexión con la próxima clase:</b> mañana usaremos tu carta para descubrir cómo nace el <b>feudalismo</b>.</div></section><section class="paso" id="paso-22" data-p="3"><span class="tag">2 BGU · Historia · Período 3 de 3</span><h2>Nace el feudalismo</h2><div class="split"><div><p class="lead">Cuando el poder central no alcanza, la protección se vuelve local. Hoy entendemos la Edad Media «por dentro».</p><div class="panel hl"><h3>Venimos de…</h3><p>Verdún (843), las invasiones y tu carta del campesino que buscaba protección.</p></div><button class="btn pulse" onclick="go(22)">¡Último período!</button></div><figure class="art"><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Un castillo con su bandera"><rect width="400" height="240" fill="#E7F5FF"/><circle cx="330" cy="50" r="26" fill="#FFD43B"/><rect x="40" y="100" width="150" height="100" fill="#CDBF9F" stroke="#1D1B3A" stroke-width="5"/><rect x="70" y="60" width="30" height="40" fill="#CDBF9F" stroke="#1D1B3A" stroke-width="5"/><rect x="130" y="60" width="30" height="40" fill="#CDBF9F" stroke="#1D1B3A" stroke-width="5"/><path d="M60 100 V90 H110 V100 M120 100 V90 H170 V100" fill="none" stroke="#1D1B3A" stroke-width="5"/><rect x="95" y="145" width="40" height="55" fill="#8A4B12"/><path d="M0 200 H400 V240 H0Z" fill="#2B8A3E"/><path d="M230 200 V90 L300 110 L230 130" fill="#E8590C" stroke="#1D1B3A" stroke-width="5"/></svg><figcaption>Un castillo con su bandera</figcaption></figure></div></section><section class="paso" id="paso-23" data-p="3"><span class="tag">Calentamiento · Levanta la mano</span><h2>El campesino del año 870</h2><p>Un campesino teme a los vikingos y el emperador está lejos. ¿Qué hace?</p><div id="v5"></div></section><section class="paso" id="paso-24" data-p="3"><span class="tag">Concepto 1</span><h2>¿Qué es el feudalismo?</h2><div class="split"><div><p class="lead">Es un sistema político, social y económico basado en relaciones personales entre señores y vasallos, y en el control de la tierra.</p><div class="panel hl"><h3>Cómo surgió</h3><p>• Invasiones y falta de seguridad.<br>• Débil poder de reyes y emperadores.<br>• Economía casi solo agrícola.<br>• Los poderosos locales protegían a cambio de lealtad.</p></div></div><figure class="art"><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="La pirámide feudal"><rect width="400" height="240" fill="#FFF1D6"/><path d="M200 20 L330 200 L70 200Z" fill="#E8590C" stroke="#1D1B3A" stroke-width="5"/><path d="M158 80 H242" stroke="#1D1B3A" stroke-width="4"/><path d="M122 130 H278" stroke="#1D1B3A" stroke-width="4"/><g font-family="Arial Black,Arial" font-size="15" font-weight="800" fill="#fff" text-anchor="middle"><text x="200" y="68">REY</text><text x="200" y="112" font-size="13">SEÑORES</text><text x="200" y="165" font-size="13">CABALLEROS</text><text x="200" y="192" font-size="12">SIERVOS</text></g></svg><figcaption>La pirámide feudal</figcaption></figure></div></section><section class="paso" id="paso-25" data-p="3"><span class="tag">Juego 1 · Con el puntero</span><h2>Arma la pirámide feudal</h2><p>Arrastra cada descripción al nivel de la pirámide donde corresponde.</p><div class="sort" id="g5"></div></section><section class="paso" id="paso-26" data-p="3"><span class="tag">Concepto 2</span><h2>El vasallaje: un pacto</h2><div class="who"><div><b>Homenaje</b>El vasallo jura fidelidad al señor.</div><div><b>Investidura</b>El señor entrega un <b>feudo</b> (tierra) como símbolo del pacto.</div><div><b>Servicio</b>El vasallo debe ayuda militar y consejo.</div><div><b>Protección</b>El señor debe proteger y hacer justicia.</div></div><p class="note">El feudo se obtenía por servicio, no por compra.</p></section><section class="paso" id="paso-27" data-p="3"><span class="tag">Juego 2 · Con el puntero</span><h2>¿Quién debe qué?</h2><p>Arrastra cada obligación a quien debía cumplirla.</p><div class="sort" id="g6"></div></section><section class="paso" id="paso-28" data-p="3"><span class="tag">Concepto 3</span><h2>El señorío y los tres órdenes</h2><div class="split"><div><p class="lead">El señorío era el dominio del señor: castillo, tierras y campesinos. La sociedad se imaginaba en tres órdenes.</p><div class="panel hl"><h3>Tres órdenes</h3><p><b>Oratores:</b> quienes rezan (clero).<br><b>Bellatores:</b> quienes combaten (nobleza).<br><b>Laboratores:</b> quienes trabajan (campesinos).</p></div></div><div class="panel warn"><h3>Los siervos</h3><p>No eran esclavos, pero estaban atados a la tierra: daban trabajo gratuito (corvea) y parte de la cosecha, y pagaban el diezmo a la Iglesia.</p></div></div></section><section class="paso" id="paso-29" data-p="3"><span class="tag">Y en Ecuador…</span><h2>La hacienda y el huasipungo</h2><div class="split"><div><p class="lead">En la sierra ecuatoriana, el huasipungo era un lote que el trabajador indígena recibía a cambio de trabajar en la hacienda. Tiene algunos rasgos parecidos al vasallaje.</p><div class="panel hl"><h3>Piensa</h3><p>¿Qué se parece y qué no? La Reforma Agraria de 1964 abolió el huasipungo.</p></div></div><div class="panel warn"><p>Comparar no es igualar: son épocas y contextos distintos.</p></div></div></section><section class="paso" id="paso-30" data-p="3"><span class="tag">Votación · Levanta la mano</span><h2>Sin dinero, ¿cómo se pagaba?</h2><div id="v6"></div></section><section class="paso" id="paso-31" data-p="3"><span class="tag">Juego final del tema</span><h2>Arena: Medioevo y feudalismo</h2><p class="note">8 retos, 3 vidas, 22 segundos por reto.</p><div id="ar3"></div></section><section class="paso" id="paso-32" data-p="3"><span class="tag">Cierre</span><h2>Semáforo final</h2><div class="panel"><h3>¿Cómo voy en todo el tema?</h3><div id="sem"></div></div></section><section class="paso" id="paso-33" data-p="3"><span class="tag">Para la casa · Reto 3 (7 minutos)</span><h2>Quiz de la casa 3 · Repaso del tema</h2><div class="casa"><p><b>Hazlo hoy, solo tú, en el celular.</b> Son 6 preguntas que repasan los tres períodos.</p><div id="hq3"></div></div></section></main>
+<div class="nav"><div class="in"><button class="btn ghost" id="prev">← Anterior</button><span class="cnt" id="cnt"></span><button class="btn" id="next">Siguiente →</button></div></div>
+</div></div></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pasos=$$('.paso');let cur=0;const seen=new Set();
+const per=[1,2,3].map(p=>pasos.map((x,i)=>+x.dataset.p===p?i:-1).filter(i=>i>=0));
+const tabs=$('#dots');[1,2,3].forEach(p=>{const b=document.createElement('button');b.textContent='Período '+p;b.onclick=()=>go(per[p-1][0]);tabs.appendChild(b)});
+function go(n){cur=Math.max(0,Math.min(pasos.length-1,n));seen.add(cur);const p=+pasos[cur].dataset.p,k=per[p-1].indexOf(cur)+1;
+ pasos.forEach((x,i)=>x.classList.toggle('on',i===cur));
+ [...tabs.children].forEach((d,i)=>{d.classList.toggle('on',i===p-1)});
+ $('#prev').disabled=cur===0;$('#next').disabled=cur===pasos.length-1;$('#cnt').textContent='Período '+p+' · Diapositiva '+k+' de '+per[p-1].length;
+ try{history.replaceState(null,'','#paso-'+(cur+1))}catch(e){}
+ window.scrollTo(0,0);$('.pasos').scrollTop=0}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('#shell').requestFullscreen()}catch(e){$('#fs').textContent='No disponible aquí'}};
+document.addEventListener('fullscreenchange',()=>{$('#fs').textContent=document.fullscreenElement?'Salir':'Pantalla completa'});
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test((e.target||{}).tagName))return;if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
+(function(){const h=location.hash.match(/paso-(\d+)/);go(h?+h[1]-1:0)})();
+
+// ---- clasificar: arrastrar con el puntero o tocar y tocar ----
+function sortGame(host,buckets,items){
+  const H=$(host);let sel=null;const place={};
+  H.innerHTML='<div class="pool"></div><div class="buckets"></div><div class="row" style="margin-top:.8em"><button class="btn" data-a="chk">Revisar</button><button class="btn ghost" data-a="rst">Reiniciar</button></div><div class="score"></div>';
+  const pool=H.querySelector('.pool'),bk=H.querySelector('.buckets'),sc=H.querySelector('.score');
+  const els=items.map((it,i)=>{const b=document.createElement('button');b.className='item';b.textContent=it[0];b.draggable=true;
+    b.onclick=e=>{e.stopPropagation();sel=(sel===i?null:i);paint()};
+    b.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(i));sel=i;paint()};return b});
+  const bEls=buckets.map((t,j)=>{const d=document.createElement('div');d.className='bucket';d.innerHTML='<h3>'+t+'</h3><div class="in"></div>';
+    d.onclick=()=>{if(sel!==null){place[sel]=j;sel=null;sc.textContent='';paint()}};
+    d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');
+    d.ondrop=e=>{e.preventDefault();d.classList.remove('over');const i=+e.dataTransfer.getData('text/plain');place[i]=j;sel=null;sc.textContent='';paint()};
+    bk.appendChild(d);return d});
+  pool.onclick=()=>{if(sel!==null){delete place[sel];sel=null;paint()}};
+  pool.ondragover=e=>e.preventDefault();
+  pool.ondrop=e=>{e.preventDefault();delete place[+e.dataTransfer.getData('text/plain')];sel=null;paint()};
+  function paint(){
+    pool.innerHTML='';bEls.forEach(d=>{d.querySelector('.in').innerHTML='';d.classList.toggle('target',sel!==null)});
+    els.forEach((b,i)=>{b.classList.toggle('sel',sel===i);b.classList.remove('ok','bad');const old=b.querySelector('.why');if(old)old.remove();
+      (place[i]===undefined?pool:bEls[place[i]].querySelector('.in')).appendChild(b)});
+    if(!els.some((_,i)=>place[i]===undefined))pool.innerHTML='<span class="note">¡Todas ubicadas! Pulsa Revisar.</span>';}
+  H.querySelector('[data-a=chk]').onclick=()=>{let ok=0;
+    els.forEach((b,i)=>{const good=place[i]===items[i][1];if(good)ok++;b.classList.remove('ok','bad');b.classList.add(place[i]===undefined?'bad':(good?'ok':'bad'));
+      const old=b.querySelector('.why');if(old)old.remove();const w=document.createElement('span');w.className='why';w.textContent=(good?'Correcto. ':'Mira otra vez. ')+items[i][2];b.appendChild(w)});
+    sc.textContent='Aciertos: '+ok+' de '+items.length+(ok===items.length?' · ¡Misión cumplida!':'')};
+  H.querySelector('[data-a=rst]').onclick=()=>{Object.keys(place).forEach(k=>delete place[k]);sel=null;sc.textContent='';paint()};
+  paint();
+}
+// ---- ordenar ----
+function orderGame(host,items){const H0=$(host);H0.innerHTML='<div class="pool"></div><div class="done"></div><div class="score"></div><div class="row" style="margin-top:.6em"><button class="btn ghost">Reiniciar</button></div>';
+ const pool=H0.querySelector('.pool'),dn=H0.querySelector('.done'),sc=H0.querySelector('.score');let nxt=0,err=0;
+ function start(){nxt=0;err=0;pool.innerHTML='';dn.innerHTML='';sc.textContent='Ordenados: 0 de '+items.length;
+  shuffle(items.map((x,i)=>i)).forEach(i=>{const b=document.createElement('button');b.className='item';b.textContent=items[i][0];
+   b.onclick=()=>{if(i===nxt){b.remove();const d=document.createElement('div');d.innerHTML='<b>'+items[i][1]+'</b><span>'+items[i][0]+'. '+items[i][2]+'</span>';dn.appendChild(d);nxt++;
+    sc.textContent=nxt===items.length?'¡Línea completa! Errores: '+err+'.':'Ordenados: '+nxt+' de '+items.length}
+   else{err++;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),700)}};pool.appendChild(b)})}
+ H0.querySelector('button.ghost').onclick=start;start()}
+// ---- votación: el docente cuenta manos o cada estudiante pulsa ----
+function vote(host,q){const H=$(host);
+ H.innerHTML='<div class="panel hl"><h3>'+q.q+'</h3></div><div class="opts vote"></div><div class="panel fb"></div>';
+ const o=H.querySelector('.opts'),fb=H.querySelector('.fb');
+ q.o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<b>'+'ABCD'[i]+'</b><span>'+t+'</span>';
+  b.onclick=()=>{[...o.children].forEach((x,k)=>{x.classList.remove('right','wrong');x.classList.add(k===q.a?'right':(k===i?'wrong':'x'))});
+   fb.classList.add('show');fb.innerHTML=(i===q.a?'<b>¡Eso!</b> ':'<b>Casi.</b> ')+q.e};o.appendChild(b)})}
+// ---- semáforo ----
+function semaforo(host,arr){arr.forEach(t=>{const w=document.createElement('div');w.className='row';w.style.marginBlock='.3em';w.innerHTML='<b style="flex:1 1 14em">'+t+'</b>';
+ [['v','Lo entiendo'],['a','Dudas'],['r','Repasar']].forEach(([c,l])=>{const b=document.createElement('button');b.className='chip '+c;b.textContent=l;
+  b.onclick=()=>{[...w.querySelectorAll('.chip')].forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};w.appendChild(b)});$(host).appendChild(w)})}
+
+// ---- juego final: 3 vidas, racha y reloj ----
+function arena(host,Q,titles){const H=$(host);
+ H.innerHTML='<div class="hud"><span class="pill" id="aV"></span><span class="pill" id="aP"></span><span class="pill" id="aR"></span><span class="pill" id="aN"></span></div><div class="tbar"><i id="aT"></i></div><div class="panel hl"><h3 id="aQ"></h3></div><div class="opts" id="aO"></div><div class="panel fb" id="aE"></div><div class="row"><button class="btn" id="aS">Siguiente</button></div>';
+ let i=0,v=3,pts=0,rach=0,best=0,lock=false,tm=null,t0=0,order;const DUR=22000;
+ const hud=()=>{H.querySelector('#aV').textContent='Vidas: '+'♥'.repeat(v)+'♡'.repeat(3-v);H.querySelector('#aP').textContent='Puntos: '+pts;H.querySelector('#aR').textContent='Racha: '+rach;H.querySelector('#aN').textContent='Reto '+Math.min(i+1,Q.length)+' de '+Q.length};
+ function end(){clearInterval(tm);const ok=pts;let t=titles[0];titles.forEach(x=>{if(ok>=x[0])t=x});
+  H.querySelector('#aQ').textContent='Fin del juego';H.querySelector('#aO').innerHTML='';H.querySelector('#aT').style.width='0';H.querySelector('#aS').textContent='Jugar otra vez';H.querySelector('#aS').onclick=()=>{i=0;v=3;pts=0;rach=0;best=0;load()};
+  H.querySelector('#aE').className='panel fb show';H.querySelector('#aE').innerHTML='<div class="big">'+pts+' puntos</div><p><b>Rango: '+t[1]+'</b></p><p>Mejor racha: '+best+'. '+t[2]+'</p>';hud()}
+ function resolve(k,timeout){if(lock)return;lock=true;clearInterval(tm);const q=Q[i];
+  [...H.querySelector('#aO').children].forEach(x=>{const idx=+x.dataset.i;x.classList.add(idx===q[2]?'right':(idx===k?'wrong':'x'))});
+  const good=k===q[2];
+  if(good){rach++;best=Math.max(best,rach);const bonus=Math.round((1-(Date.now()-t0)/DUR)*50);pts+=100+Math.max(0,bonus)+(rach>=3?30:0)}else{rach=0;v--}
+  H.querySelector('#aE').className='panel fb show';H.querySelector('#aE').innerHTML=(good?'<b>¡Punto!</b> ':(timeout?'<b>Se acabó el tiempo.</b> ':'<b>Casi.</b> '))+q[3];
+  hud();H.querySelector('#aS').textContent=(v<=0||i===Q.length-1)?'Ver resultado':'Siguiente';H.querySelector('#aS').disabled=false}
+ function load(){if(i===0&&!order)order=Q;lock=false;const q=Q[i];hud();H.querySelector('#aS').disabled=true;H.querySelector('#aS').textContent='Siguiente';H.querySelector('#aS').onclick=()=>{if(v<=0||i===Q.length-1)end();else{i++;load()}};
+  H.querySelector('#aE').className='panel fb';H.querySelector('#aE').innerHTML='';H.querySelector('#aQ').textContent=q[0];const o=H.querySelector('#aO');o.innerHTML='';
+  shuffle(q[1].map((t,k)=>[t,k])).forEach(([t,k],n)=>{const b=document.createElement('button');b.className='opt';b.dataset.i=k;b.textContent='ABCD'[n]+') '+t;b.onclick=()=>resolve(k,false);o.appendChild(b)});
+  t0=Date.now();clearInterval(tm);const bar=H.querySelector('#aT');bar.style.width='100%';
+  tm=setInterval(()=>{const f=1-(Date.now()-t0)/DUR;bar.style.width=Math.max(0,f*100)+'%';if(f<=0)resolve(-1,true)},100)}
+ load()}
+
+
+function homeQuiz(host,Q,fin){const H=$(host);let i=0,ok=0,done=false;
+ H.innerHTML='<div class="hud"><span class="pill" data-r="n"></span><span class="pill" data-r="s"></span></div><div class="panel hl"><h3 data-r="q"></h3></div><div class="opts" data-r="o"></div><div class="panel fb" data-r="e"></div><div class="row"><button class="btn" data-r="b" disabled>Siguiente</button></div>';
+ const r=k=>H.querySelector('[data-r='+k+']');
+ function load(){done=false;const q=Q[i];r('n').textContent='Pregunta '+(i+1)+' de '+Q.length;r('s').textContent='Aciertos: '+ok;r('q').textContent=q[0];r('e').className='panel fb';r('b').disabled=true;r('b').textContent=i===Q.length-1?'Ver resultado':'Siguiente';
+  const o=r('o');o.innerHTML='';shuffle(q[1].map((t,k)=>[t,k])).forEach(([t,k],n)=>{const b=document.createElement('button');b.className='opt';b.dataset.i=k;b.textContent='ABCD'[n]+') '+t;
+   b.onclick=()=>{if(done)return;done=true;[...o.children].forEach(x=>{const idx=+x.dataset.i;x.classList.add(idx===q[2]?'right':(idx===k?'wrong':'x'))});if(k===q[2])ok++;r('s').textContent='Aciertos: '+ok;
+    r('e').className='panel fb show';r('e').innerHTML=(k===q[2]?'<b>¡Bien!</b> ':'<b>Casi.</b> ')+q[3];r('b').disabled=false};o.appendChild(b)})}
+ r('b').onclick=()=>{if(i===Q.length-1){r('q').textContent='¡Listo! Terminaste el reto de la casa';r('o').innerHTML='';r('n').textContent='Resultado';r('e').className='panel fb show';r('e').innerHTML='<div class="big">'+ok+' de '+Q.length+'</div><p>'+fin+'</p>';r('b').style.display='none'}else{i++;load()}};
+ load()}
+function checks(host,arr){const H=$(host);H.innerHTML='<div class="chk"></div>';arr.forEach(t=>{const l=document.createElement('label');l.innerHTML='<input type="checkbox"> <span>'+t+'</span>';H.firstChild.appendChild(l)})}
+
+
+vote('#v1',{q:'¿Qué es lo más probable?',o:['Cada región se organiza por su cuenta bajo jefes locales','Los caminos y el comercio mejoran','Todo sigue exactamente igual'],a:0,e:'Sin un poder central fuerte, el poder se reparte: jefes y reyes locales asumen la defensa y el gobierno.'});
+sortGame('#g1',['Hispania','Italia','Galia','Britania','Norte de África'],[
+ ['Visigodos',0,'Se asentaron en Hispania.'],['Ostrogodos',1,'Con Teodorico gobernaron Italia.'],['Francos',2,'Dieron su nombre a Francia.'],['Anglos y sajones',3,'Dieron origen a Inglaterra.'],['Vándalos',4,'Fundaron un reino en el norte de África.'],['Lombardos',1,'Llegaron a Italia hacia el 568.']]);
+orderGame('#g2',[
+ ['Odoacro depone a Rómulo Augústulo','476','Cae el Imperio romano de Occidente.'],
+ ['Clodoveo se bautiza como católico','Hacia 500','Los francos se alían con la Iglesia.'],
+ ['Carlos Martel detiene una incursión en Poitiers','732','Fortalece a los mayordomos francos.'],
+ ['Pipino el Breve es proclamado rey de los francos','751','Comienza la dinastía carolingia.'],
+ ['Pipino dona territorios al papa','756','Nacen los Estados Pontificios.']]);
+vote('#v2',{q:'¿Por qué los reyes germanos buscaron el apoyo de la Iglesia?',o:['La Iglesia tenía prestigio, personas letradas y el respeto de la población romana','Porque los obligaba el emperador de Roma','Porque no tenían otra religión posible'],a:0,e:'La Iglesia conservaba la escritura y la administración y daba legitimidad a los nuevos reyes.'});
+arena('#ar1',[
+ ['¿En qué año se considera que cae el Imperio romano de Occidente?',['476','395','800','1453'],0,'En 476 Odoacro depuso a Rómulo Augústulo.'],
+ ['¿Quién depuso a Rómulo Augústulo?',['Odoacro','Atila','Clodoveo','Carlomagno'],0,'Odoacro, jefe germano.'],
+ ['Los visigodos se asentaron principalmente en…',['Hispania','Britania','Egipto','Escandinavia'],0,'También en el sur de la Galia.'],
+ ['Clodoveo, rey de los francos, se bautizó como…',['Católico','Pagano','Musulmán','Judío'],0,'Ese paso lo acercó a la Iglesia y a la población romana.'],
+ ['¿Qué conservó la cultura escrita en esos siglos?',['Los monasterios','Los mercados','Los ejércitos','Los puertos'],0,'Los monasterios copiaban y guardaban libros.'],
+ ['Tras la caída de Roma, la vida se volvió más…',['Rural','Comercial','Urbana','Industrial'],0,'Las ciudades perdieron población y se pasó al campo.']],
+ [[0,'Aprendiz de reinos','Repasa y vuelve a jugar.'],[500,'Cronista de Occidente','Muy bien, ya ubicas los reinos.'],[800,'Guardián de monasterios','Buen dominio.'],[1000,'Maestro de la Alta Edad Media','Resultado excelente.']]);
+homeQuiz('#hq1',[
+ ['¿De qué pueblo germano viene el nombre «Francia»?',['Los francos','Los vándalos','Los lombardos','Los visigodos'],0,'Los francos ocuparon la Galia.'],
+ ['Los reinos «romano-germánicos» se llaman así porque…',['Mezclaron costumbres germanas con la herencia romana','Eran gobernados por Roma','Solo hablaban latín','Eran republicas'],0,'Combinaron ambas tradiciones.'],
+ ['¿Qué ocurrió con el Imperio romano de Oriente?',['Siguió como Imperio bizantino hasta 1453','Cayó en 476 también','Se volvió reino franco','Desapareció en el 800'],0,'Constantinopla cayó en 1453.'],
+ ['¿Qué hizo Carlos Martel en 732?',['Detuvo una incursión musulmana en Poitiers','Fue coronado emperador','Fundó la Escuela palatina','Firmó Verdún'],0,'Fortaleció a los francos.'],
+ ['Pregunta puente: ¿quién crees que fue coronado emperador en Roma en la Navidad del año 800?',['Carlomagno','Clodoveo','Odoacro','Teodorico'],0,'Lo confirmamos en la próxima clase: Carlomagno, coronado por el papa León III.']],
+ 'Muy bien. Prepárate para conocer a Carlomagno en la próxima clase.');
+vote('#v3',{q:'¿Qué pueblo germano ocupó la Galia y dio nombre a Francia?',o:['Los vándalos','Los francos','Los anglos'],a:1,e:'Los francos, y con ellos empezó la historia que vemos hoy.'});
+sortGame('#g3',['Condes','Marcas (fronteras)','Missi dominici','Escuela palatina'],[
+ ['Gobernaba un condado en nombre del emperador',0,'Era el funcionario local.'],['Cobraba impuestos y juzgaba en su territorio',0,'Autoridad del conde.'],
+ ['Zona fortificada en el límite del imperio',1,'La marca defendía la frontera.'],['Dirigida por un marqués para defender la frontera',1,'Cargo militar.'],
+ ['Enviados que vigilaban a condes y obispos',2,'Eran dos: uno laico y uno eclesiástico.'],['Informaban al emperador si se cumplían las capitulares',2,'Control del imperio.'],
+ ['Dirigida por Alcuino de York',3,'Centro de estudio del imperio.'],['Formaba a funcionarios y clérigos',3,'Impulsó el renacimiento carolingio.']]);
+orderGame('#g4',[
+ ['Carlomagno es rey de los francos','768','Inicia su gobierno.'],
+ ['Carlomagno conquista Lombardía','774','Controla el norte de Italia.'],
+ ['El papa León III corona emperador a Carlomagno','800','Renace la idea de imperio en Occidente.'],
+ ['Muere Carlomagno','814','Lo sucede su hijo Ludovico Pío.'],
+ ['Tratado de Verdún','843','Sus nietos dividen el imperio.']]);
+vote('#v4',{q:'¿Por qué le convenía al papa coronar emperador a Carlomagno?',o:['Para recibir un poderoso protector y reforzar su autoridad','Porque Carlomagno lo obligó por la fuerza','Para trasladar la capital a Aquisgrán'],a:0,e:'Fue una alianza: el papa ganaba un protector y Carlomagno una legitimidad religiosa.'});
+arena('#ar2',[
+ ['¿Quién coronó emperador a Carlomagno?',['El papa León III','El rey Clodoveo','Odoacro','El emperador bizantino'],0,'Fue en Roma, en Navidad.'],
+ ['¿En qué año fue coronado?',['800','476','843','1066'],0,'En el año 800.'],
+ ['¿Cuál fue la capital del imperio?',['Aquisgrán','Roma','Constantinopla','Londres'],0,'Aquisgrán, actual Aachen.'],
+ ['Los missi dominici eran…',['Enviados del emperador que inspeccionaban a condes y obispos','Soldados de la frontera','Monjes copistas','Campesinos libres'],0,'Eran dos: uno laico y uno eclesiástico.'],
+ ['Alcuino de York dirigió…',['La Escuela palatina','El ejército','El Tratado de Verdún','Un monasterio en Egipto'],0,'Impulsó el renacimiento carolingio.'],
+ ['El Tratado de Verdún (843) …',['Dividió el imperio entre los nietos de Carlomagno','Coronó a Carlomagno','Fundó Aquisgrán','Detuvo a los árabes'],0,'Marcó la fragmentación del imperio.']],
+ [[0,'Aprendiz de Aquisgrán','Repasa y vuelve a jugar.'],[500,'Mensajero del imperio','Buen avance.'],[800,'Consejero de Carlomagno','Muy buen dominio.'],[1000,'Maestro carolingio','Resultado excelente.']]);
+checks('#ck2',['Escribí mi carta en cinco líneas','Dije qué amenaza temía el campesino','Dije quién lo protegería y qué daría a cambio']);
+vote('#v5',{q:'¿Qué haría ese campesino?',o:['Se uniría a un ejército imperial','Se pondría bajo la protección de un señor local y trabajaría su tierra','Viajaría a Roma a pedir ayuda'],a:1,e:'Así nace el feudalismo: protección local a cambio de trabajo y lealtad.'});
+sortGame('#g5',['Rey','Grandes señores','Caballeros','Siervos y campesinos'],[
+ ['Daba tierras a sus grandes vasallos a cambio de fidelidad',0,'Cúspide de la pirámide.'],['Su poder real dependía de sus nobles',0,'Poder limitado.'],
+ ['Poseía grandes dominios y tenía vasallos propios',1,'Duques y condes.'],['Convocaba a sus caballeros para la guerra',1,'Líder militar regional.'],
+ ['Combatía a caballo al servicio de su señor',2,'Vasallo militar.'],['Recibía un feudo pequeño a cambio de servicio militar',2,'Vasallo menor.'],
+ ['Trabajaba la tierra y no podía abandonarla',3,'Siervo de la gleba.'],['Entregaba parte de la cosecha y trabajo gratuito',3,'Corvea y tributos.']]);
+sortGame('#g6',['Obligación del señor','Obligación del vasallo','Obligación del siervo'],[
+ ['Dar protección y justicia',0,'Contrato de protección.'],['Entregar un feudo',0,'Tierra a cambio de servicio.'],
+ ['Jurar fidelidad (homenaje)',1,'Ritual de pacto.'],['Servicio militar y consejo',1,'Obligación del vasallo.'],
+ ['Trabajar la tierra del señor',2,'Trabajo en la reserva señorial.'],['Pagar tributos y el diezmo',2,'Cargas del siervo.']]);
+vote('#v6',{q:'En un mundo con poco dinero, ¿cómo se pagaba la protección y el servicio?',o:['Con monedas de oro','Con tierra (feudos), trabajo y parte de la cosecha','Con tarjetas'],a:1,e:'La economía era agraria: tierra, trabajo y productos eran la «moneda» del feudalismo.'});
+arena('#ar3',[
+ ['¿Qué impulsó el nacimiento del feudalismo?',['Invasiones y un poder central débil','El comercio marítimo','La imprenta','Las universidades'],0,'La gente buscó protección local.'],
+ ['Un vasallo era…',['Quien juraba fidelidad y servicio a un señor a cambio de protección','Un rey','Un esclavo','Un mercader'],0,'Pacto personal.'],
+ ['El feudo era…',['Una tierra entregada por el señor al vasallo','Un impuesto','Una iglesia','Un barco'],0,'Era la base del pacto.'],
+ ['¿Quiénes eran los bellatores?',['Los guerreros (nobleza)','Los campesinos','Los monjes','Los mercaderes'],0,'Los que combatían.'],
+ ['Un siervo de la gleba era…',['Un campesino ligado a la tierra del señor','Un esclavo comprado','Un noble','Un monje'],0,'No era esclavo, pero no era libre de irse.'],
+ ['La corvea era…',['Trabajo gratuito que el siervo daba al señor','Un tipo de moneda','Una fiesta','Un castillo'],0,'Una de sus cargas.'],
+ ['El diezmo se pagaba a…',['La Iglesia','El rey','Los comerciantes','Los vikingos'],0,'Era una décima parte de la producción.'],
+ ['En Ecuador, el huasipungo fue…',['Un lote a cambio de trabajar en la hacienda','Una moneda','Un tipo de gobierno','Un impuesto marítimo'],0,'Se parece en algo al vasallaje, pero es otra época; la Reforma Agraria de 1964 lo abolió.']],
+ [[0,'Aprendiz medieval','Repasa y vuelve a jugar.'],[700,'Escudero','Muy bien, ya entiendes el feudalismo.'],[1100,'Caballero','Dominas la pirámide y el vasallaje.'],[1500,'Señor del feudo','Resultado excelente.']]);
+semaforo('#sem',['Explico cómo se formaron los reinos de Occidente','Explico qué fue el Imperio carolingio','Explico qué es el feudalismo y cómo funciona']);
+homeQuiz('#hq3',[
+ ['¿Qué ocurrió en 476?',['Cayó el Imperio romano de Occidente','Fue coronado Carlomagno','Se firmó Verdún','Cayó Constantinopla'],0,'Odoacro depuso al último emperador de Occidente.'],
+ ['¿Qué papel tuvo la Iglesia en los reinos germánicos?',['Conservó la escritura y dio legitimidad a los reyes','Los destruyó','No tuvo importancia','Solo fue una escuela de guerra'],0,'Fue clave en cultura y administración.'],
+ ['¿Qué dividió el Tratado de Verdún?',['El imperio de Carlomagno entre sus nietos','El Imperio romano','Italia','Francia y España'],0,'En el año 843.'],
+ ['¿Qué relación unía a señor y vasallo?',['Un pacto de protección y servicio','Una compra','Un matrimonio','Una guerra'],0,'Homenaje y feudo.'],
+ ['¿Por qué se dice que el feudalismo era una economía agraria?',['Porque la tierra era la principal riqueza','Porque había muchas fábricas','Porque dominaban los bancos','Porque no había campesinos'],0,'La tierra era base del poder.'],
+ ['Pregunta puente: si el comercio y las ciudades casi desaparecen, ¿qué podría hacerlas renacer más adelante?',['El comercio y el crecimiento de las ciudades','Que no existan los caminos','Que se pierdan los libros','Que baje la población'],0,'Eso lo vemos en la próxima clase: las primeras universidades nacieron en ciudades que crecían.']],
+ 'Excelente. Con esto cerramos el tema; la próxima clase seguimos con las primeras universidades europeas.');
+</script></body></html>
