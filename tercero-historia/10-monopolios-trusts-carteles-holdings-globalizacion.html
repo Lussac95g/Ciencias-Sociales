@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Monopolio S.A.: trusts, cárteles, holdings y globalización</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0F1030;--panel:#1B1D4D;--panel2:#262A6B;--ink:#fff;--muted:#C9CCFF;--y:#FFD43B;--o:#FF922B;--c:#3BC9DB;--m:#F06595;--g:#51CF66;--r:#FF6B6B;--v:#9775FA}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05061a;overflow:hidden;font-family:"Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;background:radial-gradient(circle at 15% 10%,#2b2f86 0,#0F1030 55%);overflow:hidden;border-radius:18px}
+.hud{position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;gap:18px;padding:0 24px;background:rgba(0,0,0,.35);z-index:5}
+.hud .brand{font-weight:800;letter-spacing:.06em;font-size:20px;color:var(--y)}
+.hud .lvl{font-weight:800;font-size:22px;color:var(--c);min-width:290px}
+.hud .bar{flex:1;height:18px;border-radius:9px;background:#00000066;overflow:hidden;border:2px solid #ffffff33}
+.hud .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--o),var(--y));transition:width .5s}
+.hud .xp{font-weight:800;font-size:22px;color:var(--y);min-width:110px;text-align:right}
+.slide{position:absolute;left:0;right:0;top:56px;bottom:64px;padding:16px 56px 4px;display:none;flex-direction:column}
+.slide.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.tag{align-self:flex-start;background:var(--m);color:#fff;font-weight:800;font-size:20px;padding:2px 14px;border-radius:999px;letter-spacing:.05em;margin-bottom:6px}
+.slide>.btn[data-next]{position:absolute;right:56px;top:16px}
+.tag.n2{background:var(--c);color:#06323a}.tag.n3{background:var(--v)}.tag.n4{background:var(--o);color:#3a1b00}
+h1{font-size:76px;line-height:1.02;margin:6px 0 10px;font-weight:900}
+h2{font-size:46px;line-height:1.05;margin:0 0 10px;font-weight:900}
+p,li{font-size:28px;line-height:1.25;margin:0 0 8px}
+.big{font-size:36px}.sm{font-size:24px}.muted{color:var(--muted)}
+b,.hl{color:var(--y)}.cy{color:var(--c)}.pk{color:var(--m)}.gr{color:var(--g)}
+.row{display:flex;gap:22px}.col{display:flex;flex-direction:column;gap:12px}.grow{flex:1}.center{align-items:center;justify-content:center;text-align:center}
+.box{background:var(--panel);border:3px solid #ffffff22;border-radius:20px;padding:18px 24px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:14px;padding:0 24px;background:rgba(0,0,0,.4);z-index:5}
+.btn{font:inherit;font-weight:800;font-size:26px;border:0;border-radius:14px;padding:8px 22px;cursor:pointer;background:var(--y);color:#2b2100;box-shadow:0 4px 0 #b08d00}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.alt{background:#ffffff22;color:#fff;box-shadow:0 4px 0 #00000055}
+.btn[disabled]{opacity:.35;cursor:default}
+.foot .cnt{flex:1;text-align:center;font-weight:800;font-size:24px;color:var(--muted)}
+.cards{display:grid;gap:18px}
+.card{position:relative;min-height:170px;border-radius:20px;background:var(--panel2);border:3px solid #ffffff2a;padding:14px 18px;cursor:pointer;font-size:28px;line-height:1.25;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.card .k{font-weight:900;font-size:34px;color:var(--y)}
+.card .back{display:none;font-size:26px}
+.card.on{background:#2f3a9a;border-color:var(--c)}.card.on .front{display:none}.card.on .back{display:block}
+.hint{color:var(--c);font-size:22px;font-weight:800}
+.mq{background:var(--panel);border:3px solid #ffffff22;border-radius:20px;padding:10px 18px}
+.mq .q{font-size:28px;font-weight:800;margin-bottom:8px}
+.mq .opts{display:flex;flex-wrap:wrap;gap:12px}
+.opt{font:inherit;font-weight:800;font-size:25px;background:#ffffff1c;color:#fff;border:3px solid #ffffff33;border-radius:14px;padding:8px 18px;cursor:pointer;text-align:left}
+.opt:hover{background:#ffffff33}
+.opt.ok{background:var(--g);color:#06260c;border-color:#fff}
+.opt.no{background:var(--r);color:#3a0000;border-color:#fff;opacity:.7}
+.why{display:none;margin-top:8px;font-size:24px;color:var(--y)}
+.why.show{display:block}
+.steps .st{display:none;font-size:27px;line-height:1.2;margin:0 0 7px;padding:6px 14px;border-left:8px solid var(--c);background:#ffffff12;border-radius:0 14px 14px 0}
+.steps .st.show{display:block;animation:in .4s}
+.dnd{display:flex;gap:24px}
+.chips{display:flex;flex-direction:column;gap:12px;width:330px}
+.chip{font-weight:800;font-size:28px;background:var(--o);color:#2d1300;border-radius:14px;padding:10px 16px;cursor:grab;touch-action:none;text-align:center;position:relative;z-index:3;box-shadow:0 4px 0 #a64f00}
+.chip.sel{outline:5px solid #fff}.chip.drag{z-index:50;cursor:grabbing}
+.chip.done{background:var(--g);color:#06260c;box-shadow:none;cursor:default}
+.slots{display:grid;gap:12px;flex:1}
+.slot{min-height:76px;border:4px dashed #ffffff55;border-radius:16px;padding:6px 14px;font-size:25px;line-height:1.2;display:flex;align-items:center;gap:12px}
+.slot .chip{flex:none;width:250px;font-size:24px;padding:6px 8px}
+.slot.hot{border-color:var(--y);background:#ffffff14}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.big-num{font-size:84px;font-weight:900;line-height:1;color:var(--y)}
+.kpi{background:var(--panel2);border-radius:18px;padding:14px 20px;text-align:center;flex:1}
+.kpi span{display:block;font-size:24px;color:var(--muted)}
+.toast{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);background:var(--y);color:#2b2100;font-weight:900;font-size:30px;padding:10px 28px;border-radius:999px;z-index:20;display:none;box-shadow:0 8px 24px #0008}
+.toast.show{display:block;animation:in .4s}
+.vote{font-size:44px;font-weight:900}
+.badges{display:flex;gap:14px;flex-wrap:wrap}
+.badge{font-size:26px;font-weight:800;background:#ffffff1c;border:3px solid #ffffff44;border-radius:14px;padding:6px 14px;opacity:.35}
+.badge.on{opacity:1;background:var(--y);color:#2b2100}
+.src li{font-size:21px;margin:0 0 5px}
+a{color:var(--c)}
+.bt .st{font-size:31px}.bt .mq .q{font-size:32px}.bt .opt{font-size:29px}.bt .why{font-size:27px}
+.roomy .card{min-height:210px;font-size:32px}.roomy .card .k{font-size:38px}.roomy .card .back{font-size:30px}
+</style></head><body>
+<div id="stage">
+<div class="hud"><div class="brand">MONOPOLIO S.A.</div><div class="lvl" id="lvl">Nivel 1 · Aprendiz</div><div class="bar"><i id="xpbar"></i></div><div class="xp" id="xp">0 XP</div></div>
+<div class="toast" id="toast"></div>
+<!-- 1 portada -->
+<section class="slide" data-t="Portada">
+ <div class="tag n4">MISIÓN · 3 BGU · HISTORIA</div>
+ <h1>Monopolio S.A.<br><span class="hl">¿Quién manda en el mercado mundial?</span></h1>
+ <p class="big">Trusts, cárteles, holdings… y cómo los gigantes empujaron la <b>globalización</b> tras la caída de la URSS.</p>
+ <p class="muted">Casos reales del mundo y del Ecuador · Reta a tu curso, junta XP y sube de nivel.</p>
+ <div style="margin-top:auto;font-size:24px" class="muted">Lic. Isaac Pérez · U.E.P. «Nuestra Señora del Rosario»</div>
+</section>
+<!-- 2 reglas -->
+<section class="slide" data-t="Reglas">
+ <div class="tag">CÓMO SE JUEGA</div>
+ <h2>Reglas de la misión</h2>
+ <div class="row" style="gap:18px">
+  <div class="box grow"><p class="big"><b>1.</b> El docente proyecta, el curso decide.</p><p><b>2.</b> Responde con la mano levantada: el docente toca la opción elegida.</p><p><b>3.</b> Acierto a la primera = <b>+10 XP</b>. Segundo intento = +5.</p></div>
+  <div class="box grow"><p class="big"><b>4 niveles</b></p><p><span class="pk">N1</span> Conceptos y casos mundiales</p><p><span class="cy">N2</span> Casos del Ecuador</p><p><span class="hl">N3</span> Globalización y URSS</p><p><span class="gr">N4</span> Reto final</p></div>
+ </div>
+ <p class="muted" style="margin-top:12px">Flechas ← → o botones para avanzar · botón ⛶ para pantalla completa.</p>
+</section>
+<!-- 3 conceptos flip -->
+<section class="slide roomy" data-t="Conceptos">
+ <div class="tag">NIVEL 1 · CONCEPTOS</div>
+ <h2>5 palabras clave: toca cada carta</h2>
+ <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+  <div class="card" data-xp="3"><div class="front"><div class="k">MONOPOLIO</div>Una sola empresa domina</div><div class="back">Una sola empresa vende un producto sin competidores reales y puede <b>fijar precios</b>.</div></div>
+  <div class="card" data-xp="3"><div class="front"><div class="k">OLIGOPOLIO</div>Pocas empresas dominan</div><div class="back">Un mercado controlado por <b>pocas</b> empresas grandes que se vigilan entre sí (celulares, bancos…).</div></div>
+  <div class="card" data-xp="3"><div class="front"><div class="k">TRUST</div>Empresas bajo una sola dirección</div><div class="back">Varias empresas entregan su control a <b>una junta</b> (fiduciarios) y actúan como una sola.</div></div>
+  <div class="card" data-xp="3"><div class="front"><div class="k">CÁRTEL</div>Rivales que se ponen de acuerdo</div><div class="back">Empresas o países <b>independientes</b> pactan precios o cuotas de producción para no competir.</div></div>
+  <div class="card" data-xp="3"><div class="front"><div class="k">HOLDING</div>La empresa «madre»</div><div class="back">Sociedad que posee la <b>mayoría de acciones</b> de otras empresas y las controla.</div></div>
+  <div class="card" style="background:#ffffff10;cursor:default"><div class="front"><div class="k" style="color:#fff">Reto</div>¿Cuál compite entre sí y cuál no?<br><span class="hint">Piénsalo antes del juego</span></div></div>
+ </div>
+</section>
+<!-- 4 dnd conceptos -->
+<section class="slide" data-t="Une conceptos">
+ <div class="tag">NIVEL 1 · MINIJUEGO</div>
+ <h2>Arrastra cada concepto a su definición</h2>
+ <div class="dnd" data-xp="5">
+  <div class="chips"><div class="chip" data-id="mono">MONOPOLIO</div><div class="chip" data-id="oli">OLIGOPOLIO</div><div class="chip" data-id="trust">TRUST</div><div class="chip" data-id="cartel">CÁRTEL</div><div class="chip" data-id="hold">HOLDING</div></div>
+  <div class="slots">
+   <div class="slot" data-accept="cartel">Rivales independientes que pactan precios o cuotas.</div>
+   <div class="slot" data-accept="hold">Controla a otras empresas por tener sus acciones.</div>
+   <div class="slot" data-accept="mono">Un solo vendedor domina el mercado.</div>
+   <div class="slot" data-accept="trust">Empresas entregan su control a una junta común.</div>
+   <div class="slot" data-accept="oli">Pocas empresas grandes se reparten el mercado.</div>
+  </div>
+ </div>
+ <p class="hint" id="msg" style="margin-top:8px">Arrastra con el puntero, o toca el concepto y luego su casilla.</p>
+</section>
+<!-- 5 standard oil -->
+<section class="slide bt" data-t="Standard Oil">
+ <div class="tag">NIVEL 1 · CASO MUNDIAL · TRUST</div>
+ <h2>Standard Oil: el trust de Rockefeller</h2>
+ <div class="steps" id="so"><div class="st"><b>1870</b> · John D. Rockefeller funda Standard Oil y compra refinerías rivales.</div><div class="st"><b>1882</b> · Nace el <b>Standard Oil Trust</b>: varias empresas bajo una junta.</div><div class="st"><b>1890</b> · EE. UU. aprueba la <b>Ley Sherman</b> contra los monopolios.</div><div class="st"><b>1911</b> · La Corte Suprema ordena disolverla en <b>34 empresas</b>.</div></div>
+ <button class="btn" data-next="so" style="font-size:22px">Siguiente dato ▶</button>
+ <div class="mq" data-a="2" data-why="Llegó a controlar cerca del 90 % de la refinación de petróleo de EE. UU.">
+  <div class="q">¿Qué parte de la refinación de EE. UU. llegó a controlar?</div>
+  <div class="opts"><button class="opt">≈ 30 %</button><button class="opt">≈ 60 %</button><button class="opt">≈ 90 %</button></div><div class="why"></div></div>
+</section>
+<!-- 6 integracion -->
+<section class="slide" data-t="Integración">
+ <div class="tag">NIVEL 1 · MINIJUEGO</div>
+ <h2>¿Horizontal o vertical? Clasifica las jugadas</h2>
+ <p class="sm muted">Horizontal = comprar competidores · Vertical = controlar toda la cadena (de la materia prima a la venta)</p>
+ <div class="dnd" data-xp="5">
+  <div class="chips"><div class="chip" data-id="h1" style="font-size:22px">Comprar casi todas las refinerías de Cleveland</div><div class="chip" data-id="v1" style="font-size:22px">Controlar oleoductos y transporte</div><div class="chip" data-id="h2" style="font-size:22px">Absorber a una empresa rival del mismo negocio</div><div class="chip" data-id="v2" style="font-size:22px">Abrir tiendas propias para vender el producto</div></div>
+  <div class="slots" style="grid-template-columns:1fr 1fr">
+   <div class="slot" data-accept="h" style="flex-direction:column;align-items:stretch;min-height:300px"><b>HORIZONTAL</b><span class="sm muted">mismo eslabón, menos rivales</span></div>
+   <div class="slot" data-accept="v" style="flex-direction:column;align-items:stretch;min-height:300px"><b>VERTICAL</b><span class="sm muted">toda la cadena de producción</span></div>
+  </div>
+ </div>
+ <p class="hint" id="msg" style="margin-top:8px">Standard Oil hizo las dos cosas: ese fue su secreto.</p>
+</section>
+<!-- 7 OPEP -->
+<section class="slide bt" data-t="OPEP">
+ <div class="tag">NIVEL 1 · CASO MUNDIAL · CÁRTEL DE PAÍSES</div>
+ <h2>OPEP: un cártel de gobiernos</h2>
+ <div class="steps" id="op"><div class="st"><b>14 sept. 1960</b> · Bagdad: Arabia Saudita, Irán, Irak, Kuwait y Venezuela fundan la OPEP.</div><div class="st"><b>Objetivo</b> · coordinar la producción para influir en el precio del petróleo.</div><div class="st"><b>1973</b> · Guerra de Yom Kipur: países árabes recortan y embargan petróleo (hasta mar. 1974): <b>crisis mundial</b>.</div><div class="st"><b>Ecuador</b> · entró a la OPEP en <b>1973</b>.</div></div>
+ <button class="btn" data-next="op" style="font-size:22px">Siguiente dato ▶</button>
+ <div class="mq" data-a="1" data-why="Un cártel reduce la oferta para subir el precio: el precio del barril se disparó.">
+  <div class="q">¿Qué arma usó el cártel en 1973?</div>
+  <div class="opts"><button class="opt">Bajar precios</button><button class="opt">Recortar la oferta</button><button class="opt">Comprar rivales</button></div><div class="why"></div></div>
+</section>
+<!-- 8 vitaminas -->
+<section class="slide" data-t="Cártel de vitaminas">
+ <div class="tag">NIVEL 1 · CASO MUNDIAL · CÁRTEL DE EMPRESAS</div>
+ <h2>El cártel secreto de las vitaminas</h2>
+ <p>Empresas farmacéuticas se pusieron de acuerdo en <b>precios y mercados</b> de vitaminas durante años.</p>
+ <div class="row"><div class="kpi"><div class="big-num">€855 M</div><span>multa total, Comisión Europea, nov. 2001</span></div><div class="kpi"><div class="big-num">8</div><span>empresas sancionadas</span></div></div>
+ <div class="mq" style="margin-top:14px" data-a="0" data-why="Roche pagó €462 millones; BASF, €296 millones. Roche fue señalada como principal impulsora.">
+  <div class="q">¿Qué empresa recibió la multa más alta?</div>
+  <div class="opts"><button class="opt">Roche (Suiza)</button><button class="opt">BASF (Alemania)</button><button class="opt">Las dos igual</button></div><div class="why"></div></div>
+</section>
+<!-- 9 holding -->
+<section class="slide" data-t="Holding">
+ <div class="tag">NIVEL 1 · CASO MUNDIAL · HOLDING</div>
+ <h2>Holding: la «empresa madre»</h2>
+ <div class="row" style="align-items:center">
+  <div class="box" style="flex:1.2"><p class="big center" style="text-align:center"><b>ALPHABET</b> <span class="sm muted">(holding, 2015)</span></p><div class="row" style="justify-content:center;gap:12px"><div class="kpi sm">Google</div><div class="kpi sm">YouTube</div><div class="kpi sm">Otras apuestas</div></div></div>
+  <div style="flex:1"><p>Una sola matriz es dueña de muchas empresas. Cada una opera «sola», pero <b>el control es uno</b>.</p><p class="sm muted">En Ecuador, <b>Celec</b> fue descrita por la Superintendencia como «holding estatal».</p></div>
+ </div>
+ <div class="mq" style="margin-top:12px" data-a="1" data-why="Un holding tiene el control accionario de otras empresas.">
+  <div class="q">¿Qué define a un holding?</div>
+  <div class="opts"><button class="opt">Pacta precios con rivales</button><button class="opt">Posee acciones que le dan control</button><button class="opt">Vende sin competencia</button></div><div class="why"></div></div>
+</section>
+<!-- 10 google -->
+<section class="slide" data-t="Gigantes digitales">
+ <div class="tag">NIVEL 1 · EL MONOPOLIO HOY</div>
+ <h2>Gigantes digitales: ¿el nuevo monopolio?</h2>
+ <p class="big">2017 · La Unión Europea multó a <b>Google con €2.420 millones</b> por favorecer su propio buscador de compras.</p>
+ <p>En internet, mientras <b>más gente usa</b> una plataforma, más difícil es competirle: el <b>efecto red</b>.</p>
+ <div class="box"><p class="big" style="margin:0">🤔 Pregunta al curso: <span class="hl">¿ser enorme es ilegal, o lo ilegal es abusar de ser enorme?</span></p></div>
+ <p class="sm muted" style="margin-top:10px">Esa es la clave de las leyes antimonopolio: sancionan el <b>abuso</b> del poder de mercado.</p>
+</section>
+<!-- 11 Ecuador ley -->
+<section class="slide" data-t="Ecuador: la ley">
+ <div class="tag n2">NIVEL 2 · ECUADOR</div>
+ <h2>Y en Ecuador, ¿quién vigila a los gigantes?</h2>
+ <div class="row">
+  <div class="box grow"><p class="big"><b>13 oct. 2011</b></p><p>Se publica la <b>Ley Orgánica de Regulación y Control del Poder de Mercado</b> (LORCPM).</p></div>
+  <div class="box grow"><p class="big"><b>Superintendencia</b></p><p>Creada por esa ley. Desde 2023 se llama <b>Superintendencia de Competencia Económica</b> (SCE).</p></div>
+ </div>
+ <div class="box" style="margin-top:14px"><p class="big" style="margin:0">Sanciona 3 cosas:</p><p style="margin:6px 0 0">① <b>Abuso</b> de poder de mercado · ② <b>Acuerdos</b> entre competidores (cárteles) · ③ <b>Concentraciones</b> que dañan la competencia</p></div>
+ <p class="sm muted" style="margin-top:10px">La Constitución de 2008 también ordena sancionar monopolios y oligopolios privados.</p>
+</section>
+<!-- 12 Odebrecht -->
+<section class="slide" data-t="Caso Odebrecht-Celec">
+ <div class="tag n2">NIVEL 2 · CASO ECUADOR</div>
+ <h2>Odebrecht + Celec: contratos «a medida»</h2>
+ <p>Dos obras eléctricas: la hidroeléctrica <b>Manduriacu</b> y la reparación del túnel de <b>Pucará</b>.</p>
+ <div class="row"><div class="kpi"><div class="big-num">USD 56,7 M</div><span>multa a Odebrecht (hoy CNO)</span></div><div class="kpi"><div class="big-num">USD 1,3 M</div><span>multa a Celec</span></div></div>
+ <p style="margin-top:12px">Según la Superintendencia hubo un <b>acuerdo colusorio vertical</b>: la entidad pública habría dirigido contratos a la constructora. Sanción ratificada el <b>9 de marzo de 2023</b>.</p>
+ <div class="mq" data-a="2" data-why="Sin competencia real en la contratación, el Estado paga más y otras empresas quedan fuera.">
+  <div class="q">¿Quién pierde cuando se «arma» un contrato sin competencia?</div>
+  <div class="opts"><button class="opt">Nadie</button><button class="opt">Solo la competencia</button><button class="opt">Competidores y ciudadanos</button></div><div class="why"></div></div>
+</section>
+<!-- 13 casos rapidos -->
+<section class="slide roomy" data-t="Casos ecuatorianos">
+ <div class="tag n2">NIVEL 2 · CASOS ECUADOR</div>
+ <h2>Más casos del Ecuador: toca las cartas</h2>
+ <div class="cards" style="grid-template-columns:repeat(2,1fr)">
+  <div class="card" data-xp="3"><div class="front"><div class="k">🚗 Escuelas de conducción</div>Quito</div><div class="back">Sanción de <b>más de USD 2,2 millones</b> por fijar precios e intercambiar información comercial.</div></div>
+  <div class="card" data-xp="3"><div class="front"><div class="k">🏥 Insumos médicos</div>Compras públicas</div><div class="back"><b>5 empresas</b> sancionadas por coludirse en procesos de contratación pública. Pruebas: allanamientos de 2019.</div></div>
+  <div class="card" data-xp="3"><div class="front"><div class="k">👪 Cártel familiar</div>Contratación pública</div><div class="back">Multa en <b>marzo de 2022</b> a 5 operadores que coordinaban ofertas como familia.</div></div>
+  <div class="card" data-xp="3"><div class="front"><div class="k">🛒 Sumesa</div>Prácticas desleales</div><div class="back">Sancionada por <b>prácticas desleales</b>; la sanción fue ratificada el 28 de julio de 2023.</div></div>
+ </div>
+</section>
+<!-- 14 detective -->
+<section class="slide" data-t="Detective SCE">
+ <div class="tag n2">NIVEL 2 · MINIJUEGO</div>
+ <h2>Detective de la Superintendencia</h2>
+ <p class="sm muted">Escenarios inventados para practicar. ¿Qué infracción es?</p>
+ <div class="mq" data-a="1" data-why="Son rivales que pactan precio: acuerdo colusorio (cártel)."><div class="q">① Tres panaderías de un barrio acuerdan subir el pan el mismo día.</div><div class="opts"><button class="opt">Abuso de poder</button><button class="opt">Acuerdo colusorio</button><button class="opt">Concentración</button></div><div class="why"></div></div>
+ <div class="mq" style="margin-top:10px" data-a="2" data-why="Dos empresas se fusionan: es una concentración y debe ser evaluada."><div class="q">② Dos grandes cadenas de farmacias anuncian que se fusionan.</div><div class="opts"><button class="opt">Abuso de poder</button><button class="opt">Acuerdo colusorio</button><button class="opt">Concentración</button></div><div class="why"></div></div>
+ <div class="mq" style="margin-top:10px" data-a="0" data-why="Una sola empresa dominante usa su poder para sacar a rivales: abuso."><div class="q">③ La única empresa de un servicio en una ciudad bloquea a quien intenta competirle.</div><div class="opts"><button class="opt">Abuso de poder</button><button class="opt">Acuerdo colusorio</button><button class="opt">Concentración</button></div><div class="why"></div></div>
+</section>
+<!-- 15 timeline -->
+<section class="slide bt" data-t="Línea de tiempo">
+ <div class="tag n3">NIVEL 3 · GLOBALIZACIÓN Y URSS</div>
+ <h2>De los gigantes a la globalización</h2>
+ <div class="steps" id="tl"><div class="st"><b>1989</b> · Cae el Muro de Berlín. John Williamson presenta el <b>Consenso de Washington</b>.</div><div class="st"><b>1991</b> · La Unión Soviética se disuelve: fin del mundo bipolar.</div><div class="st"><b>1992-94</b> · Rusia privatiza unas <b>15.000 empresas</b>.</div><div class="st"><b>1995</b> · Nace la Organización Mundial del Comercio (OMC).</div><div class="st"><b>1999</b> · Exxon y Mobil se fusionan: <b>USD 81.000 millones</b>.</div><div class="st"><b>2001</b> · China ingresa a la OMC.</div></div>
+ <button class="btn" data-next="tl" style="font-size:22px">Siguiente fecha ▶</button>
+</section>
+<!-- 16 consenso -->
+<section class="slide" data-t="Consenso de Washington">
+ <div class="tag n3">NIVEL 3 · GEOPOLÍTICA</div>
+ <h2>El «manual» del nuevo orden: Consenso de Washington</h2>
+ <div class="cards" style="grid-template-columns:repeat(4,1fr)">
+  <div class="card" data-xp="2" style="min-height:130px"><div class="front"><div class="k" style="font-size:30px">Disciplina fiscal</div></div><div class="back">Gastar menos y controlar el déficit.</div></div>
+  <div class="card" data-xp="2" style="min-height:130px"><div class="front"><div class="k" style="font-size:30px">Liberalizar</div></div><div class="back">Abrir el comercio y las finanzas.</div></div>
+  <div class="card" data-xp="2" style="min-height:130px"><div class="front"><div class="k" style="font-size:30px">Privatizar</div></div><div class="back">Vender empresas del Estado.</div></div>
+  <div class="card" data-xp="2" style="min-height:130px"><div class="front"><div class="k" style="font-size:30px">Menos Estado</div></div><div class="back">Mercado como guía principal.</div></div>
+ </div>
+ <p style="margin-top:12px">Eran <b>10 medidas</b> pensadas para América Latina y luego adoptadas por muchos países y organismos como el FMI.</p>
+ <div class="mq" data-a="1" data-why="Privatizar y abrir mercados dejó espacio para que las grandes empresas crecieran.">
+  <div class="q">¿Qué ayudaba a que las grandes empresas se expandieran?</div>
+  <div class="opts"><button class="opt">Más fronteras</button><button class="opt">Mercados abiertos y privatizaciones</button><button class="opt">Precios fijados</button></div><div class="why"></div></div>
+</section>
+<!-- 17 rusia -->
+<section class="slide" data-t="Rusia">
+ <div class="tag n3">NIVEL 3 · POST-URSS</div>
+ <h2>Rusia: de la planificación a los oligarcas</h2>
+ <div class="row">
+  <div class="kpi"><div class="big-num">×26</div><span>subida de precios en 1992</span></div>
+  <div class="kpi"><div class="big-num">−20 %</div><span>caída de la producción</span></div>
+  <div class="kpi"><div class="big-num">≈70 %</div><span>economía privatizada hacia 1994</span></div>
+ </div>
+ <p style="margin-top:14px">En <b>1995</b>, el plan <b>«préstamos por acciones»</b> entregó grandes empresas estatales a pocos banqueros: nacieron los <b>oligarcas</b>: grupos privados con enorme poder económico.</p>
+ <div class="mq" data-a="0" data-why="Privatizar sin competencia ni control puede pasar el poder del Estado a pocos grupos privados.">
+  <div class="q">Privatizar sin controles, ¿qué riesgo tiene?</div>
+  <div class="opts"><button class="opt">Concentración de poder privado</button><button class="opt">Más competencia siempre</button><button class="opt">Precios más bajos seguros</button></div><div class="why"></div></div>
+</section>
+<!-- 18 exxon -->
+<section class="slide" data-t="Exxon + Mobil">
+ <div class="tag n3">NIVEL 3 · EL MONOPOLIO VUELVE</div>
+ <h2>El círculo se cierra: 1911 → 1999</h2>
+ <div class="row" style="align-items:stretch">
+  <div class="box grow"><p class="big"><b>1911</b></p><p>Standard Oil se parte en <b>34 empresas</b> para frenar el monopolio.</p></div>
+  <div class="box grow" style="text-align:center;display:flex;align-items:center;justify-content:center"><p class="big hl" style="margin:0">88 años después…</p></div>
+  <div class="box grow"><p class="big"><b>1999</b></p><p>Dos herederas, <b>Exxon y Mobil</b>, se unen en una operación de <b>USD 81.000 M</b>.</p></div>
+ </div>
+ <p style="margin-top:14px">Las autoridades de EE. UU. la aprobaron, pidiendo vender estaciones, ductos y una refinería. La razón dada: competir <b>a escala mundial</b>.</p>
+ <div class="mq" data-a="2" data-why="En la globalización las empresas buscan tamaño mundial; los Estados regulan con condiciones.">
+  <div class="q">¿Qué argumento usaron las empresas para fusionarse?</div>
+  <div class="opts"><button class="opt">Bajar el precio al público</button><button class="opt">Frenar a la OPEP</button><button class="opt">Competir a escala mundial</button></div><div class="why"></div></div>
+</section>
+<!-- 19 debate -->
+<section class="slide" data-t="Debate">
+ <div class="tag n3">NIVEL 3 · DEBATE DEL CURSO</div>
+ <h2>¿Los monopolios permitieron la globalización?</h2>
+ <div class="row">
+  <div class="box grow"><p class="big cy"><b>Lectura A</b></p><p>Tras 1991, el mercado se abre y las grandes empresas ya existentes se expanden por el mundo con ventaja de tamaño.</p><button class="btn" data-vote="a" style="margin-top:6px">Voto A</button> <span class="vote cy" id="va">0</span></div>
+  <div class="box grow"><p class="big pk"><b>Lectura B</b></p><p>La globalización tiene otras causas (tecnología, transporte, tratados) y los monopolios <b>se aprovecharon</b> de ella.</p><button class="btn" data-vote="b" style="margin-top:6px">Voto B</button> <span class="vote pk" id="vb">0</span></div>
+ </div>
+ <p class="sm muted" style="margin-top:12px">Cada estudiante vota levantando la mano y justifica con <b>un caso</b>: Standard Oil, OPEP, Exxon-Mobil, Rusia o el Ecuador. No hay respuesta única: gana el mejor argumento.</p>
+ <button class="btn alt" id="rv" style="align-self:flex-start;margin-top:6px;font-size:20px">Reiniciar votos</button>
+</section>
+<!-- 20 quiz -->
+<section class="slide" data-t="Reto final" id="finalq">
+ <div class="tag n4">NIVEL 4 · RETO FINAL</div>
+ <h2 id="fq-n">Pregunta 1 de 8</h2>
+ <div class="mq" id="fq" style="flex:1"></div>
+ <div id="fq-end" style="display:none"></div>
+</section>
+<!-- 21 cierre -->
+<section class="slide" data-t="Cierre">
+ <div class="tag n4">MISIÓN CUMPLIDA</div>
+ <h2>5 ideas para llevarte</h2>
+ <ol style="margin:0;padding-left:34px"><li>Monopolio, oligopolio, trust, cártel y holding son <b>formas de concentrar poder</b>.</li><li>Standard Oil mostró que el poder crece <b>comprando y controlando la cadena</b>.</li><li>Los cárteles coordinan a rivales: OPEP (países) y vitaminas (empresas).</li><li>En Ecuador la <b>SCE</b> sanciona abuso, colusión y concentraciones.</li><li>Tras 1991, mercados abiertos y privatizaciones <b>aceleraron la globalización</b>.</li></ol>
+ <div class="badges" style="margin-top:12px" id="badges"><span class="badge" data-n="1">🛢 Trust</span><span class="badge" data-n="2">🛡 Detective SCE</span><span class="badge" data-n="3">🌍 Globalización</span><span class="badge" data-n="4">🏆 Reto final</span></div>
+</section>
+<!-- 22 fuentes -->
+<section class="slide" data-t="Fuentes">
+ <div class="tag">FUENTES</div>
+ <h2 style="font-size:40px">Para investigar más</h2>
+ <ul class="src" style="margin:0;padding-left:26px"><li>Corte Suprema de EE. UU. y Britannica: Standard Oil, Trust de 1882, Ley Sherman 1890, disolución en 34 empresas (1911).</li><li>OPEP y Bloomberg/EBSCO: fundación en Bagdad (1960) y embargo de 1973-74; ingreso de Ecuador en 1973.</li><li>Comisión Europea, caso Vitaminas (21 nov. 2001): multas por €855,22 millones.</li><li>Primicias y El Comercio: multas SCPM/SCE a Odebrecht y Celec (2023), cártel familiar (2022), insumos médicos, Sumesa; Expreso: escuelas de conducción de Quito.</li><li>Ley Orgánica de Regulación y Control del Poder de Mercado (R.O. Supl. 555, 13-oct-2011) y reforma de 2023 (R.O. 311).</li><li>CNN y Democracy Now / FTC: fusión Exxon-Mobil (1999). NPR y Macmillan: terapia de choque y privatización en Rusia; Wikipedia: préstamos por acciones.</li><li>J. Williamson (1989): Consenso de Washington. Unión Europea (2017): multa a Google Shopping. Alphabet como holding de Google (2015).</li></ul>
+</section>
+<div class="foot"><button class="btn alt" id="prev">◀ Atrás</button><div class="cnt" id="cnt"></div><button class="btn alt" id="reset" style="font-size:20px">↺ Reiniciar</button><button class="btn alt" id="fs">⛶ Pantalla completa</button><button class="btn" id="next">Siguiente ▶</button></div>
+</div>
+<script>
+(function(){
+const stage=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+addEventListener('resize',fit);fit();
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0,xp=0;
+const LV=[[0,'Aprendiz'],[40,'Analista'],[100,'Detective'],[170,'Estratega'],[240,'Maestro del mercado']];
+const MAXXP=285;
+const $=id=>document.getElementById(id);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800);}
+function level(){let l=0;LV.forEach((v,i)=>{if(xp>=v[0])l=i});return l;}
+function hud(){const l=level();$('lvl').textContent='Nivel '+(l+1)+' · '+LV[l][1];$('xp').textContent=xp+' XP';$('xpbar').style.width=Math.min(100,xp/MAXXP*100)+'%';}
+function addXP(n){const b=level();xp+=n;hud();if(level()>b)toast('¡Subiste a nivel '+(level()+1)+': '+LV[level()][1]+'!');save();}
+function save(){try{localStorage.setItem('mono.xp',xp)}catch(e){}}
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));$('cnt').textContent=(cur+1)+' / '+slides.length+' · '+slides[cur].dataset.t;$('prev').disabled=cur===0;$('next').disabled=cur===slides.length-1;try{location.hash='#'+(cur+1)}catch(e){}}
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(cur-1)}else if(e.key==='f'||e.key==='F'){fs()}});
+function fs(){const d=document,r=d.documentElement;if(!d.fullscreenElement&&!d.webkitFullscreenElement){(r.requestFullscreen||r.webkitRequestFullscreen||function(){}).call(r)}else{(d.exitFullscreen||d.webkitExitFullscreen||function(){}).call(d)}}
+$('fs').onclick=fs;
+$('reset').onclick=()=>{try{localStorage.removeItem('mono.xp')}catch(e){}location.hash='#1';location.reload();};
+// flip cards
+document.querySelectorAll('.card[data-xp]').forEach(c=>c.addEventListener('click',()=>{const first=!c.dataset.seen;c.classList.toggle('on');if(first){c.dataset.seen=1;addXP(+c.dataset.xp)}}));
+// steps
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{const box=$(b.dataset.next);const n=[...box.querySelectorAll('.st:not(.show)')];if(n.length){n[0].classList.add('show');if(n.length===1){b.disabled=true;addXP(5)}}}));
+// mini quizzes
+function mq(el){const a=+el.dataset.a;let tries=0,done=false;const why=el.querySelector('.why');
+ el.querySelectorAll('.opt').forEach((o,i)=>o.addEventListener('click',()=>{if(done||o.classList.contains('no'))return;tries++;if(i===a){o.classList.add('ok');done=true;why.textContent='✔ '+el.dataset.why;why.classList.add('show');addXP(tries===1?10:5);el.dispatchEvent(new CustomEvent('solved'))}else{o.classList.add('no');why.textContent='Casi… ¡prueba otra opción!';why.classList.add('show')}}))}
+document.querySelectorAll('.slide .mq[data-a]').forEach(mq);
+// drag & drop
+document.querySelectorAll('.dnd').forEach(box=>{
+ const xpPer=+box.dataset.xp;const chips=[...box.querySelectorAll('.chip')];const slots=[...box.querySelectorAll('.slot')];
+ const msg=box.parentElement.querySelector('#msg');let sel=null,okc=0;
+ function place(chip,slot){const ok=chip.dataset.id.indexOf(slot.dataset.accept)===0&&(slot.dataset.accept.length>=1);
+  if(ok){slot.appendChild(chip);chip.classList.add('done');chip.style.transform='';chip.onpointerdown=null;okc++;addXP(xpPer);if(msg)msg.textContent=okc===chips.length?'🎉 ¡Todo correcto!':'✔ ¡Bien!';
+  }else{slot.classList.add('shake');chip.classList.add('shake');setTimeout(()=>{slot.classList.remove('shake');chip.classList.remove('shake')},400);if(msg)msg.textContent='✖ Esa no es: ¡intenta otra vez!'}
+  sel&&sel.classList.remove('sel');sel=null;}
+ chips.forEach(chip=>{let sx,sy,moved=false,drag=false;
+  chip.addEventListener('pointerdown',e=>{if(chip.classList.contains('done'))return;sx=e.clientX;sy=e.clientY;moved=false;drag=true;chip.setPointerCapture(e.pointerId);chip.classList.add('drag')});
+  chip.addEventListener('pointermove',e=>{if(!drag)return;const s=stage.getBoundingClientRect().width/1280;const dx=(e.clientX-sx)/s,dy=(e.clientY-sy)/s;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;chip.style.transform='translate('+dx+'px,'+dy+'px)';
+   slots.forEach(sl=>sl.classList.remove('hot'));const t=slotAt(e.clientX,e.clientY);t&&t.classList.add('hot')});
+  chip.addEventListener('pointerup',e=>{if(!drag)return;drag=false;chip.classList.remove('drag');slots.forEach(sl=>sl.classList.remove('hot'));
+   if(moved){const t=slotAt(e.clientX,e.clientY);chip.style.transform='';if(t)place(chip,t)}else{chip.style.transform='';if(sel===chip){chip.classList.remove('sel');sel=null}else{sel&&sel.classList.remove('sel');sel=chip;chip.classList.add('sel')}}});
+  chip.addEventListener('pointercancel',()=>{drag=false;chip.classList.remove('drag');chip.style.transform=''});
+ });
+ function slotAt(x,y){const els=document.elementsFromPoint(x,y);for(const el of els){const s=el.closest&&el.closest('.slot');if(s&&box.contains(s))return s}return null}
+ slots.forEach(sl=>sl.addEventListener('click',e=>{if(sel&&!e.target.classList.contains('chip'))place(sel,sl)}));
+});
+// votes
+const votes={a:0,b:0};
+document.querySelectorAll('[data-vote]').forEach(b=>b.addEventListener('click',()=>{votes[b.dataset.vote]++;$('v'+b.dataset.vote).textContent=votes[b.dataset.vote]}));
+$('rv').onclick=()=>{votes.a=votes.b=0;$('va').textContent=0;$('vb').textContent=0};
+// final quiz
+const FQ=[
+['¿Qué empresa del siglo XIX llegó a controlar ≈90 % del refinado de petróleo de EE. UU.?',['Standard Oil','Exxon','Google'],0,'Standard Oil, de Rockefeller.'],
+['La Corte Suprema de EE. UU. ordenó en 1911 dividirla en…',['5 empresas','34 empresas','100 empresas'],1,'Fueron 34 empresas.'],
+['¿Cuál es un cártel de países productores?',['Alphabet','OPEP','Celec'],1,'La OPEP, fundada en Bagdad en 1960.'],
+['Un holding se caracteriza por…',['fijar precios con rivales','tener acciones que controlan otras empresas','vender sin competidores'],1,'Controla otras empresas mediante acciones.'],
+['¿Cómo se llama hoy la autoridad ecuatoriana de competencia?',['Superintendencia de Competencia Económica','Banco Central','Contraloría'],0,'Superintendencia de Competencia Económica (antes SCPM).'],
+['Odebrecht y Celec fueron sancionadas por un acuerdo…',['colusorio vertical','laboral','arancelario'],0,'Colusión: contratos dirigidos, multa de USD 56,7 M y 1,3 M.'],
+['El «Consenso de Washington» promovía…',['más aranceles y Estado grande','privatizar y abrir mercados','congelar precios'],1,'Disciplina fiscal, liberalización y privatizaciones.'],
+['Tras 1991, Exxon y Mobil se fusionaron en 1999 por…',['USD 81.000 millones','USD 810 millones','USD 8 millones'],0,'La mayor fusión industrial de su época.']];
+let qi=0,score=0,lock=false;
+function renderQ(){const q=FQ[qi];$('fq-n').textContent='Pregunta '+(qi+1)+' de '+FQ.length;lock=false;
+ $('fq').innerHTML='<div class="q">'+q[0]+'</div><div class="opts">'+q[1].map((o,i)=>'<button class="opt" data-i="'+i+'">'+o+'</button>').join('')+'</div><div class="why"></div><div style="margin-top:12px"><button class="btn" id="fq-next" style="display:none">'+(qi===FQ.length-1?'Ver resultado ▶':'Siguiente pregunta ▶')+'</button></div>';
+ $('fq').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const i=+b.dataset.i;const w=$('fq').querySelector('.why');
+  if(i===q[2]){b.classList.add('ok');score++;addXP(10);w.textContent='✔ '+q[3]}else{b.classList.add('no');$('fq').querySelectorAll('.opt')[q[2]].classList.add('ok');w.textContent='✖ '+q[3]}
+  w.classList.add('show');$('fq-next').style.display='inline-block';$('fq-next').onclick=()=>{qi++;if(qi<FQ.length)renderQ();else endQ()}})}
+function endQ(){$('fq').style.display='none';$('fq-n').textContent='¡Reto terminado!';const nota=(score/FQ.length*10).toFixed(1);const e=$('fq-end');e.style.display='block';
+ e.innerHTML='<div class="box center" style="padding:30px"><div class="big-num">'+score+' / '+FQ.length+'</div><p class="big">Nota del curso: <b>'+nota.replace('.',',')+' / 10</b></p><p>'+(score>=7?'🏆 ¡Estrategas del mercado!':score>=5?'💪 ¡Buen trabajo! Repasen los casos y vuelvan a intentarlo.':'📚 A repasar la misión: ¡pueden con esto!')+'</p><button class="btn" id="fq-again">Jugar otra vez</button></div>';
+ $('fq-again').onclick=()=>{qi=0;score=0;e.style.display='none';$('fq').style.display='block';renderQ()};}
+renderQ();
+// badges by xp
+setInterval(()=>{document.querySelectorAll('#badges .badge').forEach(b=>{const n=+b.dataset.n;if(n===1&&xp>=40||n===2&&xp>=100||n===3&&xp>=170||n===4&&xp>=240)b.classList.add('on')})},800);
+hud();
+const h=parseInt((location.hash||'').slice(1));show(h>0?h-1:0);
+window.__mono={show,addXP,getXP:()=>xp,count:slides.length};
+})();
+</script></body></html>
