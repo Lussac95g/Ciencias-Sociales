@@ -120,7 +120,8 @@ label{font-weight:900;display:block;margin-bottom:calc(var(--u)*.4)}
 /* Celular vertical */
 @media (orientation:portrait) and (max-width:900px){
   #app{justify-content:flex-start;height:auto;min-height:100dvh}
-  #stage{width:100vw;aspect-ratio:auto;min-height:calc(100dvh - var(--bar));border-radius:0;overflow:visible}
+  html,body{overflow-x:hidden}
+  #stage{width:100%;aspect-ratio:auto;min-height:calc(100dvh - var(--bar));border-radius:0;overflow:visible}
   .sl{--u:2.35cqw;position:relative;inset:auto;min-height:calc(100dvh - var(--bar));padding:calc(var(--u)*2.4) calc(var(--u)*2.4) calc(var(--u)*9);overflow:visible}
   .g2,.g3,.pergs,.opts{grid-template-columns:1fr}
   .fila{flex-direction:column}
