@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hipatia y el diálogo platónico · Filosofía 1.º BGU</title>
+<style>
+:root{
+  --bar:56px;
+  --mar:#f6efdf; --mar2:#eadfc6; --tinta:#2b2140; --oro:#f2b632; --oro2:#ffd86b;
+  --mar-osc:#0f1d3d; --azul:#1b3a78; --azul2:#2d5bb8; --turq:#2ec4b6; --rojo:#e0524d; --verde:#2fa35a; --mut:#6b6280;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#081226;color:var(--tinta);font-family:"Trebuchet MS",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 0,#1c3366,#081226 70%)}
+#bar{height:var(--bar);width:100%;display:flex;align-items:center;gap:10px;padding:0 12px;color:#fff;font-weight:800}
+#bar .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:15px;white-space:nowrap}
+.pill b{color:var(--oro2)}
+#bar button{background:var(--oro);border:0;border-radius:10px;padding:8px 12px;font-weight:900;font-size:15px;cursor:pointer;color:#2b2140}
+#stage{position:relative;width:min(100vw,calc((100dvh - var(--bar)) * 16 / 9));aspect-ratio:16/9;container-type:inline-size;overflow:hidden;border-radius:14px;
+  background:linear-gradient(180deg,#2a4a8f 0%,#14285a 58%,#0d1c40 100%)}
+#stage::before{content:"";position:absolute;inset:auto 0 0 0;height:9%;background:repeating-linear-gradient(90deg,transparent 0 3%,rgba(242,182,50,.25) 3% 3.6%),linear-gradient(0deg,#0a1530,#0d1c40);pointer-events:none}
+.sl{--u:1cqw;position:absolute;inset:0;padding:calc(var(--u)*2.4) calc(var(--u)*3) calc(var(--u)*5.5);display:none;flex-direction:column;gap:calc(var(--u)*1.2);font-size:calc(var(--u)*1.85);line-height:1.3;overflow:auto;color:#fff}
+.sl.on{display:flex;animation:entra .35s ease}
+@keyframes entra{from{opacity:0;transform:translateY(calc(var(--u)*1))}to{opacity:1;transform:none}}
+h1,h2,h3{margin:0;line-height:1.1}
+h1{font-size:calc(var(--u)*4.2);color:var(--oro2);text-shadow:0 .15em 0 rgba(0,0,0,.35)}
+h2{font-size:calc(var(--u)*2.9);color:var(--oro2)}
+h3{font-size:calc(var(--u)*2.1)}
+p{margin:0}
+.kick{font-size:calc(var(--u)*1.5);letter-spacing:.12em;text-transform:uppercase;color:var(--turq);font-weight:900}
+.marmol{background:linear-gradient(160deg,var(--mar),var(--mar2));color:var(--tinta);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.4) calc(var(--u)*1.8);box-shadow:0 calc(var(--u)*.5) 0 rgba(0,0,0,.25);position:relative}
+.marmol.greca{border-top:calc(var(--u)*.7) solid var(--oro);}
+.fila{display:flex;gap:calc(var(--u)*1.4);align-items:stretch}
+.col{display:flex;flex-direction:column;gap:calc(var(--u)*1)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.4)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.2)}
+.btn{font:inherit;font-weight:900;border:0;border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*1) calc(var(--u)*2.2);background:var(--oro);color:#2b2140;cursor:pointer;box-shadow:0 calc(var(--u)*.45) 0 #b07d10;min-height:44px;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.sec{background:#fff;box-shadow:0 calc(var(--u)*.45) 0 #9aa6c8}
+.btn.ver{background:var(--turq);box-shadow:0 calc(var(--u)*.45) 0 #1a8a80}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.acciones{display:flex;gap:calc(var(--u)*1.2);justify-content:center;flex-wrap:wrap;margin-top:auto}
+.hist{font-size:calc(var(--u)*2);font-weight:700}
+.hist em{color:var(--oro2);font-style:normal}
+input,select{font:inherit;font-size:calc(var(--u)*1.9);padding:calc(var(--u)*.8) calc(var(--u)*1);border-radius:calc(var(--u)*.8);border:3px solid var(--azul2);width:100%;min-height:44px;color:var(--tinta);background:#fff}
+label{font-weight:900;display:block;margin-bottom:calc(var(--u)*.4)}
+.emoji{font-size:calc(var(--u)*7);line-height:1}
+
+/* Mapa */
+#mapa{position:relative;flex:1;min-height:calc(var(--u)*30)}
+#mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.nodo{position:absolute;transform:translate(-50%,-50%);width:calc(var(--u)*14.5);text-align:center;font:inherit;border:0;background:none;color:#fff;cursor:pointer;padding:0}
+.nodo .ic{display:grid;place-items:center;margin:0 auto calc(var(--u)*.5);width:calc(var(--u)*8);height:calc(var(--u)*8);border-radius:50%;font-size:calc(var(--u)*4);background:radial-gradient(circle at 35% 30%,#fff7d6,var(--oro));box-shadow:0 0 0 calc(var(--u)*.5) rgba(255,255,255,.25),0 calc(var(--u)*.5) 0 rgba(0,0,0,.35)}
+.nodo .nm{font-weight:900;font-size:calc(var(--u)*1.45);line-height:1.15;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.nodo.bloq{cursor:not-allowed}
+.nodo.bloq .ic{background:#5d6787;filter:grayscale(1);opacity:.7}
+.nodo.hecho .ic{background:radial-gradient(circle at 35% 30%,#d9ffe9,#2fa35a)}
+.nodo.actual .ic{animation:latido 1.2s infinite}
+@keyframes latido{50%{box-shadow:0 0 0 calc(var(--u)*1.2) rgba(242,182,50,.45),0 calc(var(--u)*.5) 0 rgba(0,0,0,.35)}}
+.estrellas{color:var(--oro2);font-size:calc(var(--u)*1.4)}
+
+/* Pergaminos */
+.pergs{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.2);flex:1;align-content:start}
+.perg{font:inherit;text-align:left;border:0;cursor:pointer;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.2);color:var(--tinta);
+  background:linear-gradient(180deg,#e9d5a5,#f8ecc9 12%,#f8ecc9 88%,#e9d5a5);box-shadow:0 calc(var(--u)*.45) 0 rgba(0,0,0,.3);min-height:calc(var(--u)*9)}
+.perg .ti{font-weight:900;font-size:calc(var(--u)*1.9)}
+.perg .tx{display:none;font-size:calc(var(--u)*1.6);margin-top:calc(var(--u)*.6);line-height:1.3}
+.perg.abierto .tx{display:block}
+.perg.abierto .ti::after{content:" ✓";color:var(--verde)}
+.perg .hint{font-size:calc(var(--u)*1.35);color:var(--mut);margin-top:calc(var(--u)*.4)}
+.perg.abierto .hint{display:none}
+
+/* Arrastrar */
+.banco{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.8);min-height:calc(var(--u)*5);padding:calc(var(--u)*.8);border-radius:calc(var(--u)*1.2);background:rgba(255,255,255,.1);border:2px dashed rgba(255,255,255,.35)}
+.chip{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:#fff;color:var(--tinta);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.7) calc(var(--u)*1.1);font-weight:800;font-size:calc(var(--u)*1.55);line-height:1.2;box-shadow:0 calc(var(--u)*.35) 0 #9aa6c8;min-height:40px;display:flex;align-items:center}
+.chip.sel{outline:calc(var(--u)*.4) solid var(--oro);transform:scale(1.03)}
+.chip.ok{background:#d8f6e3;box-shadow:0 calc(var(--u)*.35) 0 var(--verde);cursor:default}
+.chip.mal{background:#ffd9d6;box-shadow:0 calc(var(--u)*.35) 0 var(--rojo);animation:tiembla .4s}
+@keyframes tiembla{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fantasma{position:fixed;z-index:50;pointer-events:none;opacity:.92;transform:translate(-50%,-50%) rotate(-3deg);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.bins{display:grid;gap:calc(var(--u)*1.2)}
+.bin{background:var(--mar);color:var(--tinta);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.9);min-height:calc(var(--u)*7);border:3px solid transparent;transition:border-color .15s,background .15s}
+.bin.sobre{border-color:var(--oro);background:#fff6d8}
+.bin .bt{font-weight:900;font-size:calc(var(--u)*1.6);margin-bottom:calc(var(--u)*.5)}
+.bin .bz{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);min-height:calc(var(--u)*4)}
+.bin.una{display:flex;align-items:center;gap:calc(var(--u)*1);min-height:auto}
+.bin.una .bt{margin:0;flex:0 0 42%}
+.bin.una .bz{flex:1;min-height:calc(var(--u)*4.6);border-radius:calc(var(--u)*.8);background:rgba(43,33,64,.08);padding:calc(var(--u)*.4);align-items:center}
+.bin .num{display:inline-grid;place-items:center;width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);border-radius:50%;background:var(--azul2);color:#fff;font-weight:900;flex:0 0 auto}
+.ayuda{font-size:calc(var(--u)*1.45);color:#cfe0ff}
+
+/* Preguntas */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1)}
+.opt{font:inherit;font-weight:800;text-align:left;border:3px solid transparent;border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*1) calc(var(--u)*1.3);background:#fff;color:var(--tinta);cursor:pointer;box-shadow:0 calc(var(--u)*.4) 0 #9aa6c8;min-height:48px;font-size:calc(var(--u)*1.65)}
+.opt:hover{border-color:var(--oro)}
+.opt.ok{background:#d8f6e3;border-color:var(--verde)}
+.opt.mal{background:#ffd9d6;border-color:var(--rojo)}
+.opt:disabled{cursor:default}
+.fb{border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*1) calc(var(--u)*1.3);font-weight:700;display:none;font-size:calc(var(--u)*1.65)}
+.fb.on{display:block}
+.fb.si{background:#d8f6e3;color:#14532d}
+.fb.no{background:#ffe7c2;color:#6b3a00}
+.prog{height:calc(var(--u)*1.2);background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--turq),var(--oro));transition:width .4s}
+
+/* Victoria y certificado */
+.centro{align-items:center;justify-content:center;text-align:center}
+.cert{background:linear-gradient(160deg,#fffaf0,#f2e4c2);color:var(--tinta);border:calc(var(--u)*.6) double var(--oro);border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1.8) calc(var(--u)*3);text-align:center;max-width:calc(var(--u)*70)}
+.cert .nota{font-size:calc(var(--u)*6);font-weight:900;color:var(--azul)}
+.fuentes{font-size:calc(var(--u)*1.45);line-height:1.35}
+.fuentes li{margin-bottom:calc(var(--u)*.5)}
+.fuentes code{font-family:inherit;color:var(--azul);word-break:break-all}
+.confeti{position:fixed;top:-30px;font-size:26px;pointer-events:none;z-index:60;animation:cae 1.6s ease-in forwards}
+@keyframes cae{to{transform:translateY(105vh) rotate(360deg);opacity:.2}}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:70;background:var(--oro2);color:#2b2140;font-weight:900;padding:10px 18px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.35);font-size:18px;display:none;max-width:calc(100% - 24px);text-align:center}
+.toast.on{display:block;animation:entra .3s}
+
+/* Celular vertical */
+@media (orientation:portrait) and (max-width:900px){
+  #app{justify-content:flex-start;height:auto;min-height:100dvh}
+  #stage{width:100vw;aspect-ratio:auto;min-height:calc(100dvh - var(--bar));border-radius:0;overflow:visible}
+  .sl{--u:2.35cqw;position:relative;inset:auto;min-height:calc(100dvh - var(--bar));padding:calc(var(--u)*2.4) calc(var(--u)*2.4) calc(var(--u)*9);overflow:visible}
+  .g2,.g3,.pergs,.opts{grid-template-columns:1fr}
+  .fila{flex-direction:column}
+  .bins{grid-template-columns:1fr!important}
+  .bin.una{flex-direction:column;align-items:stretch}
+  .bin.una .bt{flex:none}
+  #mapa{min-height:calc(var(--u)*150)}
+  .emoji{font-size:calc(var(--u)*5)}
+  .chip{font-size:calc(var(--u)*1.75)}
+  .opt{font-size:calc(var(--u)*1.8)}
+}
+/* Celular horizontal (pantalla bajita) */
+@media (orientation:landscape) and (max-height:520px){
+  :root{--bar:44px}
+  #bar .tt{font-size:14px}
+  .sl{--u:1.25cqw}
+}
+</style>
+<script src="../js/registro.js"></script>
+</head>
+<body>
+<div id="app">
+  <div id="bar">
+    <span class="tt">🏛️ Hipatia y el diálogo platónico</span>
+    <span class="pill">Sabiduría <b id="xp">0</b></span>
+    <span class="pill" id="lvpill">Nivel 0/5</span>
+    <button id="fs" type="button" title="Pantalla completa">⛶</button>
+  </div>
+  <div id="stage">
+
+    <!-- INICIO -->
+    <section class="sl" id="s-inicio">
+      <div class="kick">Filosofía · 1.º BGU · Misión por niveles</div>
+      <div class="fila" style="flex:1">
+        <div class="col" style="flex:1.25">
+          <h1>Hipatia de Alejandría y el diálogo platónico</h1>
+          <p class="hist">Año 400 d. C. Eres <em>Hipatia</em>, filósofa y matemática de Alejandría. Cruza 5 niveles por el mundo griego resolviendo pergaminos, puzzles y preguntas. Al final te espera la <em>prueba del Faro</em>, con nota sobre 10.</p>
+          <p class="ayuda">💡 Puedes arrastrar las tarjetas o tocar una tarjeta y luego tocar su lugar.</p>
+        </div>
+        <div class="marmol greca col" style="flex:1">
+          <div><label for="nom">Tu nombre y apellido</label><input id="nom" autocomplete="name" placeholder="Ej.: Camila Andrade"></div>
+          <div><label for="par">Paralelo</label>
+            <select id="par"><option value="">Elige…</option><option>A</option><option>B</option></select></div>
+          <p id="err" style="color:var(--rojo);font-weight:800;display:none">Escribe tu nombre y elige tu paralelo para empezar.</p>
+          <button class="btn" id="empezar" type="button">⚡ Empezar la misión</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAPA -->
+    <section class="sl" id="s-mapa">
+      <div class="fila" style="align-items:center;justify-content:space-between;flex-direction:row;flex-wrap:wrap">
+        <div><div class="kick">Mapa de la misión</div><h2 id="saludo">¡Adelante, Hipatia!</h2></div>
+        <div class="acciones" style="margin:0"><button class="btn sec" id="verFuentes" type="button">📚 Fuentes</button><button class="btn sec" id="reiniciar" type="button">↺ Reiniciar</button></div>
+      </div>
+      <div id="mapa"></div>
+    </section>
+
+    <!-- NIVEL (se arma con JS) -->
+    <section class="sl" id="s-nivel"></section>
+
+    <!-- CERTIFICADO -->
+    <section class="sl centro" id="s-cert"></section>
+
+    <!-- FUENTES -->
+    <section class="sl" id="s-fuentes">
+      <h2>📚 Fuentes consultadas</h2>
+      <div class="marmol fuentes">
+        <ul style="margin:0;padding-left:1.1em">
+          <li>«Hypatia of Alexandria». <i>World History Encyclopedia</i>. <code>worldhistory.org/Hypatia_of_Alexandria</code></li>
+          <li>«Hypatia of Alexandria». <i>MacTutor History of Mathematics</i>, Universidad de St Andrews. <code>mathshistory.st-andrews.ac.uk/Mathematicians/Hypatia</code></li>
+          <li>«Plato». <i>Stanford Encyclopedia of Philosophy</i>. <code>plato.stanford.edu/entries/plato</code></li>
+          <li>PNUD Ecuador. «Mujeres y democracia: 100 años del voto femenino en Ecuador». <code>undp.org/es/node/472211</code></li>
+          <li>El Comercio. «Voto obligatorio y facultativo: ¿hasta qué edad se vota en Ecuador?». <code>elcomercio.com</code></li>
+          <li>Obras clásicas: Platón, <i>República</i> (libro I) y <i>Teeteto</i>; Aristóteles, <i>Política</i> (libro I) y <i>Retórica</i>.</li>
+          <li>Ministerio de Educación del Ecuador, currículo de Filosofía BGU: destrezas CS.F.5.1.7, 5.1.8, 5.1.10 y 5.1.11.</li>
+        </ul>
+      </div>
+      <div class="acciones"><button class="btn" data-ir="mapa" type="button">↩ Volver al mapa</button></div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="rs-1bgu-filo-04-hipatia";
+var S=cargar();
+function cargar(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.v===1)return s}catch(e){}return {v:1,nom:"",par:"",xp:0,hecho:[],estrellas:{},intentos:0,mejor:null,ultima:null}}
+function guardar(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function mezclar(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function toast(t){var d=$("#toast");d.textContent=t;d.classList.remove("on");void d.offsetWidth;d.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){d.classList.remove("on")},2200)}
+function confeti(){var e=["⭐","🏛️","📜","🦉","✨"];for(var i=0;i<22;i++){var c=document.createElement("div");c.className="confeti";c.textContent=e[i%e.length];c.style.left=Math.random()*100+"vw";c.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(c);setTimeout(function(x){return function(){x.remove()}}(c),2400)}}
+var ANIMO=["¡Excelente, Hipatia!","¡Así se piensa!","¡La Academia estaría orgullosa!","¡Sabiduría desbloqueada!","¡Tu mente brilla como el Faro!"];
+function animo(){return ANIMO[Math.floor(Math.random()*ANIMO.length)]}
+function hud(){$("#xp").textContent=S.xp;$("#lvpill").textContent="Nivel "+S.hecho.length+"/5"}
+function ir(id){$$(".sl").forEach(function(s){s.classList.remove("on")});var s=$("#s-"+id);s.classList.add("on");s.scrollTop=0;window.scrollTo(0,0);if(id==="mapa")pintarMapa();hud()}
+
+/* ---------- NIVELES ---------- */
+var NIV=[
+{ id:1, ic:"📜", nom:"El Museion de Alejandría", x:11, y:70,
+  intro:"Estás en Alejandría, la ciudad del famoso <em>Museion</em> y su Biblioteca, centros de estudio fundados siglos atrás. Para entrar, lee los pergaminos y completa tu tablilla de identidad.",
+  pergs:[
+    {t:"¿Quién soy?",x:"Nací en Alejandría, en el Egipto romano, hacia el año 370 d. C. (algunas fuentes dicen 350). Mi padre, <b>Teón</b>, fue matemático y astrónomo, y fue mi primer maestro."},
+    {t:"¿Qué enseño?",x:"Dirijo una escuela <b>neoplatónica</b>: sigo las ideas de Platón como las explicó Plotino. Enseño filosofía, matemáticas y astronomía, y doy clases públicas sobre Platón y Aristóteles."},
+    {t:"Mi legado",x:"Con Teón comenté el <i>Almagesto</i> de Ptolomeo y una edición de los <i>Elementos</i> de Euclides. Mi alumno Sinesio me pidió ayuda para construir un <b>astrolabio</b>. Ninguna de mis obras se conservó: me conocen por lo que otros escribieron."}],
+  puzzle:{tipo:"llenar",tit:"Puzzle: completa tu tablilla de identidad",
+    bins:[{k:"c",t:"🏙️ Mi ciudad"},{k:"p",t:"👨‍🏫 Mi padre y maestro"},{k:"e",t:"🦉 Mi escuela filosófica"},{k:"i",t:"🔭 Instrumento para estudiar los astros"}],
+    chips:[{t:"Alejandría",k:"c"},{t:"Teón",k:"p"},{t:"Neoplatónica",k:"e"},{t:"Astrolabio",k:"i"},{t:"Atenas",k:"x"},{t:"Sócrates",k:"x"},{t:"Estoica",k:"x"}]},
+  preg:{q:"Si ninguna obra de Hipatia se conservó, ¿cómo sabemos de ella?",
+    o:["Por lo que escribieron sus alumnos e historiadores, como Sinesio y Sócrates Escolástico","Porque dejó un diario que se encontró hace poco","Porque aparece en las películas, que siempre son exactas","No sabemos nada de ella"],
+    fb:"Exacto: las cartas de su alumno Sinesio de Cirene y los relatos de historiadores antiguos (Sócrates Escolástico, Damascio) son nuestras fuentes."}},
+{ id:2, ic:"🏛️", nom:"El ágora: el animal político", x:28, y:30,
+  intro:"Viajas en barco a Atenas. En el <em>ágora</em> la gente discute los asuntos de la ciudad. Aristóteles te espera con una pregunta: ¿quién participa en la polis?",
+  pergs:[
+    {t:"Animal político",x:"Aristóteles (<i>Política</i>, libro I): el ser humano es por naturaleza un <b>animal político</b>. Vive en comunidad (la <b>polis</b>) y tiene la palabra (<b>lógos</b>) para discutir lo justo y lo injusto. Quien vive fuera de la comunidad «o es una bestia o es un dios»."},
+    {t:"La democracia de Atenas",x:"En la Atenas del siglo V a. C. la asamblea tomaba las decisiones votando. Pero solo votaban los <b>varones adultos con ciudadanía</b>. Quedaban fuera las mujeres, las personas esclavizadas y los <b>metecos</b> (extranjeros que vivían en la ciudad)."},
+    {t:"Ecuador hoy",x:"El voto es obligatorio de 18 a 64 años y facultativo desde los <b>16</b>. También pueden votar las personas extranjeras que viven legalmente en el país al menos <b>5 años</b>. En 1924, <b>Matilde Hidalgo</b> fue la primera mujer en votar en Ecuador."}],
+  puzzle:{tipo:"clasificar",tit:"Puzzle: ¿quién votaba en la asamblea de Atenas?",cols:2,
+    bins:[{k:"si",t:"✅ Votaba en la asamblea"},{k:"no",t:"⛔ No podía votar"}],
+    chips:[{t:"Varón adulto, hijo de padres atenienses",k:"si"},{t:"Mujer ateniense",k:"no"},{t:"Persona esclavizada",k:"no"},{t:"Meteco (extranjero que vivía en Atenas)",k:"no"},{t:"Ciudadano varón que era campesino",k:"si"}]},
+  preg:{q:"Compara: ¿qué cambió entre la democracia de Atenas y la de Ecuador hoy?",
+    o:["Hoy votan las mujeres, los jóvenes desde los 16 y los extranjeros con 5 años de residencia legal","Hoy, igual que en Atenas, solo votan los varones adultos","En Atenas votaba más gente que hoy en Ecuador","No cambió nada"],
+    fb:"¡Bien! La ciudadanía se amplió mucho, aunque la idea griega de decidir juntos sigue viva."}},
+{ id:3, ic:"🦉", nom:"La Academia: el diálogo platónico", x:45, y:70,
+  intro:"Llegas a la <em>Academia</em>, la escuela que fundó Platón. Aquí no se memoriza: se pregunta. Aprende cómo funciona un diálogo platónico.",
+  pergs:[
+    {t:"¿Qué es un diálogo?",x:"Platón escribió <b>diálogos</b>: conversaciones donde casi siempre habla <b>Sócrates</b> con otras personas. Platón nunca habla con su propia voz: quiere que quien lee piense por sí mismo."},
+    {t:"El método socrático",x:"Sócrates pregunta «<b>¿Qué es X?</b>»: ¿qué es el valor? (<i>Laques</i>), ¿qué es lo piadoso? (<i>Eutifrón</i>). El otro propone una definición y Sócrates hace preguntas hasta mostrar una contradicción: es la <b>refutación</b>."},
+    {t:"Ironía, mayéutica y aporía",x:"Sócrates decía no saber (<b>ironía</b>) y se comparaba con una partera: con preguntas ayuda a que el otro «dé a luz» sus ideas (<b>mayéutica</b>). Muchos diálogos terminan en <b>aporía</b>: sin respuesta final, pero con mejores preguntas."}],
+  puzzle:{tipo:"ordenar",tit:"Puzzle: ordena los pasos de un diálogo socrático",
+    chips:[{t:"Sócrates pregunta: «¿Qué es la justicia?»",k:"1"},{t:"El interlocutor propone una definición",k:"2"},{t:"Sócrates examina la definición con nuevas preguntas",k:"3"},{t:"Aparece una contradicción: la definición falla",k:"4"},{t:"Aporía, o se busca una definición mejor",k:"5"}]},
+  preg:{q:"Un alumno te dice: «La justicia es devolver a cada uno lo que se le debe». Como buena socrática, ¿qué le preguntas?",
+    o:["¿Le devolverías un cuchillo a un amigo que te lo prestó, si ahora perdió la razón?","¡Estás equivocado! La justicia es otra cosa.","¿Quién te enseñó esa tontería?","Busquemos la respuesta en un libro y no discutamos más."],
+    fb:"¡Eso es mayéutica! Es el contraejemplo que usa Sócrates en la República (libro I): una pregunta que obliga a mejorar la definición."}},
+{ id:4, ic:"🗣️", nom:"La asamblea: persuadir y deliberar", x:62, y:30,
+  intro:"Subes a la tribuna de la asamblea. Para decidir juntos hay que <em>deliberar</em>: escuchar razones y convencer sin obligar. ¿Sabes distinguir persuadir de manipular?",
+  pergs:[
+    {t:"Deliberar",x:"Deliberar es <b>pensar juntos antes de decidir</b>: escuchar razones a favor y en contra. En la polis, las decisiones se tomaban hablando, no a golpes."},
+    {t:"Los 3 recursos",x:"Aristóteles (<i>Retórica</i>): se persuade con <b>lógos</b> (razones y pruebas), <b>éthos</b> (la confianza que da quien habla) y <b>páthos</b> (las emociones del público). Persuadir respeta la libertad del otro."},
+    {t:"Manipular",x:"Lo contrario de persuadir es <b>imponer o manipular</b>: mentir, amenazar, insultar o callar a quien piensa distinto."}],
+  puzzle:{tipo:"clasificar",tit:"Puzzle: el consejo estudiantil decide si usar el dinero de la kermés en un bebedero o en una gira",cols:2,
+    bins:[{k:"p",t:"🤝 Persuade y delibera"},{k:"m",t:"🚫 Impone o manipula"}],
+    chips:[{t:"Muestro la encuesta: 8 de cada 10 compañeros prefieren el bebedero",k:"p"},{t:"Propongo escuchar 2 minutos a cada lado antes de votar",k:"p"},{t:"Como tesorera, rendí cuentas de cada dólar desde marzo",k:"p"},{t:"Si no votan por la gira, los saco del grupo de WhatsApp",k:"m"},{t:"Digo que el rector ya aprobó la gira, aunque no es cierto",k:"m"},{t:"Los que quieren el bebedero son unos aburridos: que no opinen",k:"m"}]},
+  preg:{q:"«Muestro la encuesta: 8 de cada 10 compañeros prefieren el bebedero». ¿Qué recurso usa?",
+    o:["Lógos: da razones y pruebas","Éthos: la confianza en quien habla","Páthos: despierta emociones","Manipulación"],
+    fb:"¡Correcto! Los datos de una encuesta son una prueba: eso es lógos."}},
+{ id:5, ic:"⚖️", nom:"Alejandría, 415 d. C.", x:77, y:70,
+  intro:"Vuelves a Alejandría, pero la ciudad está dividida. Lee con atención: esta historia muestra qué pasa cuando el diálogo se apaga.",
+  pergs:[
+    {t:"Una ciudad dividida",x:"Alejandría vivía tensiones entre grupos religiosos y políticos. El prefecto romano <b>Orestes</b> y el obispo <b>Cirilo</b> (desde el año 412) estaban enfrentados."},
+    {t:"Respetada por muchos",x:"Hipatia era respetada por personas de distintas creencias: su alumno <b>Sinesio</b> llegó a ser obispo cristiano. Era consejera de Orestes, y se difundió el <b>rumor</b> de que ella impedía la reconciliación."},
+    {t:"Marzo de 415",x:"Una turba de fanáticos, guiada por un hombre llamado Pedro, atacó y <b>asesinó</b> a Hipatia. El historiador cristiano Sócrates Escolástico condenó el crimen. Muchos sabios dejaron después la ciudad."}],
+  puzzle:{tipo:"clasificar",tit:"Puzzle: ¿qué construye y qué destruye el diálogo en una comunidad?",cols:2,
+    bins:[{k:"c",t:"🌱 Construye el diálogo"},{k:"d",t:"🔥 Destruye el diálogo"}],
+    chips:[{t:"Escuchar a quien piensa distinto",k:"c"},{t:"Argumentar con razones",k:"c"},{t:"Respetar la libertad de pensamiento",k:"c"},{t:"Difundir rumores sin pruebas",k:"d"},{t:"Culpar a una sola persona de todos los problemas",k:"d"},{t:"Usar la violencia contra un rival",k:"d"}]},
+  preg:{q:"¿Qué nos enseña el caso de Hipatia para la ciudadanía de hoy?",
+    o:["Que sin tolerancia, persuasión y deliberación, la convivencia política termina en violencia","Que las mujeres no debían enseñar filosofía","Que es mejor no opinar para no tener problemas","Que los rumores ayudan a tomar buenas decisiones"],
+    fb:"Así es. La intolerancia y la irracionalidad reemplazaron al diálogo. Por eso Hipatia es hoy símbolo de libertad de pensamiento."}}
+];
+
+var FINAL=[
+ {q:"¿En qué ciudad vivió y enseñó Hipatia?",o:["Alejandría","Atenas","Roma","Esparta"],fb:"Hipatia vivió en Alejandría, en el Egipto romano."},
+ {q:"¿Qué corriente filosófica enseñaba Hipatia?",o:["El neoplatonismo","El estoicismo","El epicureísmo","La sofística"],fb:"Dirigía una escuela neoplatónica, que seguía a Platón según Plotino."},
+ {q:"Para Aristóteles, el ser humano es un «animal político» porque…",o:["vive en comunidad y usa la palabra para decidir qué es justo","le gusta mandar sobre los demás","vota cada cuatro años","prefiere vivir solo"],fb:"Polis + lógos: vivimos en comunidad y deliberamos con la palabra."},
+ {q:"En la democracia de Atenas, ¿quiénes podían votar en la asamblea?",o:["Solo los varones adultos con ciudadanía","Todos los habitantes","Las mujeres y los esclavos","Solo los extranjeros"],fb:"Mujeres, personas esclavizadas y metecos quedaban fuera."},
+ {q:"¿Qué pregunta típica hace Sócrates en los diálogos de Platón?",o:["«¿Qué es X?», por ejemplo: ¿qué es la justicia?","«¿Cuánto cuesta?»","«¿Quién manda aquí?»","«¿Dónde queda el ágora?»"],fb:"Sócrates busca definiciones: ¿qué es el valor?, ¿qué es la justicia?"},
+ {q:"La mayéutica socrática consiste en…",o:["ayudar con preguntas a que el otro «dé a luz» sus propias ideas","memorizar las respuestas del maestro","ganar las discusiones con insultos","recitar poemas en el teatro"],fb:"Sócrates se comparaba con una partera de ideas."},
+ {q:"Cuando un diálogo platónico termina sin una respuesta definitiva, se dice que termina en…",o:["aporía","utopía","democracia","catarsis"],fb:"Aporía: un callejón sin salida que invita a seguir pensando."},
+ {q:"Persuadir con lógos significa…",o:["dar razones y pruebas","apoyarse en la confianza que inspira quien habla","despertar las emociones del público","amenazar a quien no está de acuerdo"],fb:"Lógos = razones; éthos = confianza; páthos = emociones."},
+ {q:"¿Qué diferencia a la democracia ecuatoriana actual de la ateniense?",o:["En Ecuador votan las mujeres, los jóvenes desde los 16 y los extranjeros con 5 años de residencia legal","En Ecuador solo votan los varones","En Atenas votaban más personas que hoy","No hay ninguna diferencia"],fb:"La ciudadanía hoy es mucho más amplia que en Atenas."},
+ {q:"El asesinato de Hipatia en el año 415 muestra que…",o:["cuando el fanatismo reemplaza al diálogo, la comunidad política pierde","la filosofía no servía para nada","las mujeres no podían ser sabias","los rumores siempre son verdad"],fb:"La intolerancia destruyó el diálogo y la ciudad perdió a muchos de sus sabios."}
+];
+
+/* ---------- MAPA ---------- */
+function pintarMapa(){
+  $("#saludo").textContent="¡Adelante, "+(S.nom.split(" ")[0]||"Hipatia")+"!";
+  var m=$("#mapa"),v=window.matchMedia("(orientation:portrait) and (max-width:900px)").matches;
+  var pts=NIV.map(function(n,i){return v?{x:i%2?68:32,y:7+i*16.5}:{x:n.x,y:n.y}});
+  var fin=v?{x:50,y:92}:{x:90,y:30};
+  var todos=pts.concat([fin]);
+  var d="M"+todos.map(function(p){return p.x+" "+p.y}).join(" L");
+  var h='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="'+d+'" fill="none" stroke="rgba(242,182,50,.55)" vector-effect="non-scaling-stroke" style="stroke-width:6px;stroke-dasharray:14 10"/></svg>';
+  NIV.forEach(function(n,i){
+    var hecho=S.hecho.indexOf(n.id)>=0,abierto=i===0||S.hecho.indexOf(NIV[i-1].id)>=0;
+    var cl="nodo"+(hecho?" hecho":abierto?" actual":" bloq");
+    var est=hecho?"⭐".repeat(S.estrellas[n.id]||1):abierto?"¡Juega!":"🔒";
+    h+='<button type="button" class="'+cl+'" data-n="'+i+'" style="left:'+pts[i].x+'%;top:'+pts[i].y+'%"><div class="ic">'+(hecho?"✔":n.ic)+'</div><div class="nm">'+n.id+'. '+esc(n.nom)+'</div><div class="estrellas">'+est+'</div></button>';
+  });
+  var finAb=S.hecho.length>=5;
+  h+='<button type="button" class="nodo '+(finAb?"actual":"bloq")+'" data-f="1" style="left:'+fin.x+'%;top:'+fin.y+'%"><div class="ic">🔥</div><div class="nm">Prueba del Faro</div><div class="estrellas">'+(S.mejor!=null?"Mejor nota: "+fmt(S.mejor):finAb?"¡Nota /10!":"🔒")+'</div></button>';
+  m.innerHTML=h;
+  $$(".nodo",m).forEach(function(b){b.onclick=function(){
+    if(b.classList.contains("bloq")){toast("🔒 Primero supera el nivel anterior");return}
+    if(b.dataset.f)empezarFinal();else abrirNivel(+b.dataset.n)}});
+}
+
+/* ---------- NIVEL ---------- */
+var N=null,errores=0;
+function abrirNivel(i){N=NIV[i];errores=0;pasoPergaminos();ir("nivel")}
+function cab(sub){return '<div class="fila" style="flex-direction:row;align-items:center;justify-content:space-between"><div><div class="kick">Nivel '+N.id+' · '+sub+'</div><h2>'+N.ic+' '+esc(N.nom)+'</h2></div><button class="btn sec" type="button" data-ir="mapa">🗺️ Mapa</button></div>'}
+function pasoPergaminos(){
+  var s=$("#s-nivel");
+  s.innerHTML=cab("Consulta")+'<p class="hist">'+N.intro+'</p><div class="pergs">'+N.pergs.map(function(p,j){return '<button type="button" class="perg" data-j="'+j+'"><div class="ti">📜 '+p.t+'</div><div class="hint">Toca para abrir</div><div class="tx">'+p.x+'</div></button>'}).join("")+'</div><div class="acciones"><button class="btn ver" type="button" id="aPuzzle" disabled>Abre los 3 pergaminos 📜</button></div>';
+  var leidos={};
+  $$(".perg",s).forEach(function(b){b.onclick=function(){b.classList.add("abierto");leidos[b.dataset.j]=1;var n=Object.keys(leidos).length;var a=$("#aPuzzle");if(n>=N.pergs.length){a.disabled=false;a.textContent="🧩 ¡Al puzzle!"}else a.textContent="Abre los 3 pergaminos ("+n+"/3)"}});
+  $("#aPuzzle").onclick=pasoPuzzle;
+  s.scrollTop=0;
+}
+
+function pasoPuzzle(){
+  var P=N.puzzle,s=$("#s-nivel"),h=cab("Puzzle")+'<h3>🧩 '+esc(P.tit)+'</h3>';
+  var chips=mezclar(P.chips),bins;
+  if(P.tipo==="ordenar")bins=P.chips.map(function(c){return {k:c.k,t:'<span class="num">'+c.k+'</span>',cap:1,una:1}});
+  else if(P.tipo==="llenar")bins=P.bins.map(function(b){return {k:b.k,t:b.t,cap:1,una:1}});
+  else bins=P.bins.map(function(b){return {k:b.k,t:b.t}});
+  h+='<div class="banco" id="banco">'+chips.map(function(c,i){return '<div class="chip" data-k="'+c.k+'" data-i="'+i+'">'+esc(c.t)+'</div>'}).join("")+'</div>';
+  var cols=P.cols?P.cols:1;
+  h+='<div class="bins" style="grid-template-columns:repeat('+cols+',1fr)">'+bins.map(function(b){return '<div class="bin'+(b.una?" una":"")+'" data-k="'+b.k+'" data-cap="'+(b.cap||99)+'"><div class="bt">'+(P.tipo==="ordenar"?b.t:esc(b.t))+'</div><div class="bz"></div></div>'}).join("")+'</div>';
+  h+='<p class="ayuda">💡 Arrastra cada tarjeta a su lugar (o tócala y luego toca el lugar). Toca una tarjeta colocada para devolverla.</p><div class="acciones"><button class="btn ver" type="button" id="revisar">✔ Revisar</button></div>';
+  s.innerHTML=h;s.scrollTop=0;
+  activarArrastre(s);
+  $("#revisar").onclick=function(){revisar(P)};
+}
+
+var sel=null;
+function activarArrastre(root){
+  var banco=$("#banco",root);
+  function colocar(chip,bin){
+    if(chip.classList.contains("ok"))return;
+    var bz=bin?$(".bz",bin):banco;
+    if(bin){var cap=+bin.dataset.cap,ya=$$(".chip",bz);if(ya.length>=cap){var fuera=ya[0];if(fuera.classList.contains("ok")){toast("Ese lugar ya está resuelto");return}banco.appendChild(fuera)}}
+    bz.appendChild(chip);chip.classList.remove("mal","sel");sel=null;
+  }
+  $$(".chip",root).forEach(function(chip){
+    var x0,y0,mov=false,fant=null,pid=null;
+    chip.addEventListener("pointerdown",function(e){if(chip.classList.contains("ok"))return;x0=e.clientX;y0=e.clientY;mov=false;pid=e.pointerId;try{chip.setPointerCapture(pid)}catch(_){}});
+    chip.addEventListener("pointermove",function(e){
+      if(pid===null||e.pointerId!==pid)return;
+      if(!mov&&Math.hypot(e.clientX-x0,e.clientY-y0)>8){mov=true;fant=chip.cloneNode(true);fant.classList.add("fantasma");fant.style.width=chip.offsetWidth+"px";document.body.appendChild(fant);chip.style.opacity=".35"}
+      if(mov){fant.style.left=e.clientX+"px";fant.style.top=e.clientY+"px";$$(".bin",root).forEach(function(b){b.classList.remove("sobre")});var b=binEn(e.clientX,e.clientY);if(b)b.classList.add("sobre")}
+    });
+    function fin(e){
+      if(pid===null)return;pid=null;
+      if(mov){var b=binEn(e.clientX,e.clientY),en=document.elementFromPoint(e.clientX,e.clientY);if(fant)fant.remove();fant=null;chip.style.opacity="";$$(".bin",root).forEach(function(x){x.classList.remove("sobre")});
+        if(b)colocar(chip,b);else if(en&&en.closest&&en.closest("#banco"))colocar(chip,null);}
+      else{ // toque
+        if(chip.parentNode!==banco){colocar(chip,null);return}
+        if(sel===chip){chip.classList.remove("sel");sel=null}else{if(sel)sel.classList.remove("sel");sel=chip;chip.classList.add("sel")}
+      }
+    }
+    chip.addEventListener("pointerup",fin);
+    chip.addEventListener("pointercancel",function(){pid=null;if(fant)fant.remove();fant=null;chip.style.opacity=""});
+  });
+  $$(".bin",root).forEach(function(b){b.addEventListener("click",function(e){if(e.target.closest(".chip"))return;if(sel)colocar(sel,b)})});
+  banco.addEventListener("click",function(e){if(e.target===banco&&sel)colocar(sel,null)});
+  function binEn(x,y){var el=document.elementFromPoint(x,y);return el&&el.closest?el.closest(".bin"):null}
+}
+
+function revisar(P){
+  var root=$("#s-nivel"),banco=$("#banco"),malos=0,colocados=0;
+  $$(".bin",root).forEach(function(b){$$(".chip",b).forEach(function(c){colocados++;if(c.dataset.k===b.dataset.k){c.classList.add("ok")}else{malos++;c.classList.add("mal");(function(cc){setTimeout(function(){banco.appendChild(cc);cc.classList.remove("mal")},900)})(c)}})});
+  var faltan=$$(".chip",banco).filter(function(c){return c.dataset.k!=="x"}).length;
+  if(malos){errores++;toast("🤔 "+malos+(malos>1?" tarjetas volvieron":" tarjeta volvió")+" al banco. ¡Relee los pergaminos!");return}
+  if(faltan>0||colocados===0){toast("Aún faltan "+Math.max(faltan,1)+" tarjeta(s) por ubicar");return}
+  toast("✨ "+animo());setTimeout(pasoPregunta,700);
+}
+
+function pasoPregunta(){
+  var Q=N.preg,s=$("#s-nivel"),ops=mezclar(Q.o.map(function(t,i){return {t:t,ok:i===0}}));
+  s.innerHTML=cab("Pregunta del guardián")+'<div class="marmol greca"><h3>❓ '+esc(Q.q)+'</h3></div><div class="opts">'+ops.map(function(o,i){return '<button type="button" class="opt" data-i="'+i+'">'+esc(o.t)+'</button>'}).join("")+'</div><div class="fb" id="fb"></div><div class="acciones"><button class="btn" type="button" id="sigue" style="display:none">🏆 Cruzar el nivel</button></div>';
+  s.scrollTop=0;
+  $$(".opt",s).forEach(function(b){b.onclick=function(){
+    var o=ops[+b.dataset.i],fb=$("#fb");
+    if(o.ok){$$(".opt",s).forEach(function(x){x.disabled=true});b.classList.add("ok");fb.className="fb on si";fb.textContent="✅ "+Q.fb;$("#sigue").style.display=""}
+    else{errores++;b.classList.add("mal");b.disabled=true;fb.className="fb on no";fb.textContent="Casi. Piensa otra vez: ¿qué dicen los pergaminos de este nivel?"}
+  }});
+  $("#sigue").onclick=victoria;
+}
+
+function victoria(){
+  var est=errores===0?3:errores<=2?2:1,gan=40+est*20;
+  var ya=S.hecho.indexOf(N.id)>=0;
+  if(!ya){S.hecho.push(N.id);S.xp+=gan}
+  S.estrellas[N.id]=Math.max(S.estrellas[N.id]||0,est);guardar();hud();confeti();
+  var s=$("#s-nivel"),ult=N.id===5;
+  s.innerHTML='<div class="col centro" style="flex:1"><div class="emoji">'+N.ic+'</div><h1>¡Nivel '+N.id+' superado!</h1><div style="font-size:calc(var(--u)*4)">'+"⭐".repeat(est)+'<span style="opacity:.3">'+"⭐".repeat(3-est)+'</span></div><p class="hist">'+(ya?"Repetiste el nivel para practicar.":"+"+gan+" de sabiduría.")+' '+animo()+'</p><div class="acciones" style="margin-top:calc(var(--u)*1)">'+(ult?'<button class="btn" type="button" id="aFinal">🔥 Ir a la prueba del Faro</button>':'<button class="btn" type="button" data-ir="mapa">🗺️ Siguiente nivel</button>')+'</div></div>';
+  if(ult)$("#aFinal").onclick=empezarFinal;
+}
+
+/* ---------- PRUEBA FINAL ---------- */
+var F=null;
+function empezarFinal(){
+  S.intentos=(S.intentos||0)+1;guardar();
+  F={i:0,bien:0,qs:mezclar(FINAL).map(function(q){return {q:q.q,fb:q.fb,o:mezclar(q.o.map(function(t,i){return {t:t,ok:i===0}}))}})};
+  pregFinal();ir("nivel");
+}
+function pregFinal(){
+  var q=F.qs[F.i],s=$("#s-nivel");
+  s.innerHTML='<div class="fila" style="flex-direction:row;align-items:center;justify-content:space-between"><div><div class="kick">Prueba del Faro · Intento '+S.intentos+'</div><h2>🔥 Pregunta '+(F.i+1)+' de '+F.qs.length+'</h2></div><span class="pill">Aciertos <b>'+F.bien+'</b></span></div><div class="prog"><i style="width:'+(F.i/F.qs.length*100)+'%"></i></div><div class="marmol greca"><h3>'+esc(q.q)+'</h3></div><div class="opts">'+q.o.map(function(o,i){return '<button type="button" class="opt" data-i="'+i+'">'+esc(o.t)+'</button>'}).join("")+'</div><div class="fb" id="fb"></div><div class="acciones"><button class="btn" type="button" id="sig" style="display:none">Siguiente ➜</button></div>';
+  s.scrollTop=0;
+  $$(".opt",s).forEach(function(b){b.onclick=function(){
+    var o=q.o[+b.dataset.i],fb=$("#fb");$$(".opt",s).forEach(function(x,j){x.disabled=true;if(q.o[j].ok)x.classList.add("ok")});
+    if(o.ok){F.bien++;fb.className="fb on si";fb.textContent="✅ ¡Correcto! "+q.fb}else{b.classList.add("mal");fb.className="fb on no";fb.textContent="❌ No era esa. "+q.fb}
+    var sg=$("#sig");sg.style.display="";sg.textContent=F.i<F.qs.length-1?"Siguiente ➜":"🏆 Ver mi nota";
+  }});
+  $("#sig").onclick=function(){F.i++;if(F.i<F.qs.length)pregFinal();else terminarFinal()};
+}
+function fmt(n){return String(Math.round(n*100)/100).replace(".",",")}
+function terminarFinal(){
+  var nota=Math.round(F.bien/F.qs.length*10*100)/100;
+  S.ultima=nota;S.mejor=S.mejor==null?nota:Math.max(S.mejor,nota);S.xp+=F.bien*10;guardar();
+  try{if(window.registrarNota)registrarNota({curso:"1.º BGU Filosofía",grupo:S.par,evaluacion:"Hipatia y el diálogo platónico",nombre:S.nom,nota:nota,intento:S.intentos})}catch(_e){}
+  var rango=nota>=9?"Heredera de Hipatia 🏛️":nota>=7?"Filósofa de la Academia 🦉":nota>=5?"Aprendiz del Museion 📜":"Viajera en camino 🌊";
+  var hoy=new Date().toLocaleDateString("es-EC",{day:"numeric",month:"long",year:"numeric"});
+  $("#s-cert").innerHTML='<div class="cert"><div class="kick" style="color:var(--azul2)">Certificado de la misión</div><h2 style="color:var(--azul)">Hipatia y el diálogo platónico</h2><p style="margin-top:calc(var(--u)*.6)"><b>'+esc(S.nom)+'</b> · 1.º BGU '+esc(S.par)+' · '+hoy+'</p><div class="nota">'+fmt(nota)+'/10</div><p><b>'+rango+'</b> · '+F.bien+' de '+F.qs.length+' aciertos · Intento '+S.intentos+'</p><p style="margin-top:calc(var(--u)*.6)">📸 Toma una captura de este certificado y entrégala al docente.</p></div><div class="acciones" style="margin-top:calc(var(--u)*1.4)"><button class="btn" type="button" id="otraVez">🔁 Intentar de nuevo</button><button class="btn sec" type="button" data-ir="mapa">🗺️ Mapa</button></div>';
+  ir("cert");if(nota>=7)confeti();
+  $("#otraVez").onclick=empezarFinal;
+}
+
+/* ---------- GENERAL ---------- */
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ir]");if(b)ir(b.dataset.ir)});
+$("#empezar").onclick=function(){
+  var n=$("#nom").value.trim().replace(/\s+/g," "),p=$("#par").value;
+  if(n.length<3||!p){$("#err").style.display="block";return}
+  if(S.nom&&S.nom!==n){S={v:1,nom:"",par:"",xp:0,hecho:[],estrellas:{},intentos:0,mejor:null,ultima:null}}
+  S.nom=n;S.par=p;guardar();ir("mapa");
+};
+$("#verFuentes").onclick=function(){ir("fuentes")};
+$("#reiniciar").onclick=function(){if(confirm("¿Borrar tu avance y empezar de cero?")){S={v:1,nom:S.nom,par:S.par,xp:0,hecho:[],estrellas:{},intentos:0,mejor:null,ultima:null};guardar();pintarMapa();hud()}};
+$("#fs").onclick=function(){var d=document,el=d.documentElement;if(!d.fullscreenElement&&!d.webkitFullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen||function(){toast("Tu navegador no permite pantalla completa")}).call(el)}else{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}};
+window.addEventListener("resize",function(){if($("#s-mapa").classList.contains("on"))pintarMapa()});
+if(S.nom){$("#nom").value=S.nom;$("#par").value=S.par}
+ir("inicio");
+})();
+</script>
+</body>
+</html>
