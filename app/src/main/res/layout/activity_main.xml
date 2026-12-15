@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0E1316"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <!-- Modo de conexión -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:orientation="horizontal">
+        <Button android:id="@+id/btnWifi" style="@style/Boton" android:text="📶 Wi‑Fi" />
+        <Button android:id="@+id/btnBt" style="@style/Boton" android:text="🔵 Bluetooth" />
+        <Button android:id="@+id/btnConnect" style="@style/Boton" android:text="🔗 Conectar" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/tvStatus"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:padding="6dp" android:textColor="#B0BEC5" android:textSize="14sp"
+        android:text="Elige Wi‑Fi o Bluetooth y toca Conectar" />
+
+    <!-- Touchpad -->
+    <com.isaac.mouseremoto.TouchpadView android:id="@+id/touchpad"
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:layout_margin="3dp" />
+
+    <!-- Clic izquierdo / scroll / clic derecho -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="70dp" android:orientation="horizontal">
+        <Button android:id="@+id/btnLeft" style="@style/Boton" android:layout_weight="2" android:text="IZQUIERDO" />
+        <TextView android:id="@+id/scrollStrip" style="@style/Boton" android:gravity="center"
+            android:text="⇕\nscroll" android:textSize="13sp" />
+        <Button android:id="@+id/btnRight" style="@style/Boton" android:layout_weight="2" android:text="DERECHO" />
+    </LinearLayout>
+
+    <!-- Presentaciones -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:orientation="horizontal">
+        <Button android:id="@+id/btnPrev" style="@style/Boton" android:text="◀" android:textSize="22sp" />
+        <Button android:id="@+id/btnNext" style="@style/Boton" android:text="▶" android:textSize="22sp" />
+        <Button android:id="@+id/btnF5" style="@style/Boton" android:text="F5" />
+        <Button android:id="@+id/btnShiftF5" style="@style/Boton" android:text="⇧F5" />
+        <Button android:id="@+id/btnEsc" style="@style/Boton" android:text="ESC" />
+    </LinearLayout>
+
+    <!-- Teclado -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:orientation="horizontal">
+        <EditText android:id="@+id/etText"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="3"
+            android:layout_margin="3dp" android:hint="Escribe aquí…" android:textColorHint="#78909C"
+            android:textColor="#FFFFFF" android:singleLine="true" android:imeOptions="actionSend"
+            android:inputType="text" />
+        <Button android:id="@+id/btnSend" style="@style/Boton" android:text="Enviar" />
+        <Button android:id="@+id/btnEnter" style="@style/Boton" android:text="⏎" android:textSize="20sp" />
+        <Button android:id="@+id/btnBack" style="@style/Boton" android:text="⌫" android:textSize="20sp" />
+    </LinearLayout>
+
+    <!-- Velocidad -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="40dp"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:paddingStart="6dp" android:text="Velocidad" android:textColor="#B0BEC5" />
+        <SeekBar android:id="@+id/seekSens"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:max="40" android:progress="15" />
+    </LinearLayout>
+</LinearLayout>
