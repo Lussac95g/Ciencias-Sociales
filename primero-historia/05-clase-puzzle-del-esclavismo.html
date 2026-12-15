@@ -195,6 +195,7 @@ body.pfs #fsx{display:block;position:fixed;right:10px;bottom:8px;z-index:70;bord
 .sb.bank .chip{font-size:1.75cqw;padding:.45cqw .8cqw;white-space:nowrap}
 .sb.bank{gap:.5cqw}
 
+#ptsb{background:#ffd23f;color:#2b1b00;font-weight:900;padding:.5em .9em;border-radius:2em;font-size:1em;white-space:nowrap}#ptsb.bump{animation:bp .5s}@keyframes bp{50%{transform:scale(1.35)}}.plus{position:fixed;top:14%;left:50%;transform:translateX(-50%);font-size:5vw;font-weight:900;color:#ffd23f;text-shadow:0 .3vw 0 #000;z-index:99;animation:pl 1.8s forwards;pointer-events:none}@keyframes pl{to{top:4%;opacity:0}}.cert{margin-top:1.5cqw}.cert input{font-size:2.4cqw;padding:.7cqw 1.2cqw;border-radius:1cqw;border:0;width:34cqw;margin-right:1cqw}.cert .btn{font-size:2.2cqw}.rkx{font-size:3.4cqw;font-weight:900;margin-top:1.5cqw}
 </style>
 </head>
 <body>
@@ -205,7 +206,7 @@ body.pfs #fsx{display:block;position:fixed;right:10px;bottom:8px;z-index:70;bord
     <button id="prev">← Atrás</button>
     <div id="prog"><i></i></div>
     <span id="cnt">1 / 1</span>
-    <button id="cod">📖 Libro <span id="cn">0</span>/8</button><button id="menuB">☰ Ir a…</button>
+    <span id="ptsb">⭐ <b id="pts">0</b> pts</span><button id="cod">📖 Libro <span id="cn">0</span>/8</button><button id="menuB">☰ Ir a…</button>
     <button id="next" class="go">Siguiente →</button>
     <button id="fs">⛶ Pantalla completa</button>
   </div>
@@ -413,12 +414,13 @@ add({th:"e",ineq:4,type:"task",kick:"Período 3 · Consolidación",tag:"Ficha in
  list:["Cadena de causas: excedente, propiedad privada, herencia y patriarcado, con una frase propia en cada eslabón.","Una evidencia, una hipótesis y un prejuicio sobre el papel de la mujer en este proceso.","Dos vías de esclavización y por qué convenía a quienes poseían la tierra. Distingue clase y casta."],
  quote:"<b>Se califica sobre 10:</b> cadena de causas · evidencia, hipótesis y prejuicio · vías de esclavización · clase y casta · claridad. Trabajas solo.",secs:1200});
 
+add({th:"e",ineq:4,type:"center",kick:"Período 3 · Resultado",tag:"Puntaje",emoji:"🏆",title:"Puntaje final de la clase",lead:"<div class=\"rkx\"></div><div class=\"cert\"><input id=\"nm\" maxlength=\"40\" placeholder=\"Tu nombre y apellido\" autocomplete=\"off\"><button id=\"cb\" class=\"btn\" onclick=\"certPNG()\">⬇ Descargar certificado (PNG)</button></div>",quote:"Los puntos reconocen el trabajo del curso. Lo que importa es lo que aprendiste."});
 add({th:"e",ineq:4,type:"list",kick:"Período 3 · Metacognición",tag:"Antes y ahora",title:"Mi hipótesis, antes y ahora",
  list:["Recuerda tu primera hipótesis: ¿qué crees que pasa cuando sobra comida? ¿La mantienes o la cambias? ¿Qué evidencia influyó?","Semáforo de aprendizaje: verde (lo explico), amarillo (con dudas), rojo (necesito ayuda).","Abre tu Libro de descubrimientos: ¿cuántos conceptos lograste?"],
  quote:"Pregunta para llevar: ¿qué te gustaría preguntarle a una persona que vivió en esa aldea?",tip:"¡Buen trabajo, equipo!"});
 
 add({th:"z",ineq:4,type:"center",kick:"Cierre · Próxima misión",tag:"Pieza bloqueada 🔒",emoji:"🏷️",title:"Siguiente: ¿cómo una persona llegó a ser mercancía?",
- lead:"Destreza CS.H.5.4.4: las circunstancias económicas por las que el ser humano se convierte en cosa o propiedad.",
+ lead:"Puntaje final del curso:<div class=\"rkx\"></div><br>Destreza CS.H.5.4.4: las circunstancias económicas por las que el ser humano se convierte en cosa o propiedad.",
  quote:"Pista: ya la desbloqueaste en la mesa de crafteo 3. Falta entender por qué ocurrió."});
 
 /* ============ MOTOR ============ */
@@ -431,7 +433,12 @@ const meter=s=>s.ineq==null?"":`<span class="meter">DESIGUALDAD ${[0,1,2,3].map(
 const head=(s)=>`<div class="kick"><span>${s.kick||""}</span>${meter(s)}${s.tag?`<span class="tag">${s.tag}</span>`:""}</div>`;
 const fmt=n=>String(Math.floor(n/60)).padStart(1,"0")+":"+String(n%60).padStart(2,"0");
 
-function confetti(n=18,list=["🎉","⭐","✨","💎","⛏️","🦉"]){
+let PTS=0;const GOT=new Set();
+function ptsFor(t,k){return t=="poll"?(/Quiz/.test(k)?100:50):t=="craft"?50:150}
+function maxPts(){let m=0;S.forEach(x=>{if(x.type=="poll"){if(x.ok!=null)m+=ptsFor("poll",x.kick)}else if(["order","jigsaw","sort","dnd"].includes(x.type))m+=150;else if(x.type=="map"&&x.mode=="find")m+=150});return m+TOTAL*50}
+function rank(p){const r=p/maxPts();return r>=.9?"🏆 Maestro del puzzle":r>=.7?"🥇 Historiador/a":r>=.4?"🥈 Aprendiz avanzado":"🥉 Aprendiz"}
+function award(){const x=S[cur];const key=cur+(x.type=="craft"?"-"+DISC.size:"");if(GOT.has(key))return;GOT.add(key);const p=ptsFor(x.type,x.kick||"");PTS+=p;const e=document.getElementById("pts");if(e){e.textContent=PTS;e.parentNode.classList.remove("bump");void e.parentNode.offsetWidth;e.parentNode.classList.add("bump")}const t=document.createElement("div");t.className="plus";t.textContent="+"+p+" pts";document.body.append(t);setTimeout(()=>t.remove(),1800)}
+function confetti(n=18,list=["🎉","⭐","✨","💎","⛏️","🦉"]){if(arguments.length<2)award();
   for(let i=0;i<n;i++){const e=document.createElement("span");e.className="cf";e.textContent=list[i%list.length];
     e.style.left=Math.random()*96+"vw";e.style.animationDelay=Math.random()*.4+"s";document.body.append(e);setTimeout(()=>e.remove(),2300)}}
 
@@ -644,7 +651,27 @@ function initSlide(d,s){
 }
 
 function mount(){stage.innerHTML="";els=S.map((s,i)=>{const d=build(s,i);stage.append(d);return d})}
-function show(n){
+function certPNG(){const nm=(document.getElementById("nm").value||"").trim();if(!nm){document.getElementById("nm").focus();document.getElementById("nm").style.outline="4px solid #ef4444";return}
+const W=1600,H=1130,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+let gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,"#fff8e1");gr.addColorStop(1,"#ffe9b8");g.fillStyle=gr;g.fillRect(0,0,W,H);
+g.strokeStyle="#7c3aed";g.lineWidth=18;g.strokeRect(40,40,W-80,H-80);g.strokeStyle="#ffb703";g.lineWidth=6;g.strokeRect(70,70,W-140,H-140);
+g.textAlign="center";const F="Arial, Helvetica, sans-serif";
+g.fillStyle="#4c1d95";g.font="bold 40px "+F;g.fillText("U.E.P. NUESTRA SEÑORA DEL ROSARIO · QUITO",W/2,160);
+g.font="bold 96px "+F;g.fillStyle="#7c3aed";g.fillText("CERTIFICADO",W/2,290);
+g.font="36px "+F;g.fillStyle="#333";g.fillText("de participación y logro en Historia · 1.º BGU",W/2,350);
+g.font="40px "+F;g.fillText("Se reconoce a",W/2,450);
+let fs=96;g.font="bold "+fs+"px "+F;while(g.measureText(nm).width>W-300&&fs>40){fs-=4;g.font="bold "+fs+"px "+F}
+g.fillStyle="#be123c";g.fillText(nm,W/2,560);g.fillStyle="#ffb703";g.fillRect(300,590,W-600,6);
+g.fillStyle="#333";g.font="38px "+F;g.fillText("por completar la clase «El puzzle del esclavismo»:",W/2,660);
+g.fillText("de la comunidad primitiva a la sociedad de clases",W/2,708);
+const mx=maxPts(),nota=Math.round(PTS/mx*100)/10;
+g.fillStyle="#0f766e";g.font="bold 120px "+F;g.fillText(nota.toFixed(1)+" / 10",W/2,860);
+g.fillStyle="#333";g.font="36px "+F;g.fillText(PTS+" de "+mx+" puntos del curso · "+rank(PTS).replace(/^[^ ]+ /,""),W/2,920);
+g.font="30px "+F;g.fillStyle="#555";g.fillText(new Date().toLocaleDateString("es-EC",{day:"numeric",month:"long",year:"numeric"}),W/2,965);
+g.fillStyle="#222";g.fillRect(560,1000,480,3);g.font="28px "+F;g.fillText("Lic. Isaac Pérez · Docente de Ciencias Sociales",W/2,1040);
+c.toBlob(bl=>{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="Certificado_"+nm.replace(/[^A-Za-z0-9ÁÉÍÓÚáéíóúÑñ]+/g,"_")+".png";document.body.append(a);a.click();setTimeout(()=>{a.remove()},500)},"image/png")}
+document.addEventListener("keydown",e=>{if(e.target&&e.target.id=="nm")e.stopPropagation()},true);
+function show(n){setTimeout(()=>{document.querySelectorAll(".rkx").forEach(e=>e.innerHTML="<b>"+PTS+" de "+maxPts()+" puntos</b><br>"+rank(PTS))},60);
   const prev=els[cur];if(prev&&prev._stop)prev._stop();
   cur=Math.max(0,Math.min(S.length-1,n));els.forEach((e,i)=>e.classList.toggle("on",i===cur));
   if(els[cur]._enter)els[cur]._enter();
