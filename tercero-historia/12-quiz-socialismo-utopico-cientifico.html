@@ -166,7 +166,7 @@ addEventListener('resize',fit);fit();
 const slides=[...document.querySelectorAll('.slide')];
 let cur=0,xp=0;
 const LV=[[0,'Aprendiz'],[40,'Observador'],[100,'Analista'],[170,'Historiador'],[240,'Maestro de las revoluciones']];
-const MAXXP=285;
+const MAXXP=205;
 const $=id=>document.getElementById(id);
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800);}
 function level(){let l=0;LV.forEach((v,i)=>{if(xp>=v[0])l=i});return l;}
