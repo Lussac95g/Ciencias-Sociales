@@ -210,6 +210,14 @@ p{margin:.25em 0 .5em}
 .paso{padding:.4em 1.4em}
 .paso .opt{padding:.12em .7em;margin:.1em 0}#ar1 .panel{margin-block:.15em}.paso .opts{gap:.25em}.paso .hud{margin:.1em 0}.paso .panel.hl h3{margin:.1em 0}
 </style>
+<style>
+.certbox{margin-top:.6em;padding:.5em .8em;border:3px dashed currentColor;border-radius:.4em;text-align:left}
+.certbox b{display:block;margin-bottom:.3em}
+.certbox input{font:inherit;font-size:1em;padding:.25em .5em;width:min(100%,18em);border:3px solid currentColor;background:#fff;color:#111;border-radius:.3em}
+.certbox .cbtn{font:inherit;cursor:pointer;margin:.35em .5em .2em 0;padding:.3em .9em;border:3px solid #000;background:#FFD43B;color:#111;font-weight:700;border-radius:.3em;box-shadow:.15em .15em 0 #000}
+.certbox img{display:block;max-width:min(100%,22em);margin-top:.4em;border:2px solid currentColor}
+.certbox .cmsg{font-size:.85em;opacity:.9}
+</style>
 </head><body>
 <div id="shell"><div id="stage"><div id="frame">
  <div class="top"><span class="brand">2 BGU · FILOSOFÍA</span><div class="dots" id="dots"></div><span class="btn ghost" id="xp" style="padding:.5em .8em;font-size:.5em">XP 0</span><button class="btn ghost" id="fs" style="padding:.5em .8em;font-size:.5em">Pantalla completa</button></div>
@@ -290,7 +298,7 @@ function arena(host,Q,titles){const H=$(host);
  const hud=()=>{H.querySelector('#aV').textContent='Vidas: '+'♥'.repeat(v)+'♡'.repeat(3-v);H.querySelector('#aP').textContent='Puntos: '+pts;H.querySelector('#aR').textContent='Racha: '+rach;H.querySelector('#aN').textContent='Reto '+Math.min(i+1,Q.length)+' de '+Q.length};
  function end(){clearInterval(tm);const ok=pts;let t=titles[0];titles.forEach(x=>{if(ok>=x[0])t=x});
   H.querySelector('#aQ').textContent='Fin del juego';H.querySelector('#aO').innerHTML='';H.querySelector('#aT').style.width='0';H.querySelector('#aS').textContent='Jugar otra vez';H.querySelector('#aS').onclick=()=>{i=0;v=3;pts=0;rach=0;best=0;load()};
-  H.querySelector('#aE').className='panel fb show';H.querySelector('#aE').innerHTML='<div class="big">'+pts+' puntos</div><p><b>Rango: '+t[1]+'</b></p><p>Mejor racha: '+best+'. '+t[2]+'</p>';hud()}
+  H.querySelector('#aE').className='panel fb show';H.querySelector('#aE').innerHTML='<div class="big">'+pts+' puntos</div><p><b>Rango: '+t[1]+'</b></p><p>Mejor racha: '+best+'. '+t[2]+'</p>';certUI(H.querySelector('#aE'),{titulo:"Libertad vs. liberación",curso:"2.º BGU · Filosofía · Año lectivo 2026-2027",pts:pts,rango:t[1]});hud()}
  function resolve(k,timeout){if(lock)return;lock=true;clearInterval(tm);const q=Q[i];
   [...H.querySelector('#aO').children].forEach(x=>{const idx=+x.dataset.i;x.classList.add(idx===q[2]?'right':(idx===k?'wrong':'x'))});
   const good=k===q[2];
@@ -312,7 +320,7 @@ function homeQuiz(host,Q,fin){const H=$(host);let i=0,ok=0,done=false;
   const o=r('o');o.innerHTML='';shuffle(q[1].map((t,k)=>[t,k])).forEach(([t,k],n)=>{const b=document.createElement('button');b.className='opt';b.dataset.i=k;b.textContent='ABCD'[n]+') '+t;
    b.onclick=()=>{if(done)return;done=true;[...o.children].forEach(x=>{const idx=+x.dataset.i;x.classList.add(idx===q[2]?'right':(idx===k?'wrong':'x'))});if(k===q[2])ok++;r('s').textContent='Aciertos: '+ok;
     r('e').className='panel fb show';r('e').innerHTML=(k===q[2]?'<b>¡Bien!</b> ':'<b>Casi.</b> ')+q[3];r('b').disabled=false};o.appendChild(b)})}
- r('b').onclick=()=>{if(i===Q.length-1){r('q').textContent='¡Listo! Terminaste el reto de la casa';r('o').innerHTML='';r('n').textContent='Resultado';r('e').className='panel fb show';r('e').innerHTML='<div class="big">'+ok+' de '+Q.length+'</div><p>'+fin+'</p>';r('b').style.display='none'}else{i++;load()}};
+ r('b').onclick=()=>{if(i===Q.length-1){r('q').textContent='¡Listo! Terminaste el reto de la casa';r('o').innerHTML='';r('n').textContent='Resultado';r('e').className='panel fb show';r('e').innerHTML='<div class="big">'+ok+' de '+Q.length+'</div><p>'+fin+'</p>';certUI(r('e'),{titulo:"Libertad vs. liberación",curso:"2.º BGU · Filosofía · Año lectivo 2026-2027",aciertos:ok+' de '+Q.length});r('e').innerHTML+='';r('b').style.display='none'}else{i++;load()}};
  load()}
 function checks(host,arr){const H=$(host);H.innerHTML='<div class="chk"></div>';arr.forEach(t=>{const l=document.createElement('label');l.innerHTML='<input type="checkbox"> <span>'+t+'</span>';H.firstChild.appendChild(l)})}
 
@@ -413,4 +421,52 @@ sortGame('#g7',['LIBERTAD','LIBERACIÓN','SISTEMA'],[
  ['Autoexplotación (Han)',2,'El sistema actúa dentro de mí.'],['Ilusión de elegir (Žižek)',2,'Elección dentro de un menú.'],
  ['El trabajador se costea a sí mismo',2,'Paradoja del modelo liberal.'],['Acción colectiva contra la dominación',1,'Núcleo de liberación.']]);
 semaforo('#sem',['Distingo libertad negativa y positiva','Conozco ideas de Freire, Dussel y Proaño','Explico qué dicen Han y Žižek','Explico la paradoja del esclavo y del trabajador de plataforma','Relaciono todo con la realidad del Ecuador']);
-</script></body></html>
+</script><script>window.CERT_THEME={"bg": "#120F33", "ink": "#FFFFFF", "accent": "#FFD43B", "accent2": "#5648D8", "name": "#69DB7C", "pixel": true, "fontTitle": "\"Press Start 2P\", monospace", "fontBody": "VT323, monospace", "school": "Unidad Educativa «Nuestra Señora del Rosario»"};
+// ---- CERTIFICADO PNG ----
+function certUI(host,info){
+ if(!host||host.querySelector('.certbox'))return;
+ const d=document.createElement('div');d.className='certbox';
+ d.innerHTML='<b>🏅 Tu certificado</b><label>Escribe tu nombre completo:<br><input type="text" maxlength="40" autocomplete="name" placeholder="Nombre y apellido"></label><br><button type="button" class="cbtn">⬇ Descargar certificado (PNG)</button><div class="cmsg"></div>';
+ const inp=d.querySelector('input'),msg=d.querySelector('.cmsg');
+ d.querySelector('.cbtn').onclick=async()=>{
+  const nombre=inp.value.trim();if(nombre.length<3){msg.textContent='Escribe tu nombre para generar el certificado.';inp.focus();return}
+  msg.textContent='Generando…';
+  try{const cv=await certDraw(nombre,info);
+   cv.toBlob(b=>{if(!b){msg.textContent='No se pudo generar. Intenta otra vez.';return}
+    const url=URL.createObjectURL(b),fn='Certificado - '+nombre.replace(/[^\wáéíóúñÁÉÍÓÚÑ ]/g,'')+'.png';
+    const a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove();
+    let im=d.querySelector('img');if(!im){im=document.createElement('img');im.alt='Certificado';d.appendChild(im)}im.src=url;
+    msg.textContent='Listo. Si no se descargó, mantén presionada la imagen y guárdala.'},'image/png')}
+  catch(e){msg.textContent='No se pudo generar el certificado.'}};
+ inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')d.querySelector('.cbtn').click()};
+ host.appendChild(d)}
+async function certDraw(nombre,info){
+ const T=window.CERT_THEME||{},W=1754,H=1240,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const fT=T.fontTitle||'Georgia, serif',fB=T.fontBody||'Georgia, serif';
+ try{await Promise.all([document.fonts.load('40px '+fT),document.fonts.load('40px '+fB)])}catch(e){}
+ const px=!!T.pixel;c.imageSmoothingEnabled=!px;
+ c.fillStyle=T.bg||'#FFF8E7';c.fillRect(0,0,W,H);
+ if(px){c.fillStyle='#ffffff10';for(let y=0;y<H;y+=24)for(let x=(y/24%2)*12;x<W;x+=24)c.fillRect(x,y,3,3)}
+ // marcos
+ const acc=T.accent||'#B8860B',ink=T.ink||'#2B1B0E';
+ if(px){c.fillStyle='#000';c.fillRect(30,30,W-60,H-60);c.fillStyle=acc;c.fillRect(42,42,W-84,H-84);c.fillStyle=T.bg;c.fillRect(54,54,W-108,H-108);
+  c.fillStyle=T.accent2||'#5648D8';for(let x=54;x<W-54;x+=48){c.fillRect(x,70,24,12);c.fillRect(x,H-82,24,12)}}
+ else{c.strokeStyle=acc;c.lineWidth=14;c.strokeRect(40,40,W-80,H-80);c.lineWidth=3;c.strokeRect(70,70,W-140,H-140)}
+ c.textAlign='center';c.fillStyle=ink;
+ const fit=(txt,font,max,size)=>{let s=size;do{c.font=(px?'':'bold ')+s+'px '+font;s-=2}while(c.measureText(txt).width>max&&s>16);return s};
+ c.fillStyle=acc;let s=fit('CERTIFICADO DE LOGRO',fT,W-300,px?60:92);c.fillText('CERTIFICADO DE LOGRO',W/2,230);
+ c.fillStyle=ink;c.font=(px?'':'')+'34px '+fB;c.fillText(T.school||'Unidad Educativa «Nuestra Señora del Rosario»',W/2,300);
+ c.font='38px '+fB;c.fillText('Se otorga a',W/2,420);
+ c.fillStyle=T.name||ink;fit(nombre,fT,W-300,px?64:110);c.fillText(nombre,W/2,545);
+ c.fillStyle=acc;c.fillRect(W/2-480,575,960,px?8:4);
+ c.fillStyle=ink;c.font='38px '+fB;c.fillText('por participar y completar la actividad',W/2,670);
+ c.fillStyle=acc;fit(info.titulo,fT,W-260,px?36:60);c.fillText(info.titulo,W/2,760);
+ c.fillStyle=ink;c.font='40px '+fB;
+ const l1=[];if(info.pts!=null)l1.push('Puntaje: '+info.pts);if(info.rango)l1.push('Rango: '+info.rango);if(info.aciertos)l1.push('Aciertos: '+info.aciertos);
+ if(l1.length)c.fillText(l1.join('   ·   '),W/2,870);
+ c.font='34px '+fB;c.fillText(info.curso,W/2,945);
+ const f=new Date().toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'});c.fillText('Quito, '+f,W/2,1000);
+ c.fillStyle=ink;c.fillRect(W/2-260,1075,520,3);c.font='32px '+fB;c.fillText('Lic. Isaac Pérez · Docente de Ciencias Sociales',W/2,1120);
+ return cv}
+</script>
+</body></html>
