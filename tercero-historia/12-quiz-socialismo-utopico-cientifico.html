@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Quiz: socialismo utópico y científico</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0F1030;--panel:#1B1D4D;--panel2:#262A6B;--ink:#fff;--muted:#C9CCFF;--y:#FFD43B;--o:#FF922B;--c:#3BC9DB;--m:#F06595;--g:#51CF66;--r:#FF6B6B;--v:#9775FA}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05061a;overflow:hidden;font-family:"Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;background:radial-gradient(circle at 15% 10%,#2b2f86 0,#0F1030 55%);overflow:hidden;border-radius:18px}
+.hud{position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;gap:18px;padding:0 24px;background:rgba(0,0,0,.35);z-index:5}
+.hud .brand{font-weight:800;letter-spacing:.06em;font-size:20px;color:var(--y)}
+.hud .lvl{font-weight:800;font-size:22px;color:var(--c);min-width:290px}
+.hud .bar{flex:1;height:18px;border-radius:9px;background:#00000066;overflow:hidden;border:2px solid #ffffff33}
+.hud .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--o),var(--y));transition:width .5s}
+.hud .xp{font-weight:800;font-size:22px;color:var(--y);min-width:110px;text-align:right}
+.slide{position:absolute;left:0;right:0;top:56px;bottom:64px;padding:16px 56px 4px;display:none;flex-direction:column}
+.slide.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.tag{align-self:flex-start;background:var(--m);color:#fff;font-weight:800;font-size:20px;padding:2px 14px;border-radius:999px;letter-spacing:.05em;margin-bottom:6px}
+.slide>.btn[data-next]{position:absolute;right:56px;top:16px}
+.tag.n2{background:var(--c);color:#06323a}.tag.n3{background:var(--v)}.tag.n4{background:var(--o);color:#3a1b00}
+h1{font-size:76px;line-height:1.02;margin:6px 0 10px;font-weight:900}
+h2{font-size:46px;line-height:1.05;margin:0 0 10px;font-weight:900}
+p,li{font-size:28px;line-height:1.25;margin:0 0 8px}
+.big{font-size:36px}.sm{font-size:24px}.muted{color:var(--muted)}
+b,.hl{color:var(--y)}.cy{color:var(--c)}.pk{color:var(--m)}.gr{color:var(--g)}
+.row{display:flex;gap:22px}.col{display:flex;flex-direction:column;gap:12px}.grow{flex:1}.center{align-items:center;justify-content:center;text-align:center}
+.box{background:var(--panel);border:3px solid #ffffff22;border-radius:20px;padding:18px 24px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:14px;padding:0 24px;background:rgba(0,0,0,.4);z-index:5}
+.btn{font:inherit;font-weight:800;font-size:26px;border:0;border-radius:14px;padding:8px 22px;cursor:pointer;background:var(--y);color:#2b2100;box-shadow:0 4px 0 #b08d00}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.alt{background:#ffffff22;color:#fff;box-shadow:0 4px 0 #00000055}
+.btn[disabled]{opacity:.35;cursor:default}
+.foot .cnt{flex:1;text-align:center;font-weight:800;font-size:24px;color:var(--muted)}
+.cards{display:grid;gap:18px}
+.card{position:relative;min-height:170px;border-radius:20px;background:var(--panel2);border:3px solid #ffffff2a;padding:14px 18px;cursor:pointer;font-size:28px;line-height:1.25;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.card .k{font-weight:900;font-size:34px;color:var(--y)}
+.card .back{display:none;font-size:26px}
+.card.on{background:#2f3a9a;border-color:var(--c)}.card.on .front{display:none}.card.on .back{display:block}
+.hint{color:var(--c);font-size:22px;font-weight:800}
+.mq{background:var(--panel);border:3px solid #ffffff22;border-radius:20px;padding:10px 18px}
+.mq .q{font-size:28px;font-weight:800;margin-bottom:8px}
+.mq .opts{display:flex;flex-wrap:wrap;gap:12px}
+.opt{font:inherit;font-weight:800;font-size:25px;background:#ffffff1c;color:#fff;border:3px solid #ffffff33;border-radius:14px;padding:8px 18px;cursor:pointer;text-align:left}
+.opt:hover{background:#ffffff33}
+.opt.ok{background:var(--g);color:#06260c;border-color:#fff}
+.opt.no{background:var(--r);color:#3a0000;border-color:#fff;opacity:.7}
+.why{display:none;margin-top:8px;font-size:24px;color:var(--y)}
+.why.show{display:block}
+.steps .st{display:none;font-size:27px;line-height:1.2;margin:0 0 7px;padding:6px 14px;border-left:8px solid var(--c);background:#ffffff12;border-radius:0 14px 14px 0}
+.steps .st.show{display:block;animation:in .4s}
+.dnd{display:flex;gap:24px}
+.chips{display:flex;flex-direction:column;gap:12px;width:330px}
+.chip{font-weight:800;font-size:28px;background:var(--o);color:#2d1300;border-radius:14px;padding:10px 16px;cursor:grab;touch-action:none;text-align:center;position:relative;z-index:3;box-shadow:0 4px 0 #a64f00}
+.chip.sel{outline:5px solid #fff}.chip.drag{z-index:50;cursor:grabbing}
+.chip.done{background:var(--g);color:#06260c;box-shadow:none;cursor:default}
+.slots{display:grid;gap:12px;flex:1}
+.slot{min-height:76px;border:4px dashed #ffffff55;border-radius:16px;padding:6px 14px;font-size:25px;line-height:1.2;display:flex;align-items:center;gap:12px}
+.slot .chip{flex:none;width:250px;font-size:24px;padding:6px 8px}
+.slot.hot{border-color:var(--y);background:#ffffff14}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.big-num{font-size:84px;font-weight:900;line-height:1;color:var(--y)}
+.kpi{background:var(--panel2);border-radius:18px;padding:14px 20px;text-align:center;flex:1}
+.kpi span{display:block;font-size:24px;color:var(--muted)}
+.toast{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);background:var(--y);color:#2b2100;font-weight:900;font-size:30px;padding:10px 28px;border-radius:999px;z-index:20;display:none;box-shadow:0 8px 24px #0008}
+.toast.show{display:block;animation:in .4s}
+.vote{font-size:44px;font-weight:900}
+.badges{display:flex;gap:14px;flex-wrap:wrap}
+.badge{font-size:26px;font-weight:800;background:#ffffff1c;border:3px solid #ffffff44;border-radius:14px;padding:6px 14px;opacity:.35}
+.badge.on{opacity:1;background:var(--y);color:#2b2100}
+.src li{font-size:21px;margin:0 0 5px}
+a{color:var(--c)}
+svg{display:block}
+.scene{position:absolute;right:40px;border-radius:18px;overflow:hidden;border:3px solid #ffffff33;box-shadow:0 8px 28px #0007}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:.0}20%{opacity:.8}100%{transform:translateY(-70px) scale(1.6);opacity:0}}
+@keyframes sun{0%{transform:translateY(40px)}100%{transform:translateY(0)}}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes march{0%{transform:translateX(-80px)}100%{transform:translateX(420px)}}
+@keyframes snow{0%{transform:translateY(-10px)}100%{transform:translateY(220px)}}
+@keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(-24px)}}
+@keyframes fall{0%,35%{transform:translateY(0) rotate(0);opacity:1}80%{transform:translateY(130px) rotate(40deg);opacity:0}100%{transform:translateY(0) rotate(0);opacity:0}}
+@keyframes back{0%,60%{opacity:0}100%{opacity:1}}
+@keyframes beam{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes beam2{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-9deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.spin{animation:spin 8s linear infinite;transform-box:fill-box;transform-origin:center}
+.spinr{animation:spinr 8s linear infinite;transform-box:fill-box;transform-origin:center}
+.smoke{animation:rise 3.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.sunr{animation:sun 3s ease-out both}
+.sway{animation:sway 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.march{animation:march 9s linear infinite}
+.snow{animation:snow 4s linear infinite}
+.wave{animation:wave 3s ease-in-out infinite}
+.fall{animation:fall 4s ease-in infinite}
+.beam{animation:beam 4s ease-in-out infinite;transform-box:view-box;transform-origin:50% 40%}
+.bob{animation:bob 2.2s ease-in-out infinite}
+.pulse{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.pz .slot{min-height:64px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.bt .st{font-size:31px}.bt .mq .q{font-size:32px}.bt .opt{font-size:29px}.bt .why{font-size:27px}
+.roomy .card{min-height:210px;font-size:32px}.roomy .card .k{font-size:38px}.roomy .card .back{font-size:30px}
+.sc h2{font-size:46px;margin:0 0 8px}
+.sc .st{font-size:31px;margin:0 0 9px;padding:6px 16px}
+.sc .mq .q{font-size:33px;margin-bottom:10px}.sc .opt{font-size:29px;padding:9px 20px}.sc .why{font-size:24px}
+.sc .btn[data-next]{position:absolute;right:56px;top:16px;font-size:20px!important}
+.roomy .card{min-height:250px;font-size:30px;padding:12px 16px}.roomy .card .k{font-size:38px}.roomy .card .back{font-size:29px}
+#nm{font:inherit;font-size:26px;padding:6px 14px;border-radius:12px;border:3px solid #ffffff55;background:#0003;color:#fff;width:520px}
+.cmp td,.cmp th{border:3px solid #ffffff33;padding:8px 14px;font-size:27px;text-align:left;vertical-align:top}.cmp th{background:#ffffff22;color:var(--y)}
+</style></head><body>
+<div id="stage">
+<div class="hud"><div class="brand">★ UTÓPICOS vs CIENTÍFICOS</div><div class="lvl" id="lvl">Nivel 1 · Aprendiz</div><div class="bar"><i id="xpbar"></i></div><div class="xp" id="xp">0 XP</div></div>
+<div class="toast" id="toast"></div>
+<section class="slide" data-t="Portada"><div class="tag n4">QUIZ · 3 BGU · HISTORIA</div>
+<h1>Utópicos vs Científicos<br><span class="hl">¿Cómo soñaron los socialistas un mundo mejor?</span></h1>
+<p class="big">Aprende paso a paso el socialismo <b>utópico</b> y el socialismo <b>científico</b> resolviendo puzzles.</p>
+<p class="muted">Trabaja solo, a tu ritmo · junta XP · al final tendrás tu nota sobre 10.</p>
+<div style="margin-top:auto;font-size:24px" class="muted">Lic. Isaac Pérez · U.E.P. «Nuestra Señora del Rosario»</div></section>
+<section class="slide" data-t="Cómo jugar"><div class="tag">CÓMO SE JUEGA</div><h2>Reglas rápidas</h2>
+<div class="row" style="gap:18px"><div class="box grow"><p class="big"><b>1.</b> Lee, toca y responde.</p><p><b>2.</b> Acierto a la primera = <b>+10 XP</b>.</p><p><b>3.</b> En los puzzles <b>arrastra</b> con el dedo o el mouse; o toca la pieza y luego su casilla.</p><p><b>4.</b> Al final: reto con tu nombre y tu <b>nota sobre 10</b>. Toma captura de pantalla y envíala.</p></div>
+<div class="box grow"><p class="big"><b>4 etapas</b></p><p><span class="pk">1</span> ¿Qué es «utópico»?</p><p><span class="cy">2</span> Los utópicos</p><p><span class="hl">3</span> Marx y Engels</p><p><span class="gr">4</span> Compara y gana</p></div></div>
+<p class="muted" style="margin-top:12px">¡Tú puedes! Son pocos minutos.</p></section>
+<section class="slide sc" data-t="Contexto"><div class="tag ">ETAPA 1 · CONTEXTO</div><h2>¿Por qué aparecen estas ideas?</h2><div class="steps" id="c1"><div class="st"><b>Siglo XIX</b> · la Revolución Industrial llena Europa de fábricas.</div><div class="st"><b>Obreros</b> · jornadas largas, salarios bajos, viviendas pobres.</div><div class="st"><b>Pensadores</b> · preguntan cómo construir una sociedad más justa.</div><div class="st"><b>Dos caminos</b> · soñar un modelo ideal (utópicos) o explicar la historia con teoría (científicos).</div></div><button class="btn" data-next="c1">Siguiente dato ▶</button><div class="mq"  data-a="1" data-why="El socialismo surge como respuesta a la explotación de la Revolución Industrial."><div class="q">¿A qué responde el socialismo?</div><div class="opts"><button class="opt">Al comercio colonial</button><button class="opt">A la explotación industrial</button><button class="opt">A las guerras de religión</button></div><div class="why"></div></div></section>
+<section class="slide roomy" data-t="Utópico"><div class="tag">ETAPA 1 · PALABRAS CLAVE</div><h2>Toca cada carta</h2><div class="cards" style="grid-template-columns:repeat(3,1fr)"><div class="card" data-xp="3"><div class="front"><div class="k">UTOPÍA</div>Un lugar ideal</div><div class="back">Una sociedad perfecta, imaginada, que todavía <b>no existe</b>.</div></div><div class="card" data-xp="3"><div class="front"><div class="k">UTÓPICO</div>¿Por qué ese nombre?</div><div class="back">Marx y Engels lo usaron porque esos proyectos eran <b>ideales</b> y sin un análisis de las relaciones de poder.</div></div><div class="card" data-xp="3"><div class="front"><div class="k">CIENTÍFICO</div>¿Por qué «científico»?</div><div class="back">Porque explica la sociedad con <b>método</b>: el materialismo histórico y la lucha de clases.</div></div></div></section>
+<section class="slide roomy" data-t="Los utópicos"><div class="tag n2">ETAPA 2 · LOS UTÓPICOS</div><h2>Tres soñadores: toca cada carta</h2><div class="cards" style="grid-template-columns:repeat(3,1fr)"><div class="card" data-xp="3"><div class="front"><div class="k">SAINT-SIMON</div>Francia</div><div class="back">Propone una sociedad dirigida por <b>industriales, científicos y artistas</b>, para el bien de la mayoría.</div></div><div class="card" data-xp="3"><div class="front"><div class="k">FOURIER</div>Francia</div><div class="back">Imagina comunidades cooperativas llamadas <b>falansterios</b>, donde el trabajo sea agradable.</div></div><div class="card" data-xp="3"><div class="front"><div class="k">OWEN</div>Gales / Reino Unido</div><div class="back">Empresario que mejoró las condiciones de sus obreros e impulsó las <b>cooperativas</b>.</div></div></div><p class="sm muted" style="margin-top:10px">Los tres confiaban en la <b>persuasión y el ejemplo</b>, no en la lucha de clases.</p></section>
+<section class="slide n2" data-t="Une pensador"><div class="tag ">ETAPA 2 · PUZZLE</div><h2>Arrastra: ¿quién propuso qué?</h2>
+<div class="dnd" data-xp="5"><div class="chips"><div class="chip" data-id="ss">SAINT-SIMON</div><div class="chip" data-id="fo">FOURIER</div><div class="chip" data-id="ow">OWEN</div></div>
+<div class="slots"><div class="slot" data-accept="fo">Falansterios: comunidades cooperativas.</div><div class="slot" data-accept="ow">Mejoró las condiciones de sus obreros y apoyó cooperativas.</div><div class="slot" data-accept="ss">Gobierno de industriales, científicos y artistas.</div></div></div>
+<p class="hint" id="msg" style="margin-top:8px">Arrastra la pieza a la casilla correcta.</p></section>
+<section class="slide sc" data-t="Marx y Engels"><div class="tag ">ETAPA 3 · LOS CIENTÍFICOS</div><h2>Marx y Engels: socialismo científico</h2><div class="steps" id="c2"><div class="st"><b>Materialismo histórico</b> · la economía y las condiciones materiales explican los cambios de la historia.</div><div class="st"><b>Lucha de clases</b> · burgueses (dueños) frente a proletarios (obreros).</div><div class="st"><b>Explotación</b> · el capitalismo se apropia del trabajo del obrero.</div><div class="st"><b>Revolución</b> · el proletariado reemplazaría al capitalismo por el socialismo.</div></div><button class="btn" data-next="c2">Siguiente dato ▶</button><div class="mq"  data-a="1" data-why="Para Marx la historia es la historia de la lucha de clases."><div class="q">Para Marx, ¿qué mueve la historia?</div><div class="opts"><button class="opt">Las ideas de los reyes</button><button class="opt">La lucha de clases</button><button class="opt">La suerte</button></div><div class="why"></div></div></section>
+<section class="slide sc" data-t="Obras"><div class="tag ">ETAPA 3 · LOS CIENTÍFICOS</div><h2>Dos obras clave</h2><div class="steps" id="c3"><div class="st"><b>1848</b> · «Manifiesto Comunista», de Marx y Engels.</div><div class="st"><b>1867</b> · «El Capital», de Marx: analiza cómo funciona el capitalismo.</div><div class="st"><b>Idea final</b> · para ellos el socialismo no es solo un deseo moral: es una <b>necesidad histórica</b>.</div></div><button class="btn" data-next="c3">Siguiente dato ▶</button><div class="mq"  data-a="0" data-why="El Manifiesto Comunista se publicó en 1848."><div class="q">¿En qué año se publicó el Manifiesto Comunista?</div><div class="opts"><button class="opt">1848</button><button class="opt">1789</button><button class="opt">1917</button></div><div class="why"></div></div></section>
+<section class="slide n3" data-t="Une conceptos"><div class="tag ">ETAPA 3 · PUZZLE</div><h2>Arrastra cada concepto a su significado</h2>
+<div class="dnd" data-xp="5"><div class="chips"><div class="chip" data-id="mh" style="font-size:24px">MATERIALISMO HISTÓRICO</div><div class="chip" data-id="lc" style="font-size:24px">LUCHA DE CLASES</div><div class="chip" data-id="bu" style="font-size:24px">BURGUESÍA</div><div class="chip" data-id="pr" style="font-size:24px">PROLETARIADO</div></div>
+<div class="slots"><div class="slot" data-accept="pr">Obreros que viven de su salario.</div><div class="slot" data-accept="mh">Las condiciones materiales explican la historia.</div><div class="slot" data-accept="bu">Clase dueña de fábricas y capital.</div><div class="slot" data-accept="lc">Conflicto entre clases con intereses opuestos.</div></div></div>
+<p class="hint" id="msg" style="margin-top:8px">Arrastra o toca la pieza y luego su casilla.</p></section>
+<section class="slide n4" data-t="Clasifica"><div class="tag ">ETAPA 4 · PUZZLE</div><h2>¿Utópico o científico? Clasifica</h2>
+<div class="dnd" data-xp="4"><div class="chips" style="width:420px;gap:8px"><div class="chip" data-id="u1" style="font-size:22px">Comunidades ideales (falansterios)</div><div class="chip" data-id="c1" style="font-size:22px">Lucha de clases</div><div class="chip" data-id="u2" style="font-size:22px">Persuadir con el ejemplo</div><div class="chip" data-id="c2" style="font-size:22px">Materialismo histórico</div><div class="chip" data-id="u3" style="font-size:22px">Owen y las cooperativas</div><div class="chip" data-id="c3" style="font-size:22px">«El Capital» (1867)</div></div>
+<div class="slots" style="grid-template-columns:1fr 1fr"><div class="slot" data-accept="u" style="flex-direction:column;align-items:stretch;min-height:330px"><b>UTÓPICO</b><span class="sm muted">sueña un modelo ideal</span></div><div class="slot" data-accept="c" style="flex-direction:column;align-items:stretch;min-height:330px"><b>CIENTÍFICO</b><span class="sm muted">explica con teoría e historia</span></div></div></div>
+<p class="hint" id="msg" style="margin-top:8px">Cada pieza va a una de las dos columnas.</p></section>
+<section class="slide n4" data-t="Verdadero o falso"><div class="tag ">ETAPA 4 · RÁPIDO</div><h2>Verdadero o falso</h2><div class="col"><div class="mq"  data-a="1" data-why="Los utópicos no basaban su propuesta en la lucha de clases."><div class="q">Los utópicos basaban su propuesta en la lucha de clases.</div><div class="opts"><button class="opt">Verdadero</button><button class="opt">Falso</button></div><div class="why"></div></div><div class="mq"  data-a="0" data-why="Marx y Engels desarrollaron el socialismo científico."><div class="q">Marx y Engels desarrollaron el socialismo científico.</div><div class="opts"><button class="opt">Verdadero</button><button class="opt">Falso</button></div><div class="why"></div></div><div class="mq"  data-a="0" data-why="Fourier imaginó comunidades llamadas falansterios."><div class="q">Fourier imaginó comunidades llamadas falansterios.</div><div class="opts"><button class="opt">Verdadero</button><button class="opt">Falso</button></div><div class="why"></div></div></div></section>
+<section class="slide" data-t="Cuadro comparativo"><div class="tag n4">ETAPA 4 · TU CARTULINA</div><h2 style="font-size:42px">Cuadro para tu cartulina</h2>
+<table class="cmp" style="width:100%;border-collapse:collapse"><tr><th></th><th>Socialismo utópico</th><th>Socialismo científico</th></tr>
+<tr><td><b>Pensadores</b></td><td>Saint-Simon, Fourier, Owen</td><td>Marx y Engels</td></tr>
+<tr><td><b>Idea central</b></td><td>Sociedad ideal, armoniosa y cooperativa</td><td>Materialismo histórico y lucha de clases</td></tr>
+<tr><td><b>Cómo cambiar</b></td><td>Ejemplo, persuasión, comunidades modelo</td><td>Acción de la clase obrera (proletariado)</td></tr>
+<tr><td><b>Obras / ejemplos</b></td><td>Falansterios, cooperativas</td><td>Manifiesto (1848), El Capital (1867)</td></tr></table>
+<p class="sm muted" style="margin-top:10px">Dibuja en tu cartulina este cuadro con un símbolo para cada pensador.</p></section>
+<section class="slide" data-t="Reto final" id="finalq"><div class="tag n4">RETO FINAL</div><h2 id="fq-n">Pregunta 1 de 8</h2><div style="margin-bottom:8px"><input id="nm" placeholder="Escribe tu nombre y apellido" autocomplete="off"></div><div class="mq" id="fq" style="flex:1"></div><div id="fq-end" style="display:none"></div></section>
+<section class="slide" data-t="Cierre"><div class="tag n4">MISIÓN CUMPLIDA</div><h2>4 ideas para llevarte</h2>
+<ol style="margin:0;padding-left:34px"><li>El socialismo nace como respuesta a la <b>explotación industrial</b>.</li><li>Utópicos: <b>Saint-Simon, Fourier y Owen</b> soñaron comunidades ideales y cooperativas.</li><li>Científicos: <b>Marx y Engels</b> explican la historia con el materialismo histórico y la lucha de clases.</li><li>Obras clave: <b>Manifiesto (1848)</b> y <b>El Capital (1867)</b>.</li></ol>
+<div class="badges" style="margin-top:12px" id="badges"><span class="badge" data-n="1">🔍 Observador</span><span class="badge" data-n="2">📊 Analista</span><span class="badge" data-n="3">📜 Historiador</span><span class="badge" data-n="4">🏆 Maestro</span></div>
+<p class="sm muted" style="margin-top:10px">Envía la captura de tu nota al docente.</p></section>
+<section class="slide" data-t="Fuentes"><div class="tag">FUENTES</div><h2 style="font-size:40px">Material revisado</h2>
+<ul class="src" style="margin:0;padding-left:26px"><li>Senior y Reales, «El socialismo a través del tiempo»: socialismo utópico y científico.</li><li>R. D. Wolff, «Entendiendo al socialismo» (2019).</li><li>F. Martínez Heredia, «Socialismo» (UNAM, 2005).</li><li>Fechas: Manifiesto Comunista (1848) y El Capital (1867).</li></ul></section>
+<div class="foot"><button class="btn alt" id="prev">◀ Atrás</button><div class="cnt" id="cnt"></div><button class="btn alt" id="reset" style="font-size:20px">↺ Reiniciar</button><button class="btn alt" id="fs">⛶ Pantalla completa</button><button class="btn" id="next">Siguiente ▶</button></div>
+</div>
+<script>
+(function(){
+const stage=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+addEventListener('resize',fit);fit();
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0,xp=0;
+const LV=[[0,'Aprendiz'],[40,'Observador'],[100,'Analista'],[170,'Historiador'],[240,'Maestro de las revoluciones']];
+const MAXXP=285;
+const $=id=>document.getElementById(id);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800);}
+function level(){let l=0;LV.forEach((v,i)=>{if(xp>=v[0])l=i});return l;}
+function hud(){const l=level();$('lvl').textContent='Nivel '+(l+1)+' · '+LV[l][1];$('xp').textContent=xp+' XP';$('xpbar').style.width=Math.min(100,xp/MAXXP*100)+'%';}
+function addXP(n){const b=level();xp+=n;hud();if(level()>b)toast('¡Subiste a nivel '+(level()+1)+': '+LV[level()][1]+'!');save();}
+function save(){try{localStorage.setItem('utc.xp',xp)}catch(e){}}
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));$('cnt').textContent=(cur+1)+' / '+slides.length+' · '+slides[cur].dataset.t;$('prev').disabled=cur===0;$('next').disabled=cur===slides.length-1;try{location.hash='#'+(cur+1)}catch(e){}}
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(cur-1)}else if(e.key==='f'||e.key==='F'){fs()}});
+function fs(){const d=document,r=d.documentElement;if(!d.fullscreenElement&&!d.webkitFullscreenElement){(r.requestFullscreen||r.webkitRequestFullscreen||function(){}).call(r)}else{(d.exitFullscreen||d.webkitExitFullscreen||function(){}).call(d)}}
+$('fs').onclick=fs;
+$('reset').onclick=()=>{try{localStorage.removeItem('utc.xp')}catch(e){}location.hash='#1';location.reload();};
+// flip cards
+document.querySelectorAll('.card[data-xp]').forEach(c=>c.addEventListener('click',()=>{const first=!c.dataset.seen;c.classList.toggle('on');if(first){c.dataset.seen=1;addXP(+c.dataset.xp)}}));
+// steps
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{const box=$(b.dataset.next);const n=[...box.querySelectorAll('.st:not(.show)')];if(n.length){n[0].classList.add('show');if(n.length===1){b.disabled=true;addXP(5)}}}));
+// mini quizzes
+function mq(el){const a=+el.dataset.a;let tries=0,done=false;const why=el.querySelector('.why');
+ el.querySelectorAll('.opt').forEach((o,i)=>o.addEventListener('click',()=>{if(done||o.classList.contains('no'))return;tries++;if(i===a){o.classList.add('ok');done=true;why.textContent='✔ '+el.dataset.why;why.classList.add('show');addXP(tries===1?10:5);el.dispatchEvent(new CustomEvent('solved'))}else{o.classList.add('no');why.textContent='Casi… ¡prueba otra opción!';why.classList.add('show')}}))}
+document.querySelectorAll('.slide .mq[data-a]').forEach(mq);
+// drag & drop
+document.querySelectorAll('.dnd').forEach(box=>{
+ const xpPer=+box.dataset.xp;const chips=[...box.querySelectorAll('.chip')];const slots=[...box.querySelectorAll('.slot')];
+ const msg=box.parentElement.querySelector('#msg');let sel=null,okc=0;
+ function place(chip,slot){const ok=chip.dataset.id.indexOf(slot.dataset.accept)===0&&(slot.dataset.accept.length>=1);
+  if(ok){slot.appendChild(chip);chip.classList.add('done');chip.style.transform='';chip.onpointerdown=null;okc++;addXP(xpPer);if(msg)msg.textContent=okc===chips.length?'🎉 ¡Todo correcto!':'✔ ¡Bien!';
+  }else{slot.classList.add('shake');chip.classList.add('shake');setTimeout(()=>{slot.classList.remove('shake');chip.classList.remove('shake')},400);if(msg)msg.textContent='✖ Esa no es: ¡intenta otra vez!'}
+  sel&&sel.classList.remove('sel');sel=null;}
+ chips.forEach(chip=>{let sx,sy,moved=false,drag=false;
+  chip.addEventListener('pointerdown',e=>{if(chip.classList.contains('done'))return;sx=e.clientX;sy=e.clientY;moved=false;drag=true;chip.setPointerCapture(e.pointerId);chip.classList.add('drag')});
+  chip.addEventListener('pointermove',e=>{if(!drag)return;const s=stage.getBoundingClientRect().width/1280;const dx=(e.clientX-sx)/s,dy=(e.clientY-sy)/s;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;chip.style.transform='translate('+dx+'px,'+dy+'px)';
+   slots.forEach(sl=>sl.classList.remove('hot'));const t=slotAt(e.clientX,e.clientY);t&&t.classList.add('hot')});
+  chip.addEventListener('pointerup',e=>{if(!drag)return;drag=false;chip.classList.remove('drag');slots.forEach(sl=>sl.classList.remove('hot'));
+   if(moved){const t=slotAt(e.clientX,e.clientY);chip.style.transform='';if(t)place(chip,t)}else{chip.style.transform='';if(sel===chip){chip.classList.remove('sel');sel=null}else{sel&&sel.classList.remove('sel');sel=chip;chip.classList.add('sel')}}});
+  chip.addEventListener('pointercancel',()=>{drag=false;chip.classList.remove('drag');chip.style.transform=''});
+ });
+ function slotAt(x,y){const els=document.elementsFromPoint(x,y);for(const el of els){const s=el.closest&&el.closest('.slot');if(s&&box.contains(s))return s}return null}
+ slots.forEach(sl=>sl.addEventListener('click',e=>{if(sel&&!e.target.classList.contains('chip'))place(sel,sl)}));
+});
+// votes
+const votes={a:0,b:0};
+document.querySelectorAll('[data-vote]').forEach(b=>b.addEventListener('click',()=>{votes[b.dataset.vote]++;$('v'+b.dataset.vote).textContent=votes[b.dataset.vote]}));
+if($('rv'))$('rv').onclick=()=>{votes.a=votes.b=0;$('va').textContent=0;$('vb').textContent=0};
+// final quiz
+const FQ=[
+['¿A qué respondió el socialismo en el siglo XIX?',['A la explotación de la sociedad industrial','Al descubrimiento de América','A la Edad Media'],0,'Nace frente a la explotación y desigualdad de la Revolución Industrial.'],
+['¿Quién propuso los falansterios?',['Owen','Fourier','Marx'],1,'Fourier imaginó comunidades cooperativas: los falansterios.'],
+['¿Qué impulsó Robert Owen?',['Cooperativas y mejores condiciones para obreros','La monarquía','El mercantilismo'],0,'Owen mejoró la situación de sus obreros e impulsó cooperativas.'],
+['Los utópicos confiaban sobre todo en…',['La lucha de clases','El ejemplo y la persuasión','La guerra'],1,'No basaban su propuesta en la lucha de clases.'],
+['El socialismo científico fue desarrollado por…',['Saint-Simon y Fourier','Marx y Engels','Owen y Smith'],1,'Marx y Engels.'],
+['Para Marx la historia se explica por…',['La lucha de clases','La voluntad de los reyes','El azar'],0,'Materialismo histórico y lucha de clases.'],
+['¿Qué clase vive de su salario según Marx?',['Burguesía','Proletariado','Nobleza'],1,'El proletariado: los obreros asalariados.'],
+['¿Qué obra de Marx analiza el capitalismo (1867)?',['El Capital','El Príncipe','La Riqueza de las Naciones'],0,'«El Capital», de 1867.']];
+let qi=0,score=0,lock=false;
+function renderQ(){const q=FQ[qi];$('fq-n').textContent='Pregunta '+(qi+1)+' de '+FQ.length;lock=false;
+ $('fq').innerHTML='<div class="q">'+q[0]+'</div><div class="opts">'+q[1].map((o,i)=>'<button class="opt" data-i="'+i+'">'+o+'</button>').join('')+'</div><div class="why"></div><div style="margin-top:12px"><button class="btn" id="fq-next" style="display:none">'+(qi===FQ.length-1?'Ver resultado ▶':'Siguiente pregunta ▶')+'</button></div>';
+ $('fq').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(lock)return;if(!$('nm').value.trim()){toast('Escribe tu nombre primero');$('nm').focus();return}lock=true;const i=+b.dataset.i;const w=$('fq').querySelector('.why');
+  if(i===q[2]){b.classList.add('ok');score++;addXP(10);w.textContent='✔ '+q[3]}else{b.classList.add('no');$('fq').querySelectorAll('.opt')[q[2]].classList.add('ok');w.textContent='✖ '+q[3]}
+  w.classList.add('show');$('fq-next').style.display='inline-block';$('fq-next').onclick=()=>{qi++;if(qi<FQ.length)renderQ();else endQ()}})}
+function endQ(){$('fq').style.display='none';$('fq-n').textContent='¡Reto terminado!';const nota=(score/FQ.length*10).toFixed(1);const e=$('fq-end');e.style.display='block';
+ e.innerHTML='<div class="box center" style="padding:30px"><p class="big">'+$('nm').value.trim()+'</p><div class="big-num">'+score+' / '+FQ.length+'</div><p class="big">Nota: <b>'+nota.replace('.',',')+' / 10</b></p><p>'+(score>=7?'🏆 ¡Maestros del socialismo!':score>=5?'💪 ¡Buen trabajo! Repasen los casos y vuelvan a intentarlo.':'📚 A repasar la misión: ¡pueden con esto!')+'</p><button class="btn" id="fq-again">Jugar otra vez</button></div>';
+ $('fq-again').onclick=()=>{qi=0;score=0;e.style.display='none';$('fq').style.display='block';renderQ()};}
+renderQ();
+// badges by xp
+setInterval(()=>{document.querySelectorAll('#badges .badge').forEach(b=>{const n=+b.dataset.n;if(n===1&&xp>=40||n===2&&xp>=100||n===3&&xp>=170||n===4&&xp>=240)b.classList.add('on')})},800);
+hud();
+const h=parseInt((location.hash||'').slice(1));show(h>0?h-1:0);
+window.__utc={show,addXP,getXP:()=>xp,count:slides.length};
+})();
+</script></body></html>
