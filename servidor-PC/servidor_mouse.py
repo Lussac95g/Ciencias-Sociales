@@ -218,14 +218,29 @@ def run_gui(server, ips):
     root.mainloop()
 
 
+def fatal(msg):
+    """Muestra el error en una ventana (el .exe no tiene consola) o en la consola."""
+    try:
+        import tkinter as tk
+        from tkinter import messagebox
+        r = tk.Tk()
+        r.withdraw()
+        messagebox.showerror("Mouse Remoto", msg)
+        r.destroy()
+    except Exception:
+        print(msg)
+        try:
+            input("Presiona Enter para salir…")
+        except Exception:
+            pass
+    sys.exit(1)
+
+
 def main():
     try:
         backend = PynputBackend()
     except Exception as e:
-        print("No se pudo cargar pynput:", e)
-        print("Instálalo con:   python -m pip install pynput")
-        input("Presiona Enter para salir…")
-        sys.exit(1)
+        fatal(f"No se pudo cargar pynput: {e}\nInstálalo con:  python -m pip install pynput")
 
     pin = load_pin()
     ips = local_ips()
@@ -234,9 +249,7 @@ def main():
     try:
         server.bind()
     except OSError as e:
-        print("No se pudo abrir el puerto", PORT, "(¿el servidor ya está abierto?) -", e)
-        input("Presiona Enter para salir…")
-        sys.exit(1)
+        fatal(f"No se pudo abrir el puerto {PORT}.\n¿El servidor ya está abierto en otra ventana?\n\n{e}")
     t = threading.Thread(target=server.serve_forever, daemon=True)
     t.start()
 

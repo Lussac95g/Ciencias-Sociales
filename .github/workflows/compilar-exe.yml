@@ -1,0 +1,35 @@
+name: Compilar servidor para Windows
+
+on:
+  push:
+    paths:
+      - 'servidor-PC/servidor_mouse.py'
+      - '.github/workflows/compilar-exe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compilar .exe
+        run: |
+          python -m pip install --upgrade pip
+          pip install pynput pyinstaller
+          pyinstaller --onefile --windowed --name MouseRemoto-Servidor --hidden-import pynput.keyboard._win32 --hidden-import pynput.mouse._win32 servidor-PC/servidor_mouse.py
+          copy dist\MouseRemoto-Servidor.exe servidor-PC\MouseRemoto-Servidor.exe
+      - name: Guardar .exe en la rama
+        shell: bash
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f servidor-PC/MouseRemoto-Servidor.exe
+          git commit -m "Servidor .exe compilado [skip ci]" || echo "sin cambios"
+          git pull --rebase
+          git push
