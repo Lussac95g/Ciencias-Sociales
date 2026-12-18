@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothHidDevice
+import android.bluetooth.BluetoothHidDeviceAppQosSettings
 import android.bluetooth.BluetoothHidDeviceAppSdpSettings
 import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothProfile
@@ -24,8 +25,16 @@ import java.util.concurrent.Executors
 @TargetApi(Build.VERSION_CODES.P)
 class BtHidController(
     private val ctx: Context,
+    /** true = se presenta solo como mouse; false = mouse + teclado. */
+    val mouseOnly: Boolean,
     private val onStatus: (String) -> Unit
 ) : RemoteController {
+
+    companion object {
+        const val BT_NAME = "Mouse Remoto"
+    }
+
+    private val prefs = ctx.getSharedPreferences("mouse_remoto", Context.MODE_PRIVATE)
 
     private val main = Handler(Looper.getMainLooper())
     private val exec = Executors.newSingleThreadExecutor()
@@ -46,9 +55,13 @@ class BtHidController(
     private val callback = object : BluetoothHidDevice.Callback() {
         override fun onAppStatusChanged(pluggedDevice: BluetoothDevice?, registered: Boolean) {
             if (registered) {
-                post("🔵 Listo. Toca Conectar para emparejar o elegir tu PC.")
-                if (pluggedDevice != null) {
-                    try { hid?.connect(pluggedDevice) } catch (_: Exception) { }
+                useMouseName()
+                val target = pluggedDevice ?: lastHost()
+                if (target != null) {
+                    post("🔵 Modo ${if (mouseOnly) "mouse" else "mouse + teclado"} activo. Conectando con ${nameOf(target)}…")
+                    try { hid?.connect(target) } catch (_: Exception) { }
+                } else {
+                    post("🔵 Modo ${if (mouseOnly) "mouse" else "mouse + teclado"} activo. Toca Conectar para emparejar tu PC.")
                 }
             } else {
                 post("Modo Bluetooth detenido.")
@@ -60,7 +73,8 @@ class BtHidController(
                 BluetoothProfile.STATE_CONNECTING -> post("Conectando con ${nameOf(device)}…")
                 BluetoothProfile.STATE_CONNECTED -> {
                     host = device
-                    post("✅ Conectado por Bluetooth a ${nameOf(device)}")
+                    prefs.edit().putString("bt_host", device.address).apply()
+                    post("✅ ${nameOf(device)} te reconoce como ${if (mouseOnly) "MOUSE" else "MOUSE + TECLADO"} Bluetooth")
                 }
                 BluetoothProfile.STATE_DISCONNECTED -> {
                     if (host == device) host = null
@@ -70,7 +84,7 @@ class BtHidController(
         }
 
         override fun onGetReport(device: BluetoothDevice, type: Byte, id: Byte, bufferSize: Int) {
-            val size = if (id.toInt() == HidDescriptor.ID_KEYBOARD) 8 else 4
+            val size = if (id.toInt() == HidDescriptor.ID_KEYBOARD && !mouseOnly) 8 else 4
             try { hid?.replyReport(device, type, id, ByteArray(size)) } catch (_: Exception) { }
         }
     }
@@ -103,11 +117,19 @@ class BtHidController(
 
     private fun register() {
         try {
-            val sdp = BluetoothHidDeviceAppSdpSettings(
-                "Mouse Remoto", "Mouse y teclado desde el celular", "Isaac",
+            val sdp = if (mouseOnly) BluetoothHidDeviceAppSdpSettings(
+                BT_NAME, "Mouse Bluetooth", "Isaac",
+                BluetoothHidDevice.SUBCLASS1_MOUSE, HidDescriptor.MOUSE_ONLY
+            ) else BluetoothHidDeviceAppSdpSettings(
+                BT_NAME, "Mouse y teclado Bluetooth", "Isaac",
                 BluetoothHidDevice.SUBCLASS1_COMBO, HidDescriptor.DESCRIPTOR
             )
-            val ok = hid?.registerApp(sdp, null, null, exec, callback) ?: false
+            // Parámetros de calidad típicos de un mouse real (mejoran la compatibilidad con Windows).
+            val qos = BluetoothHidDeviceAppQosSettings(
+                BluetoothHidDeviceAppQosSettings.SERVICE_BEST_EFFORT,
+                800, 9, 0, 11250, BluetoothHidDeviceAppQosSettings.MAX
+            )
+            val ok = hid?.registerApp(sdp, null, qos, exec, callback) ?: false
             if (!ok) post("❌ No se pudo activar el modo HID (¿otra app lo está usando?).")
         } catch (e: Exception) {
             post("❌ No se pudo activar el modo HID: ${e.message}")
@@ -115,6 +137,31 @@ class BtHidController(
     }
 
     val isAdapterOn: Boolean get() = adapter?.isEnabled == true
+
+    private fun lastHost(): BluetoothDevice? {
+        val addr = prefs.getString("bt_host", null) ?: return null
+        return bondedDevices().firstOrNull { it.address == addr }
+    }
+
+    /** Mientras se usa, el celular se anuncia como "Mouse Remoto"; al salir recupera su nombre. */
+    private fun useMouseName() {
+        try {
+            val a = adapter ?: return
+            val current = a.name
+            if (current != null && current != BT_NAME) {
+                prefs.edit().putString("bt_original_name", current).apply()
+                a.setName(BT_NAME)
+            }
+        } catch (_: Exception) { }
+    }
+
+    private fun restoreName() {
+        try {
+            val original = prefs.getString("bt_original_name", null) ?: return
+            val a = adapter ?: return
+            if (a.name == BT_NAME) a.setName(original)
+        } catch (_: Exception) { }
+    }
 
     fun bondedDevices(): List<BluetoothDevice> =
         try { adapter?.bondedDevices?.toList() ?: emptyList() } catch (_: SecurityException) { emptyList() }
@@ -140,6 +187,7 @@ class BtHidController(
     }
 
     private fun keyboard(mod: Int, code: Int) {
+        if (mouseOnly) return
         val h = host ?: return
         val d = hid ?: return
         try {
@@ -186,6 +234,7 @@ class BtHidController(
 
     override fun close() {
         host = null
+        restoreName()
         try { hid?.unregisterApp() } catch (_: Exception) { }
         try { adapter?.closeProfileProxy(BluetoothProfile.HID_DEVICE, hid) } catch (_: Exception) { }
         hid = null

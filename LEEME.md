@@ -49,6 +49,9 @@ Instala el APK en el celular (permite “instalar apps de origen desconocido”)
 3. En la PC: *Configuración › Bluetooth y dispositivos › Agregar dispositivo › Bluetooth* y elige tu celular. Acepta el código en ambos.
 4. Listo: la PC lo reconoce como mouse y teclado. Las siguientes veces: **🔗 Conectar** y elige la PC de la lista.
 
+> **¿La PC te reconoce como “celular” y no como mouse?** En la app: 🔗 Conectar › “La PC me reconoce como celular”. Hay que quitar el emparejamiento en ambos lados y volver a emparejar **con la app abierta en modo Bluetooth**; así Windows lo instala como mouse (aparece en *Mouse, teclado y lápiz*). El ícono lo decide Android y puede seguir siendo de celular, pero funciona como mouse real. Mientras se usa, el celular se anuncia como **“Mouse Remoto”** y al salir recupera su nombre. 
+> En 🔗 Conectar puedes elegir **Solo mouse** o **Mouse + teclado** (al cambiar, vuelve a emparejar).
+
 > Si aparece “Tu celular no permite el modo mouse Bluetooth (HID)”, tu marca lo bloqueó: usa Wi‑Fi. 
 > En Bluetooth el texto se escribe como teclado inglés: las tildes y la ñ se quitan (á→a, ñ→n) y algunos signos pueden salir distintos si la PC usa teclado en español. Letras, números, espacio y Enter funcionan siempre.
 

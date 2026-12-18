@@ -99,6 +99,14 @@ class MainActivity : Activity() {
         tvStatus.text = s
     }
 
+    private fun keyboardBlocked(): Boolean {
+        if (mode == MODE_BT && bt?.mouseOnly == true) {
+            setStatus("En modo \"Solo mouse\" el teclado no funciona. Cámbialo en 🔗 Conectar.")
+            return true
+        }
+        return false
+    }
+
     private fun needConnection(): Boolean {
         if (active?.isConnected == true) return false
         setStatus("⚠️ Aún no estás conectado. Toca 🔗 Conectar.")
@@ -168,7 +176,7 @@ class MainActivity : Activity() {
             return
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            bt = BtHidController(this) { s -> setStatus(s) }
+            bt = BtHidController(this, prefs.getBoolean("bt_mouse_only", false)) { s -> setStatus(s) }
         }
     }
 
@@ -256,33 +264,75 @@ class MainActivity : Activity() {
 
     private fun btConnectFlow() {
         val c = bt
-        if (c == null) {
-            startBluetooth()
-            return
-        }
-        if (!c.isAdapterOn) {
+        if (c == null || !c.isAdapterOn) {
             startBluetooth()
             return
         }
         val devices = c.bondedDevices()
-        val items = listOf("📡 Hacer visible este celular (para emparejar la PC por primera vez)") +
-                devices.map { "💻 ${c.deviceLabel(it)}" }
+        val identity = if (c.mouseOnly) "Solo mouse" else "Mouse + teclado"
+        val items = listOf(
+            "📡 Emparejar con una PC nueva (hacer visible)",
+            "🖱️ Identificarse como: $identity  (tocar para cambiar)",
+            "❓ La PC me reconoce como celular, no como mouse"
+        ) + devices.map { "💻 Conectar a ${c.deviceLabel(it)}" }
         AlertDialog.Builder(this)
             .setTitle("Bluetooth")
             .setItems(items.toTypedArray()) { _, which ->
-                if (which == 0) {
-                    try {
-                        startActivity(Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE)
-                            .putExtra(BluetoothAdapter.EXTRA_DISCOVERABLE_DURATION, 300))
-                        setStatus("Ahora en la PC: Configuración › Bluetooth › Agregar dispositivo y elige este celular.")
-                    } catch (_: Exception) {
-                        setStatus("No se pudo hacer visible el celular.")
+                when (which) {
+                    0 -> makeDiscoverable()
+                    1 -> switchIdentity(!c.mouseOnly)
+                    2 -> showPairingGuide()
+                    else -> {
+                        val d = devices[which - 3]
+                        setStatus("Conectando con ${c.deviceLabel(d)}…")
+                        c.connect(d)
                     }
-                } else {
-                    setStatus("Conectando con ${c.deviceLabel(devices[which - 1])}…")
-                    c.connect(devices[which - 1])
                 }
             }
+            .show()
+    }
+
+    private fun makeDiscoverable() {
+        try {
+            startActivity(Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE)
+                .putExtra(BluetoothAdapter.EXTRA_DISCOVERABLE_DURATION, 300))
+            setStatus("Ahora en la PC: Configuración › Bluetooth › Agregar dispositivo › elige \"${BtHidController.BT_NAME}\".")
+        } catch (_: Exception) {
+            setStatus("No se pudo hacer visible el celular.")
+        }
+    }
+
+    private fun switchIdentity(mouseOnly: Boolean) {
+        prefs.edit().putBoolean("bt_mouse_only", mouseOnly).apply()
+        bt?.close()
+        bt = null
+        startBluetooth()
+        AlertDialog.Builder(this)
+            .setTitle(if (mouseOnly) "Ahora: Solo mouse" else "Ahora: Mouse + teclado")
+            .setMessage(
+                (if (mouseOnly) "La PC lo tratará únicamente como mouse. Los botones de teclado (◀ ▶ F5, escribir) no funcionarán por Bluetooth.\n\n"
+                else "La PC lo tratará como mouse y teclado.\n\n") +
+                "Como cambió la identidad, en la PC quita el dispositivo y vuelve a emparejarlo (te muestro cómo)."
+            )
+            .setPositiveButton("Ver cómo") { _, _ -> showPairingGuide() }
+            .setNegativeButton("Después", null)
+            .show()
+    }
+
+    private fun showPairingGuide() {
+        AlertDialog.Builder(this)
+            .setTitle("Que la PC lo use como mouse")
+            .setMessage(
+                "Windows guardó tu celular como \"teléfono\" porque lo emparejaste antes de activar el modo mouse. Hazlo de nuevo así:\n\n" +
+                "1️⃣ En la PC: Configuración › Bluetooth y dispositivos › tu celular › ⋯ › Quitar dispositivo.\n\n" +
+                "2️⃣ En el celular: Ajustes › Bluetooth › la PC › Desvincular / Olvidar.\n\n" +
+                "3️⃣ Deja ESTA app abierta en modo 🔵 Bluetooth y toca \"Emparejar con una PC nueva\".\n\n" +
+                "4️⃣ En la PC: Agregar dispositivo › Bluetooth › elige \"${BtHidController.BT_NAME}\" y acepta el código.\n\n" +
+                "✅ Listo: aparecerá en \"Mouse, teclado y lápiz\" y el puntero se moverá. " +
+                "El ícono puede seguir siendo de celular (eso lo decide Android), pero funciona como un mouse real."
+            )
+            .setPositiveButton("Emparejar ahora") { _, _ -> makeDiscoverable() }
+            .setNegativeButton("Cerrar", null)
             .show()
     }
 
@@ -351,7 +401,7 @@ class MainActivity : Activity() {
 
     private fun keyButton(id: Int, key: String) {
         findViewById<Button>(id).setOnClickListener {
-            if (!needConnection()) active?.key(key)
+            if (!keyboardBlocked() && !needConnection()) active?.key(key)
         }
     }
 
@@ -381,7 +431,7 @@ class MainActivity : Activity() {
     private fun setupKeyboard() {
         val send = {
             val t = etText.text.toString()
-            if (t.isNotEmpty() && !needConnection()) {
+            if (t.isNotEmpty() && !keyboardBlocked() && !needConnection()) {
                 active?.typeText(t)
                 etText.setText("")
             }
